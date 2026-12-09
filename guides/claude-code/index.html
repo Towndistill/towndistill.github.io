@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Claude Code 的工作方法：把需求写成可验收的任务 · 小镇蒸馏家 TownDistill</title>
+  <meta name="description" content="10 章完整实战指南：把一句模糊需求拆解为目标、范围、材料与可执行验收，附完整 Node.js 合成练习与 12 页离线 PDF。">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="../../index.html">
+      <img class="brand-avatar" src="../../assets/avatar-ui.png" alt="小镇蒸馏家头像" width="38" height="38">
+      <span class="brand-text">
+        <span class="brand-cn">小镇蒸馏家</span>
+        <span class="brand-en">TOWNDISTILL</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../index.html#open-source">开源工具</a>
+      <a href="../../index.html#brands" class="hide-xs">三品牌</a>
+      <a href="../../index.html#methods" aria-current="page">方法书架</a>
+      <a href="../../index.html#toolkit">工具箱</a>
+      <a class="nav-github" href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+  <div class="read-progress" aria-hidden="true"><div class="read-progress-bar"></div></div>
+
+  <header class="reader-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="../../index.html">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="../../index.html#methods">方法书架</a>
+        <span aria-hidden="true">/</span>
+        <span>深度十章教程 · 附练习包与 PDF</span>
+      </nav>
+      <h1>Claude Code 的工作方法：把需求写成可验收的任务</h1>
+      <p class="reader-summary">10 章完整实战指南：把一句模糊需求拆解为目标、范围、材料与可执行验收，附完整 Node.js 合成练习与 12 页离线 PDF。</p>
+      <div class="reader-meta-row">
+        <span>参考作者：Anthropic · Claude Code 官方文档 + 本站实测练习</span>
+        <span>材料口径：结合 Claude Code 官方最佳实践编写；练习使用合成数据与本地 Node.js 验证，不连接真实线上库。</span>
+      </div>
+      <div class="reader-actions">
+        <a class="btn btn-gold btn-sm" href="../../downloads/claude-practice.zip" download>练习代码包 ZIP ↓</a><a class="btn btn-gold btn-sm" href="../../downloads/claude-guide.pdf" download>12 页离线 PDF ↓</a><a class="btn btn-outline-light btn-sm" href="../../downloads/guides/claude-code.md" download>下载 Markdown ↓</a>
+        <a class="btn btn-outline-light btn-sm" href="../../index.html#methods">← 返回方法书架</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container reader-shell">
+    <aside class="toc-aside" aria-label="章节目录">
+      <p class="toc-title">章节目录（共 10 节）</p>
+      <ul class="toc-list"><li><a href="#sec-1">01 从一个小任务开始</a></li><li><a href="#sec-2">02 给任务一个能检查的终点</a></li><li><a href="#sec-3">03 先确认你手里的 Claude Code</a></li><li><a href="#sec-4">04 把重复条件写短，把硬约束交给程序</a></li><li><a href="#sec-5">05 动手：复制三个文件，复现一次修复</a></li><li><a href="#sec-6">06 我们真正跑到了哪一步</a></li><li><a href="#sec-7">07 把失败变成下一次能用的信息</a></li><li><a href="#sec-8">08 用到一个网站，怎样才算交付</a></li><li><a href="#sec-9">09 你的练习与验收</a></li><li><a href="#sec-10">10 来源、版本与使用范围</a></li></ul>
+    </aside>
+
+    <article class="article-body" data-guide-slug="claude-code" data-guide-title="Claude Code 的工作方法：把需求写成可验收的任务">
+      <details class="mobile-toc">
+        <summary>展开章节目录（共 10 节）</summary>
+        <ul class="toc-list" style="margin-top:10px;"><li><a href="#sec-1">01 从一个小任务开始</a></li><li><a href="#sec-2">02 给任务一个能检查的终点</a></li><li><a href="#sec-3">03 先确认你手里的 Claude Code</a></li><li><a href="#sec-4">04 把重复条件写短，把硬约束交给程序</a></li><li><a href="#sec-5">05 动手：复制三个文件，复现一次修复</a></li><li><a href="#sec-6">06 我们真正跑到了哪一步</a></li><li><a href="#sec-7">07 把失败变成下一次能用的信息</a></li><li><a href="#sec-8">08 用到一个网站，怎样才算交付</a></li><li><a href="#sec-9">09 你的练习与验收</a></li><li><a href="#sec-10">10 来源、版本与使用范围</a></li></ul>
+      </details>
+
+      <div class="takeaway-box">
+        <strong>核心结论 · KEY TAKEAWAY</strong>
+        <p>把「帮我改好」变成有明确边界和验收命令的任务；看到实际命令输出和边界测试通过，才算交付完成。</p>
+      </div>
+
+      <div class="prose">
+        <h2 id="sec-1">01 从一个小任务开始</h2>
+<p>这本教程面向正在维护个人网站、视频档案或小工具的人。读完后，你应该能把一句“帮我改好”变成一项有范围、有输入、有验收的任务，并判断 AI 交付的是建议、改动，还是已经验证的结果。</p>
+<p>我们用“已完成的作品能不能出现在公开列表”做练习。完成、审核通过、已经发布是三个不同状态。这个练习只使用合成数据，不连接线上数据库，也不表示我们的网站存在下面演示的漏洞。</p>
+<p>建议先读第 2—4 章，再用第 5 章的三个文件动手，最后对照结果。第一次可以预留半小时；这只是安排练习的建议，不是实测阅读时长。运行代码需要本机已有 Node.js；不运行也可以直接阅读每一步和预期输出。</p>
+<h2 id="sec-2">02 给任务一个能检查的终点</h2>
+<p>Anthropic 当前的最佳实践强调：补充代码库里看不到的条件，并给 Claude 一个可执行的检查。我们把它落实成四件事：目标、范围、材料、验收。这是本教程的任务模板，不是官方命名的框架。</p>
+<div class="table-scroll"><table><thead><tr><th>要交代什么</th><th>本次练习的具体内容</th></tr></thead><tbody><tr><td>目标</td><td>公开列表只包含完成、审核通过且已发布的条目</td></tr><tr><td>范围</td><td>只修改筛选函数；不连接网站、不更改发布状态</td></tr><tr><td>材料</td><td>当前函数、字段含义、8 个输入与预期结果</td></tr><tr><td>验收</td><td>8 项检查通过，输入不被修改，顺序不变</td></tr></tbody></table></div>
+<p>可以这样提出任务：</p>
+<div class="code-block"><div class="code-block-head"><span>text</span><button type="button" class="copy-btn" data-copy-target="claude-code-code-1">复制代码</button></div><pre><code id="claude-code-code-1">请先解释 visibleIds 为什么会把部分不应公开的条目返回。
+合格条件：status === &#x27;done&#x27;、review === &#x27;approved&#x27;、published === true，三者必须同时满足。
+缺字段时排除；保持输入和原有顺序。
+先给出最小修改方案，再修改函数；不修改测试预期。
+交付时列出实际执行的命令、结果，以及没有验证的部分。</code></pre></div>
+<p>如果结果只是“看起来正确”，还不能算验收。你需要看到执行命令、退出状态和失败项；如果模型没有执行能力，就要求它明确写“尚未运行”。</p>
+<p>原始依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Claude Code 当前最佳实践</a>。</p>
+<h2 id="sec-3">03 先确认你手里的 Claude Code</h2>
+<p>Claude Code 是客户端。客户端能打开、账号显示已登录，并不能单独证明后端模型可用；它也可能按现有配置连接第三方服务。记录版本、服务入口和实际返回的模型身份，有助于别人复现。</p>
+<div class="code-block"><div class="code-block-head"><span>bash</span><button type="button" class="copy-btn" data-copy-target="claude-code-code-2">复制代码</button></div><pre><code id="claude-code-code-2">claude --version
+claude auth status
+claude --help</code></pre></div>
+<p>只在自己的终端查看登录状态；分享结果时删掉账号、组织、令牌和请求标识。无需把凭证粘到聊天里。客户端和在线文档会更新，实际参数请同时对照本机帮助；无需公开自己使用的服务入口或账号配置。</p>
+<p>对于想先审阅方案的改动，可以从官方支持的计划模式开始：</p>
+<div class="code-block"><div class="code-block-head"><span>bash</span><button type="button" class="copy-btn" data-copy-target="claude-code-code-3">复制代码</button></div><pre><code id="claude-code-code-3">claude --permission-mode plan</code></pre></div>
+<p>计划模式适合先读代码、讨论修改范围。复杂任务可先明确方案，小改动也不必机械增加许多阶段。真正执行前再按客户端提示授权必要操作，不把关闭权限检查当作提效方法。</p>
+<p>原始依据：<a href="https://code.claude.com/docs/en/common-workflows" target="_blank" rel="noopener noreferrer">官方常见工作流：Plan before editing</a>。</p>
+<h2 id="sec-4">04 把重复条件写短，把硬约束交给程序</h2>
+<p>项目里的 CLAUDE.md 适合放你每次都会纠正的事情。例如，开发数据库不是运营主库、验收命令是什么、哪些改动需要先看方案。不要把所有文档复制进去。</p>
+<p>这是一份为本教程练习写的简短示例：</p>
+<div class="code-block"><div class="code-block-head"><span>markdown</span><button type="button" class="copy-btn" data-copy-target="claude-code-code-4">复制代码</button></div><pre><code id="claude-code-code-4"># 本练习的约定
+- 目标：修正公开列表筛选；不能改变条目的发布状态。
+- 数据：只使用本目录的合成样例。
+- 验收：node check-visible.cjs ./visible-after.cjs
+- 不允许用改测试预期的方式消除失败。
+- 报告中区分“已运行”“仅阅读”“仍待验证”。</code></pre></div>
+<p>CLAUDE.md 是给模型的上下文，不是访问控制。网站“完成不等于公开”的规则仍要由服务端、权限和测试保证。即使提示词写了“不发布”，也不应给一个练习任务配置生产发布权限。</p>
+<p>原始依据：<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">项目记忆与 CLAUDE.md</a>、<a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener noreferrer">权限配置</a>。</p>
+<h2 id="sec-5">05 动手：复制三个文件，复现一次修复</h2>
+<p>新建一个空文件夹，把下面三个代码块分别保存为对应文件名。第一个文件是故意不完整的实现；第二个是修复版；第三个独立检查两者。示例由我们编写，适合在空目录中练习。</p>
+<p>先保存 visible-before.cjs：</p>
+<div class="code-block"><div class="code-block-head"><span>javascript</span><button type="button" class="copy-btn" data-copy-target="claude-code-code-5">复制代码</button></div><pre><code id="claude-code-code-5">module.exports = function visibleIds(records) {
+  return records.filter(x =&gt; x.status === &#x27;done&#x27;).map(x =&gt; x.id);
+};</code></pre></div>
+<p>再保存 visible-after.cjs。它把“完成”改成三个条件的交集，没有自动替任何条目批准或发布：</p>
+<div class="code-block"><div class="code-block-head"><span>javascript</span><button type="button" class="copy-btn" data-copy-target="claude-code-code-6">复制代码</button></div><pre><code id="claude-code-code-6">module.exports = function visibleIds(records) {
+  return records.filter(x =&gt; x.status === &#x27;done&#x27; &amp;&amp;
+    x.review === &#x27;approved&#x27; &amp;&amp; x.published === true).map(x =&gt; x.id);
+};</code></pre></div>
+<p>最后保存 check-visible.cjs：</p>
+<div class="code-block"><div class="code-block-head"><span>javascript</span><button type="button" class="copy-btn" data-copy-target="claude-code-code-7">复制代码</button></div><pre><code id="claude-code-code-7">const assert = require(&#x27;node:assert/strict&#x27;);
+const visibleIds = require(process.argv[2] || &#x27;./visible-after.cjs&#x27;);
+const base = {id:&#x27;a&#x27;,status:&#x27;done&#x27;,review:&#x27;approved&#x27;,published:true};
+const cases = [
+  [&#x27;全部满足&#x27;, [base], [&#x27;a&#x27;]],
+  [&#x27;待审核&#x27;, [{...base,review:&#x27;pending&#x27;}], []],
+  [&#x27;未完成&#x27;, [{...base,status:&#x27;progress&#x27;}], []],
+  [&#x27;未发布&#x27;, [{...base,published:false}], []],
+  [&#x27;缺发布状态&#x27;, [{id:&#x27;a&#x27;,status:&#x27;done&#x27;,review:&#x27;approved&#x27;}], []],
+  [&#x27;缺审核状态&#x27;, [{id:&#x27;a&#x27;,status:&#x27;done&#x27;,published:true}], []],
+  [&#x27;空列表&#x27;, [], []],
+  [&#x27;保留顺序&#x27;, [{...base,id:&#x27;b&#x27;},base], [&#x27;b&#x27;,&#x27;a&#x27;]]
+];
+let passed = 0;
+for (const [name,input,expected] of cases) {
+  const before = JSON.stringify(input);
+  try {
+    assert.deepEqual(visibleIds(input), expected);
+    assert.equal(JSON.stringify(input), before);
+    passed++;
+    console.log(&#x27;PASS&#x27;, name);
+  } catch {
+    console.log(&#x27;FAIL&#x27;, name);
+  }
+}
+console.log(`${passed}/${cases.length}`);
+process.exitCode = passed === cases.length ? 0 : 1;</code></pre></div>
+<p>在这个文件夹的终端中，分两次运行：</p>
+<div class="code-block"><div class="code-block-head"><span>bash</span><button type="button" class="copy-btn" data-copy-target="claude-code-code-8">复制代码</button></div><pre><code id="claude-code-code-8">node check-visible.cjs ./visible-before.cjs
+node check-visible.cjs ./visible-after.cjs</code></pre></div>
+<p>第一条应该失败四项，第二条应通过全部八项。若两次都通过，先看你是否把两个文件保存成了同一个版本；若出现找不到模块，检查终端所在文件夹和文件名。</p>
+<h2 id="sec-6">06 我们真正跑到了哪一步</h2>
+<p>2026-11-25，用 Node.js 运行本教程的原创合成练习。下载包中保留命令、运行环境、输出与退出码，便于独立复现。</p>
+<div class="table-scroll"><table><thead><tr><th>执行对象</th><th>通过</th><th>退出码</th><th>说明</th></tr></thead><tbody><tr><td>不完整的筛选函数</td><td>4 / 8</td><td>1</td><td>待审核、未发布、缺发布状态、缺审核状态均被错误返回</td></tr><tr><td>修复后的筛选函数</td><td>8 / 8</td><td>0</td><td>三条件同时满足，顺序与输入检查也通过</td></tr><tr><td>补充边界检查</td><td>4 / 4</td><td>0</td><td>检查字符串 true、错误拼写、混合顺序和相同 ID</td></tr></tbody></table></div>
+<p>这是程序检查，不是 Claude 模型效果测试。本教程没有可供评估的模型回答，不能据此声称 Claude 自主完成修复或比较不同模型的能力。代码与验证由 Codex 辅助完成。</p>
+<p>这些结果只支持“给定样例符合规格”，不能证明任意输入、网站鉴权或数据库发布流程都正确。</p>
+<h2 id="sec-7">07 把失败变成下一次能用的信息</h2>
+<p>遇到问题，先分清发生在哪一层。不要反复改提示词去修复订阅、网络或文件路径问题。</p>
+<div class="table-scroll"><table><thead><tr><th>看见的现象</th><th>先检查什么</th><th>合适的下一步</th></tr></thead><tbody><tr><td>客户端打不开</td><td>安装、路径、版本</td><td>对照官方快速开始与本机帮助</td></tr><tr><td>已登录但请求失败</td><td>实际服务配置、订阅可用性</td><td>在服务商自己的控制台核对；不猜测模型结果</td></tr><tr><td>代码能运行但结果不对</td><td>输入、字段定义、预期输出</td><td>留下最小失败样例，再改实现</td></tr><tr><td>自动测试通过但页面不好用</td><td>真正的操作路径</td><td>打开页面，检查手机布局、键盘操作和空状态</td></tr><tr><td>修复后又影响旧功能</td><td>修改范围与回归覆盖</td><td>回到原规格，增加对应反例后重验</td></tr></tbody></table></div>
+<p>若要评估模型，请使用相同输入、任务提示和测试，另行记录实际模型身份与输出。不要把程序参考答案署名给未运行的模型。</p>
+<h2 id="sec-8">08 用到一个网站，怎样才算交付</h2>
+<p>真实网站的边界比这段练习更复杂。本教程不能替代登录鉴权、数据库事务、发布快照和媒体访问隔离。它练的是如何把规则变成可核验的输入与输出。</p>
+<p>以一个教程网站为例，验收可以包含：正文能打开；来源链接能找到；代码可以复制；章节可以定位；手机没有横向溢出；原有内容仍可访问；待审内容没有进入公开 API。视觉截图证明排版，接口与数据检查证明边界，两种证据用途不同。</p>
+<p>给下一次改动留下这样一条交接记录即可：</p>
+<div class="code-block"><div class="code-block-head"><span>text</span><button type="button" class="copy-btn" data-copy-target="claude-code-code-9">复制代码</button></div><pre><code id="claude-code-code-9">改动：
+对应需求：
+使用的客户端 / 模型（无法确认就写无法确认）：
+实际执行的检查与结果：
+未覆盖的情况：
+可回退的版本：
+发布状态：仅待审 / 已获批准发布</code></pre></div>
+<h2 id="sec-9">09 你的练习与验收</h2>
+<p>自己增加一个条目：status 为 done，review 为 approved，但 published 是字符串 &quot;true&quot;。按本教程规格，它应被排除，因为布尔值 true 与字符串不同。把这个反例加入测试后再运行修复版。</p>
+<p>第二个练习：让 AI 给函数添加注释，但不能改行为。验收不是“注释写得多”，而是八项原检查仍通过，注释准确说明三个条件。第三个练习：把任务换成你网站上的一次小修改，先写验收，再交给工具执行。</p>
+<p>当你能解释每个失败为什么失败、每个通过证明了什么，以及哪些情况没有覆盖时，才真正掌握了这套方法。</p>
+<h2 id="sec-10">10 来源、版本与使用范围</h2>
+<p>教程整理日期：2026-11-17；最佳实践与常见工作流入口复核、练习复跑：2026-11-25。它是小镇蒸馏家的原创操作教程，结合官方资料组织；不是 Anthropic 官方教程、授权译本或产品性能评测。</p>
+<ul><li><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">当前最佳实践</a>：核对任务描述与可执行验证的原则。</li><li><a href="https://code.claude.com/docs/en/common-workflows" target="_blank" rel="noopener noreferrer">常见工作流</a>：核对计划模式等操作。</li><li><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">CLAUDE.md 与项目记忆</a>：区分上下文提示和强制规则。</li><li><a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener noreferrer">权限配置</a>：权限应由客户端与执行环境管理。</li><li><a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener noreferrer">官方快速开始</a>：首次安装时查看当前步骤。</li><li><a href="https://www.anthropic.com/research/claude-code-best-practices" target="_blank" rel="noopener noreferrer">2025 年旧文章</a>：保留历史出处；原页已注明不再维护并指向当前文档。</li></ul>
+<p>此页正文与原创示例先供待审。原始资料权利归原作者；代码与文字的最终对外许可由所有者审核后确定。不要据此把第三方文章或原视频打包转载。</p>
+      </div>
+
+      <section class="sources-box"><h3>原始出处与核对说明</h3><ul class="source-list"><li><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Claude Code Best Practices ↗</a> <span class="pill">官方文档</span><small>参照补充代码库隐含条件、给出可执行验收命令的实践建议。</small></li><li><a href="https://code.claude.com/docs/en/common-workflows" target="_blank" rel="noopener noreferrer">Claude Code Common Workflows · Plan before editing ↗</a> <span class="pill">官方文档</span><small>参照计划模式与改动前审阅工作流。</small></li></ul></section>
+      <section class="related-box"><h3>继续关联阅读</h3><div class="related-grid"><a class="related-card" href="../../guides/karpathy-llms/"><strong>卡帕西怎么使用大模型：把资料、工具与程序连成短循环 →</strong><span>接着看卡帕西教程，学习怎样给 AI 提供材料并核对证据。</span></a><a class="related-card" href="../../guides/tests-first/"><strong>Simon Willison 的代码移植：先定测试，再交给 AI →</strong><span>配合 Simon Willison 案例，体会先定测试再交付代码的节奏。</span></a></div></section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="../../assets/avatar-ui.png" alt="小镇蒸馏家" width="44" height="44" loading="lazy">
+      <div>
+        <strong>小镇蒸馏家 · TownDistill</strong>
+        <span>Ideas distilled. Tools built.</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="../../index.html#open-source">fbmquant-cli</a>
+      <a href="../../index.html#methods">方法书架</a>
+      <a href="../../index.html#toolkit">工具与下载</a>
+      <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant 官网 ↗</a>
+      <a href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+    <div class="footer-copy">
+      <span>小镇蒸馏家 · FBM楼市量化 · 巨人的答案</span>
+      <span>© 2026 TownDistill · 不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</span>
+    </div>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

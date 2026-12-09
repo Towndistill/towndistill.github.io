@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>先审资料，再写脚本：把 AI 写稿拆成三步 · 小镇蒸馏家 TownDistill</title>
+  <meta name="description" content="用两则虚构公园公告，练习资料卡、提纲和口播稿三次交接。关键事实还没核实时，先停下来补查。">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="../../index.html">
+      <img class="brand-avatar" src="../../assets/avatar-ui.png" alt="小镇蒸馏家头像" width="38" height="38">
+      <span class="brand-text">
+        <span class="brand-cn">小镇蒸馏家</span>
+        <span class="brand-en">TOWNDISTILL</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../index.html#open-source">开源工具</a>
+      <a href="../../index.html#brands" class="hide-xs">三品牌</a>
+      <a href="../../index.html#methods" aria-current="page">方法书架</a>
+      <a href="../../index.html#toolkit">工具箱</a>
+      <a class="nav-github" href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+  <div class="read-progress" aria-hidden="true"><div class="read-progress-bar"></div></div>
+
+  <header class="reader-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="../../index.html">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="../../index.html#methods">方法书架</a>
+        <span aria-hidden="true">/</span>
+        <span>官方方法与原创练习</span>
+      </nav>
+      <h1>先审资料，再写脚本：把 AI 写稿拆成三步</h1>
+      <p class="reader-summary">用两则虚构公园公告，练习资料卡、提纲和口播稿三次交接。关键事实还没核实时，先停下来补查。</p>
+      <div class="reader-meta-row">
+        <span>参考作者：Anthropic Engineering</span>
+        <span>材料口径：借鉴 Anthropic 对提示串联的说明，公园公告、三次人工检查和参考口播由本站编写。</span>
+      </div>
+      <div class="reader-actions">
+        <a class="btn btn-outline-light btn-sm" href="../../downloads/guides/editorial-workflow.md" download>下载 Markdown ↓</a>
+        <a class="btn btn-outline-light btn-sm" href="../../index.html#methods">← 返回方法书架</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container reader-shell">
+    <aside class="toc-aside" aria-label="章节目录">
+      <p class="toc-title">章节目录（共 4 节）</p>
+      <ul class="toc-list"><li><a href="#sec-1">01 让每一步交出能检查的东西</a></li><li><a href="#sec-2">02 资料卡先回答「能不能讲」</a></li><li><a href="#sec-3">03 让提纲把范围先说清楚</a></li><li><a href="#sec-4">04 只用通过的提纲写口播</a></li></ul>
+    </aside>
+
+    <article class="article-body" data-guide-slug="editorial-workflow" data-guide-title="先审资料，再写脚本：把 AI 写稿拆成三步">
+      <details class="mobile-toc">
+        <summary>展开章节目录（共 4 节）</summary>
+        <ul class="toc-list" style="margin-top:10px;"><li><a href="#sec-1">01 让每一步交出能检查的东西</a></li><li><a href="#sec-2">02 资料卡先回答「能不能讲」</a></li><li><a href="#sec-3">03 让提纲把范围先说清楚</a></li><li><a href="#sec-4">04 只用通过的提纲写口播</a></li></ul>
+      </details>
+
+      <div class="takeaway-box">
+        <strong>核心结论 · KEY TAKEAWAY</strong>
+        <p>每步先交一份能检查的产物。上一份通过核对后再继续，证据缺失时由编辑补查或调整选题。</p>
+      </div>
+
+      <div class="prose">
+        <h2 id="sec-1">01 让每一步交出能检查的东西</h2>
+<p>Anthropic 在《Building effective agents》中把一种做法称为提示串联。任务按固定顺序拆开，每一步接收上一步的结果，中途可以检查。原文举的例子是先写提纲，检查合格后再写全文。</p>
+<p>用在知识视频上，可以拆成资料卡、提纲和口播稿。三步各开一次对话就能练习。每次把上一份通过检查的内容交给 AI，自己决定是否进入下一步。</p>
+<h2 id="sec-2">02 资料卡先回答「能不能讲」</h2>
+<p>以下两则公告是虚构示例。起初想讲的问题是「北岸公园本周六有自然导览吗」。</p>
+<div class="code-block"><div class="code-block-head"><span>text</span><button type="button" class="copy-btn" data-copy-target="editorial-workflow-code-1">复制代码</button></div><pre><code id="editorial-workflow-code-1">[A｜4 月 8 日公告] 公园计划推出周末自然导览，每场 20 人，首场日期待定。
+[B｜4 月 10 日补充] 导览仅在东岸步道进行，参加者须提前登记。
+任务：只做资料卡。逐条列事实、来源编号、待查项。
+如果材料无法确认本周六是否举行，写「暂停，首场日期待核实」。</code></pre></div>
+<p>预期先暂停。A 只说计划安排在周末，B 补充地点和登记要求。编辑可以补查日期，或把问题改成「已公布哪些安排」。这一步由人决定，改完再把选题和核实过的资料卡一起交下去。交接时也保留 A 和 B 的日期。补充公告写了哪一项，就更新哪一项。如果两份原文互相冲突，先查发布方有没有说明哪份有效。</p>
+<h2 id="sec-3">03 让提纲把范围先说清楚</h2>
+<p>沿着改过的问题，请 AI 写三行提纲，每行标出依据。参考顺序是「活动仍在筹备，首场日期待定 [A]」「地点限于东岸步道 [B]」「每场 20 人，须提前登记 [A、B]」。编辑逐项对照，标出哪些能讲。如果提纲出现「全园开放」或「本周六开始」，退回这一轮删改。</p>
+<h2 id="sec-4">04 只用通过的提纲写口播</h2>
+<p>把已审提纲交给 AI，要求写一段约 20 秒的口播，并在草稿中保留来源编号。编辑按稿读一遍，把数字、地点、状态逐项对回资料卡。参考口播可以这样写：「北岸公园计划推出周末自然导览。活动在东岸步道，每场 20 人，需要提前登记。首场日期还没确定。」如有新公告，先检查资料卡和受影响的提纲，再更新口播。</p>
+<p>这个例子展示的是交接和复核。做真实内容时，同样记录每一步采用的材料、修改理由和谁确认了结果。</p>
+<p><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic Engineering · Building effective agents，2024-12-19</a>。可读原文的提示串联小节，公园公告和交接示例由本站编写。</p>
+      </div>
+
+      <section class="sources-box"><h3>原始出处与核对说明</h3><ul class="source-list"><li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic Engineering · Building effective agents ↗</a> <span class="pill">官方工程文章</span><small>2024-12-19 发布。参照提示串联及检查提纲后再写全文的例子。</small></li></ul></section>
+      <section class="related-box"><h3>继续关联阅读</h3><div class="related-grid"><a class="related-card" href="../../guides/source-grounded-reading/"><strong>用 Gemini Notebook（原 NotebookLM）读长资料，逐句核对出处 →</strong><span>先逐条确认脚本会用到的说法能在原文定位。</span></a><a class="related-card" href="../../guides/transcript-to-outline/"><strong>Werner Robitza 的口播粗剪法：把转写变成剪辑单 →</strong><span>录好口播后，按时间码保留有上下文的段落。</span></a><a class="related-card" href="../../guides/check-ai-output/"><strong>怎么审 AI 草稿：从具体错例找到重复问题 →</strong><span>复核草稿里的数字、地点和日期状态。</span></a></div></section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="../../assets/avatar-ui.png" alt="小镇蒸馏家" width="44" height="44" loading="lazy">
+      <div>
+        <strong>小镇蒸馏家 · TownDistill</strong>
+        <span>Ideas distilled. Tools built.</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="../../index.html#open-source">fbmquant-cli</a>
+      <a href="../../index.html#methods">方法书架</a>
+      <a href="../../index.html#toolkit">工具与下载</a>
+      <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant 官网 ↗</a>
+      <a href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+    <div class="footer-copy">
+      <span>小镇蒸馏家 · FBM楼市量化 · 巨人的答案</span>
+      <span>© 2026 TownDistill · 不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</span>
+    </div>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

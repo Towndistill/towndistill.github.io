@@ -1,0 +1,208 @@
+[
+  {
+    "id": "method-grok-bot-workflow",
+    "file": "grok-bot-workflow.md",
+    "title": "Lauren Tan 的 Grok Bot 用法：给每个 Bot 明确的工作",
+    "summary": "从公开访谈看工程团队怎样委派、交接和检查结果。用两份公开资料，练习做一条有出处的知识视频。",
+    "source_author": "Lauren Tan、Peng Zheng · Peter Yang 访谈",
+    "source_kind": "公开访谈与原创练习",
+    "data_basis": "整理 Peter Yang 公开访谈和 AI Engineer 大会演讲。文章中的任务卡由我们编写。",
+    "takeaway": "先让一个角色交出能复核的结果，再考虑拆成多个角色。分工时写明输入、交付和谁来验收。",
+    "sources": [
+      {"title":"Peter Yang 原始访谈 · We Built Grok Bot","url":"https://www.youtube.com/watch?v=xZ5TEaleUdg","kind":"公开访谈","reuse_note":"两位来宾合计展示 14 个示例。可从 14:16、25:22、38:59 回到相关片段。"},
+      {"title":"主持人的节目说明与时间表","url":"https://creatoreconomy.so/p/grok-bot-team-14-best-bots-peng-zheng-lauren-tan","kind":"主持人原始说明","reuse_note":"采用公开简介与章节索引。"},
+      {"title":"Lauren Tan 在 AI Engineer 的原始演讲","url":"https://ai.engineer/code/2026/talks/lauren-tan","kind":"大会原页","reuse_note":"参照对工作成果做可重复检查的部分。"}
+    ],
+    "related": [{"id":"method-research-agents","context":"继续了解如何判断一件事适不适合多个智能体并行。"}]
+  },
+  {
+    "id": "method-research-agents",
+    "file": "research-agents.md",
+    "title": "Anthropic 的多智能体研究：一道题值得分几路查？",
+    "summary": "从官方工程复盘切入，学习按问题分配精力。练习把公开图表的出处、口径和适用范围分开核查。",
+    "source_author": "Anthropic Engineering",
+    "source_kind": "官方工程复盘与原创练习",
+    "data_basis": "工程案例来自 Anthropic 自述。图表任务是可自行尝试的练习。",
+    "takeaway": "简单事实开一条线。多个互不依赖的方向才值得分开查，每路都交回原文位置和未确认的事项。",
+    "sources": [
+      {"title":"How we built our multi-agent research system","url":"https://www.anthropic.com/research/multi-agent-research-system","kind":"官方工程文章","reuse_note":"2025-06-13 发布。文中数量及性能是原团队在特定系统里的记录。"}
+    ],
+    "related": [{"id":"work-884bfe1971c8","context":"继续练习让结论对应到具体材料，并保留数据缺口。"},{"id":"work-325f37162da0","context":"拿一份实际引用官方统计的图表练习核对口径。"}]
+  },
+  {
+    "id": "method-teresa-work-notes",
+    "file": "teresa-work-notes.md",
+    "title": "Teresa Torres 的工作笔记：让 AI 接得住下一期",
+    "summary": "把固定职责、本期资料和上次交接分开，复用一张角色卡做播客准备。",
+    "source_author": "Teresa Torres · Product Talk",
+    "source_kind": "作者公开文章与原创练习",
+    "data_basis": "参考作者文章的公开部分。播客、嘉宾和练习资料为合成示例。",
+    "takeaway": "把每次都要说明的要求留在角色卡，把这一次的事实和未知项放进本期资料。用新对话检查交接。",
+    "sources": [
+      {"title":"My Team of Agents","url":"https://www.producttalk.org/my-team-of-agents/","kind":"作者文章公开部分","reuse_note":"2026-05-20 发布。采用公开开头介绍的三类助手。"},
+      {"title":"Stop Repeating Yourself: Give Claude Code a Memory","url":"https://www.producttalk.org/give-claude-code-a-memory/","kind":"作者文章公开部分","reuse_note":"2025-11-05 发布。参照把资料按使用范围整理的思路。"}
+    ],
+    "related": [{"id":"method-grok-bot-workflow","context":"对照另一个分工案例，看看哪些角色适合保留，哪些可以由同一个人完成。"}]
+  },
+  {
+    "id": "method-tests-first",
+    "file": "tests-first.md",
+    "title": "Simon Willison 的代码移植：先定测试，再交给 AI",
+    "summary": "读一次有真实测试套件的代码移植，从四个时间码样例学会写验收规则。",
+    "source_author": "Simon Willison",
+    "source_kind": "作者工程记录与原创练习",
+    "data_basis": "移植过程由作者公开记录。时间码与预期值是原创示例。",
+    "takeaway": "先写最小的可运行检查，再让 AI 实现。交付时看每项结果，然后自己补一个遗漏的边界。",
+    "sources": [
+      {"title":"Simon Willison 的 JustHTML 移植记录","url":"https://simonwillison.net/2025/Dec/15/porting-justhtml/","kind":"作者工程记录","reuse_note":"2025-12-15 发布。原文保留实施步骤和作者报告的测试结果。"},
+      {"title":"justjshtml · 作者仓库","url":"https://github.com/simonw/justjshtml","kind":"作者代码仓库","reuse_note":"供查看项目与测试入口。"}
+    ],
+    "related": [{"id":"work-3b1898818fb9","context":"读现有练习的失败样例，自己运行 Node.js 核对修复前后的输出。"}]
+  },
+  {
+    "id": "method-source-grounded-reading",
+    "file": "source-grounded-reading.md",
+    "title": "用 Gemini Notebook（原 NotebookLM）读长资料，逐句核对出处",
+    "summary": "用两份 NASA 公开资料核对登月短片的时间线。把日期、时区和出处放在同一张表里。",
+    "source_author": "Google · Gemini Notebook",
+    "source_kind": "官方示范与公开资料练习",
+    "data_basis": "参考 Google I/O 的公开笔记本。登月日期和时区已人工对照 NASA 原文。",
+    "takeaway": "每个事件单独列出日期、时区和出处。回到原文核对事件和数据，再写进脚本。",
+    "sources": [
+      {
+        "title": "Google I/O 2026 的公开笔记本示范",
+        "url": "https://blog.google/innovation-and-ai/products/notebooklm/notebooklm-google-io-2026/",
+        "kind": "官方示范",
+        "reuse_note": "2026-05-27 发布。用公开讲演、演示和文章组成笔记本。"
+      },
+      {
+        "title": "Google 官方帮助 · 使用对话和引文",
+        "url": "https://support.google.com/gemininotebook/answer/16179559",
+        "kind": "官方文档",
+        "reuse_note": "查看如何选中资料、点回引文并查看上下文。"
+      },
+      {
+        "title": "Google 的 Gemini Notebook 更名说明",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/",
+        "kind": "官方发布",
+        "reuse_note": "2026-07-16 发布。旧导览中的 NotebookLM 是同一产品。"
+      },
+      {
+        "title": "NASA · Apollo by the Numbers 任务摘要",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm",
+        "kind": "官方任务档案",
+        "reuse_note": "在着陆叙述中核对着陆和首次踏上月面的时间。"
+      }
+    ],
+    "related": [
+      {
+        "id": "method-transcript-to-outline",
+        "context": "资料核实、口播录好后，挑出可以回听和调整的片段。"
+      },
+      {
+        "id": "method-research-agents",
+        "context": "需要查多个独立方向时，再比较怎样拆开资料任务。"
+      }
+    ]
+  },
+  {
+    "id": "method-transcript-to-outline",
+    "file": "transcript-to-outline.md",
+    "title": "Werner Robitza 的口播粗剪法：把转写变成剪辑单",
+    "summary": "用虚构市集口播练习从转写里选段、算时长，并检查剪点是否改变原意。",
+    "source_author": "Werner Robitza",
+    "source_kind": "作者实践与原创练习",
+    "data_basis": "流程来自作者公开的编辑笔记。市集口播和时间码为合成素材。",
+    "takeaway": "粗剪先拿到素材名、源入点和源出点，再回听检查含义。字幕在最终剪辑上对齐。",
+    "sources": [
+      {
+        "title": "Werner Robitza · From Transcripts to Timelines",
+        "url": "https://slhck.info/video/2026/09/17/buttercut-davinci-resolve.html",
+        "kind": "作者工程记录",
+        "reuse_note": "2026-09-17 发布。原作记录了转写、剪辑清单、时间线与人工细剪。"
+      },
+      {
+        "title": "WhisperX · 项目文档",
+        "url": "https://github.com/m-bain/whisperX",
+        "kind": "开源工具文档",
+        "reuse_note": "查看逐词时间戳和重叠对话等限制。"
+      }
+    ],
+    "related": [
+      {
+        "id": "method-check-ai-output",
+        "context": "把容易丢掉的范围、人名和数字留成可以复查的样本。"
+      },
+      {
+        "id": "work-900c2fde2804",
+        "context": "剪完后用验收清单检查字幕、口径和导出。"
+      }
+    ]
+  },
+  {
+    "id": "method-check-ai-output",
+    "file": "check-ai-output.md",
+    "title": "怎么审 AI 草稿：从具体错例找到重复问题",
+    "summary": "把输入和 AI 草稿并排看，把反复出现的问题写成具体判定规则，再用同一批样本复查。",
+    "source_author": "Hamel Husain、Shreya Shankar",
+    "source_kind": "作者评估实践与原创练习",
+    "data_basis": "依据作者公开的评估方法。练习里的活动通知、草稿和参考判定都是合成示例。",
+    "takeaway": "先人工看几条真实任务的输入和输出，再把最严重的错误写成清楚的通过条件。",
+    "sources": [
+      {
+        "title": "Hamel Husain、Shreya Shankar · Error Analysis",
+        "url": "https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html",
+        "kind": "作者方法原文",
+        "reuse_note": "2025-06-27 发布，2026-09-01 更新。介绍如何人工审阅任务、归纳错误和迭代。"
+      },
+      {
+        "title": "Hamel Husain · A Field Guide to Rapidly Improving AI Products",
+        "url": "https://hamel.dev/blog/posts/field-guide/",
+        "kind": "作者实务案例",
+        "reuse_note": "2025-03-24 发布。可对照先看样本、再写检查规则的实际过程。"
+      }
+    ],
+    "related": [
+      {
+        "id": "method-tests-first",
+        "context": "代码行为明确时，再把可自动核对的条件写成测试。"
+      },
+      {
+        "id": "work-884bfe1971c8",
+        "context": "练习区分确凿证据、缺失项和推断。"
+      }
+    ]
+  },
+  {
+    "id": "method-editorial-workflow",
+    "file": "editorial-workflow.md",
+    "title": "先审资料，再写脚本：把 AI 写稿拆成三步",
+    "summary": "用两则虚构公园公告，练习资料卡、提纲和口播稿三次交接。关键事实还没核实时，先停下来补查。",
+    "source_author": "Anthropic Engineering",
+    "source_kind": "官方方法与原创练习",
+    "data_basis": "借鉴 Anthropic 对提示串联的说明，公园公告、三次人工检查和参考口播由本站编写。",
+    "takeaway": "每步先交一份能检查的产物。上一份通过核对后再继续，证据缺失时由编辑补查或调整选题。",
+    "sources": [
+      {
+        "title": "Anthropic Engineering · Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "kind": "官方工程文章",
+        "reuse_note": "2024-12-19 发布。参照提示串联及检查提纲后再写全文的例子。"
+      }
+    ],
+    "related": [
+      {
+        "id": "method-source-grounded-reading",
+        "context": "先逐条确认脚本会用到的说法能在原文定位。"
+      },
+      {
+        "id": "method-transcript-to-outline",
+        "context": "录好口播后，按时间码保留有上下文的段落。"
+      },
+      {
+        "id": "method-check-ai-output",
+        "context": "复核草稿里的数字、地点和日期状态。"
+      }
+    ]
+  }
+]

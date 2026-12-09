@@ -1,0 +1,26 @@
+[
+  {
+    "id": "template-source-check",
+    "file": "source-check.md",
+    "title": "资料出处表",
+    "summary": "逐条记录说法、原文位置、数据口径，以及还需要核实的地方。",
+    "guide": "method-source-grounded-reading",
+    "context": "读用公开资料核对出处的完整练习。"
+  },
+  {
+    "id": "template-rough-cut",
+    "file": "rough-cut.md",
+    "title": "口播粗剪清单",
+    "summary": "把带时间的转写整理成可回听的剪辑单，标明剪点和限定条件。",
+    "guide": "method-transcript-to-outline",
+    "context": "看原作者的粗剪流程和 13 秒合成练习。"
+  },
+  {
+    "id": "template-draft-review",
+    "file": "draft-review.md",
+    "title": "AI 草稿验收表",
+    "summary": "把草稿和出处并排核对，记录重复错误、待查项与修改建议。",
+    "guide": "method-check-ai-output",
+    "context": "用四条虚构快讯练习审稿和归类错例。"
+  }
+]

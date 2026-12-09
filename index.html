@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>小镇蒸馏家 · TownDistill — Ideas distilled. Tools built.</title>
+  <meta name="description" content="小镇蒸馏家（TownDistill）个人主页：不断探索、学习、创新、优化、迭代。开源 Agent 工具 fbmquant-cli、FBMQuant 楼市量化与 10 篇可复现 AI 实践教程。">
+  <meta property="og:title" content="小镇蒸馏家 · TownDistill">
+  <meta property="og:description" content="Ideas distilled. Tools built. 不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代。">
+  <meta property="og:image" content="https://towndistill.github.io/assets/hero-blue.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="index.html">
+      <img class="brand-avatar" src="assets/avatar-ui.png" alt="小镇蒸馏家头像" width="38" height="38">
+      <span class="brand-text">
+        <span class="brand-cn">小镇蒸馏家</span>
+        <span class="brand-en">TOWNDISTILL</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="index.html#open-source">开源工具</a>
+      <a href="index.html#brands" class="hide-xs">三品牌</a>
+      <a href="index.html#methods">方法书架</a>
+      <a href="index.html#toolkit">工具箱</a>
+      <a class="nav-github" href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-label="品牌开场">
+      <div class="hero-media">
+        <img src="assets/hero-blue.jpg" alt="蒸馏瓶里的海滨小镇主视觉插画" width="1600" height="800" fetchpriority="high" decoding="async">
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">TownDistill · 小镇蒸馏家</span>
+          <h1>Ideas distilled.<br><em>Tools built.</em></h1>
+          <p class="hero-motto-cn">不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</p>
+          <p class="hero-motto-en">Keep Exploring · Keep Learning · Keep Innovating · Keep Optimizing · Keep Iterating</p>
+          <p class="hero-lead">把 AI 方法做成真实可跑的开源工具，把每一轮实践、数据口径与可复现练习沉淀成经得起检验的作品。</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#open-source">探索开源主打 ↗</a>
+            <a class="btn btn-outline-light" href="#methods">翻阅方法书架（10 篇）</a>
+            <a class="btn btn-outline-light" href="#toolkit">工具与离线练习包</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Flagship Open Source -->
+    <section id="open-source" class="section section-dark">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Featured Open Source · 开源主打</span>
+            <h2>fbmquant-cli v0.2.0</h2>
+          </div>
+          <p class="section-desc">面向国内外主流 AI Agent 生态打造的官方会员制楼市量化 CLI 与零依赖标准 MCP Server。</p>
+        </div>
+
+        <div class="oss-grid">
+          <div>
+            <div class="oss-meta">
+              <span class="pill pill-gold">MIT License</span>
+              <span class="pill pill-gold">Python 3.9+ 零第三方依赖</span>
+              <span class="pill pill-gold">MCP / OpenAPI 3.1</span>
+            </div>
+            <h3 class="oss-title">一套客户端，打通国内外 AI 生态</h3>
+            <p class="oss-lead">用结构化、可追溯的官方 JSON 数据通道替代脆弱网页抓取；免费注册 FBMQuant 会员即可领取专属 API Key（40 次/天免费额度）。</p>
+            <ul class="oss-features">
+              <li>内置 3 个标准 MCP 工具：<code>fbmquant_me</code>、<code>fbmquant_market_summary</code>、<code>fbmquant_new_home_lookup</code></li>
+              <li>国内环境零依赖秒装，同时提供 OpenAPI 3.1 插件描述与 OpenAI 兼容 <code>tools-schema</code></li>
+              <li>严格遵守零匿名抓取原则与数据口径追溯，不提供未授权全库批量镜像</li>
+            </ul>
+            <div class="eco-chips" aria-label="支持的 AI 平台">
+              <span class="eco-chip">豆包 / 扣子 Coze</span>
+              <span class="eco-chip">火山方舟 / Trae</span>
+              <span class="eco-chip">腾讯 WorkBuddy</span>
+              <span class="eco-chip">Kimi</span>
+              <span class="eco-chip">智谱 GLM</span>
+              <span class="eco-chip">MiniMax</span>
+              <span class="eco-chip">DeepSeek</span>
+              <span class="eco-chip">Claude / Cursor</span>
+              <span class="eco-chip">OpenClaw</span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="https://github.com/Towndistill/fbmquant-cli" target="_blank" rel="noopener noreferrer">GitHub 源码仓库 ↗</a>
+              <a class="btn btn-outline-light" href="https://www.fbmquant.cn/data-access" target="_blank" rel="noopener noreferrer">Agent 接入文档 ↗</a>
+            </div>
+          </div>
+
+          <div class="code-box" data-tabs>
+            <div class="code-tablist" role="tablist" aria-label="fbmquant-cli 接入方式">
+              <button type="button" role="tab" id="tab-cli" aria-selected="true" tabindex="0">CLI 命令行</button>
+              <button type="button" role="tab" id="tab-mcp" aria-selected="false" tabindex="-1">MCP Server</button>
+              <button type="button" role="tab" id="tab-openapi" aria-selected="false" tabindex="-1">Coze / Function Calling</button>
+            </div>
+            <div class="code-panels">
+              <div role="tabpanel" aria-labelledby="tab-cli">
+                <div class="code-panel-inner">
+                  <div class="code-panel-bar">
+                    <span>bash · 30 秒命令行直查</span>
+                    <button type="button" class="copy-btn" data-copy-target="snippet-cli">复制</button>
+                  </div>
+                  <pre><code id="snippet-cli"># 1. 安装（纯 Python 3.9+ 标准库，国内环境零依赖秒装）
+pip install git+https://github.com/Towndistill/fbmquant-cli.git
+
+# 2. 绑定 FBMQuant 免费会员 API Key（官网微信扫码 1 秒领取）
+fbmquant login &lt;YOUR_API_KEY&gt;
+
+# 3. 命令行直查楼市量化摘要与单盘档案
+fbmquant summary --city xiamen --json
+fbmquant new-home --city xiamen --q 环东万宸</code></pre>
+                </div>
+              </div>
+              <div role="tabpanel" aria-labelledby="tab-mcp" hidden="until-found">
+                <div class="code-panel-inner">
+                  <div class="code-panel-bar">
+                    <span>mcp-config.json · WorkBuddy / Trae / Kimi / Cursor / Claude</span>
+                    <button type="button" class="copy-btn" data-copy-target="snippet-mcp">复制</button>
+                  </div>
+                  <pre><code id="snippet-mcp">{
+  &quot;mcpServers&quot;: {
+    &quot;fbmquant&quot;: {
+      &quot;command&quot;: &quot;fbmquant&quot;,
+      &quot;args&quot;: [&quot;mcp&quot;],
+      &quot;env&quot;: {
+        &quot;FBM_API_KEY&quot;: &quot;替换为您的 FBMQuant 会员 API Key&quot;
+      }
+    }
+  }
+}</code></pre>
+                </div>
+              </div>
+              <div role="tabpanel" aria-labelledby="tab-openapi" hidden="until-found">
+                <div class="code-panel-inner">
+                  <div class="code-panel-bar">
+                    <span>OpenAPI 3.1 / OpenAI tools schema</span>
+                    <button type="button" class="copy-btn" data-copy-target="snippet-openapi">复制</button>
+                  </div>
+                  <pre><code id="snippet-openapi"># 扣子 Coze / 豆包智能体 / Dify：直接导入 OpenAPI 3.1 描述文件
+https://raw.githubusercontent.com/Towndistill/fbmquant-cli/main/integrations/openapi.json
+
+# 火山方舟 / Kimi / 智谱 GLM / MiniMax / DeepSeek Function Calling：
+fbmquant tools-schema</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Three-Brand Matrix -->
+    <section id="brands" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Brand Matrix · 三品牌分工</span>
+            <h2>三条主线，各自聚焦</h2>
+          </div>
+          <p class="section-desc">主站承载方法、开源与实践沉淀；专业数据研究与视频内容系列各自保持清晰边界。</p>
+        </div>
+
+        <div class="brand-grid">
+          <article class="brand-card">
+            <div class="brand-card-head">
+              <img class="brand-badge-img" src="assets/avatar-glass.jpg" alt="小镇蒸馏家玻璃瓶头像" width="54" height="54" loading="lazy">
+              <div>
+                <h3>小镇蒸馏家</h3>
+                <small>TOWNDISTILL · 主品牌与工具箱</small>
+              </div>
+            </div>
+            <p>围绕 AI 工程工作流、开源客户端与可复现教程，把每一次真实踩坑和验证记录蒸馏成他人也能直接复用的方法。</p>
+            <div class="brand-card-foot">
+              <span>开源 · 教程 · 模板</span>
+              <a href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub 主页 ↗</a>
+            </div>
+          </article>
+
+          <article class="brand-card">
+            <div class="brand-card-head">
+              <div class="brand-monogram" aria-hidden="true">FBM</div>
+              <div>
+                <h3>FBMQuant 楼市量化</h3>
+                <small>REAL ESTATE DATA · 数据研究</small>
+              </div>
+            </div>
+            <p>聚焦厦门及重点城市房地产市场数据研究、日频网签追踪、单盘量化档案与会员制 Agent 数据接口。</p>
+            <div class="brand-card-foot">
+              <span>已上线公开站点</span>
+              <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">访问 fbmquant.cn ↗</a>
+            </div>
+          </article>
+
+          <article class="brand-card">
+            <div class="brand-card-head">
+              <img class="brand-badge-img" src="assets/giants-logo.jpg" alt="巨人的答案标志" width="54" height="54" loading="lazy">
+              <div>
+                <h3>巨人的答案</h3>
+                <small>VIDEO SERIES · 人物与商业研究</small>
+              </div>
+            </div>
+            <p>拆解穿越周期的商业案例与人物关键抉择，将一手资料、时间线核对与脚本结构制作成深度视频系列。</p>
+            <div class="brand-card-foot">
+              <span>视频系列筹备中</span>
+              <a href="#methods">查看相关制作方法 →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Methods Library (10 Audited Guides) -->
+    <section id="methods" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Methods &amp; Guides · 方法书架</span>
+            <h2>10 篇已核验的实践教程与方法导读</h2>
+          </div>
+          <p class="section-desc">每篇均标注原始出处、口径边界与可动手练习，点开即进入带章节目录与进度记忆的独立阅读页。</p>
+        </div>
+
+        <div id="resume-banner" class="resume-banner" role="region" aria-label="继续阅读">
+          <div>
+            <span>上次阅读进度：</span>
+            <strong data-resume-label></strong>
+          </div>
+          <a class="btn btn-gold btn-sm" data-resume-link href="#methods">继续上次章节 →</a>
+        </div>
+
+        <div class="library-toolbar">
+          <div class="filter-pills" role="group" aria-label="筛选教程分类">
+            <button type="button" class="filter-pill" data-guide-filter="all" aria-pressed="true">全部（10 篇）</button>
+            <button type="button" class="filter-pill" data-guide-filter="flagship" aria-pressed="false">深度十章教程（2）</button>
+            <button type="button" class="filter-pill" data-guide-filter="method" aria-pressed="false">公开方法导读（8）</button>
+          </div>
+          <div class="search-wrap">
+            <input id="library-search" class="search-input" type="search" placeholder="搜索教程、作者、关键词（按 / 聚焦）" aria-label="搜索方法书架">
+            <button type="button" id="library-search-clear" class="search-clear" aria-label="清空搜索">×</button>
+          </div>
+        </div>
+        <p id="library-search-status" class="search-status" aria-live="polite"></p>
+
+        <div class="flagship-grid">
+          <article class="guide-card flagship" data-guide-card data-guide-kind="flagship" data-search-text="Claude Code 的工作方法：把需求写成可验收的任务 10 章完整实战指南：把一句模糊需求拆解为目标、范围、材料与可执行验收，附完整 Node.js 合成练习与 12 页离线 PDF。 Anthropic · Claude Code 官方文档 + 本站实测练习 把「帮我改好」变成有明确边界和验收命令的任务；看到实际命令输出和边界测试通过，才算交付完成。 01 从一个小任务开始 02 给任务一个能检查的终点 03 先确认你手里的 Claude Code 04 把重复条件写短，把硬约束交给程序 05 动手：复制三个文件，复现一次修复 06 我们真正跑到了哪一步 07 把失败变成下一次能用的信息 08 用到一个网站，怎样才算交付 09 你的练习与验收 10 来源、版本与使用范围">
+  <div class="guide-meta">
+    <span class="pill pill-navy">深度十章教程 · 附练习包与 PDF</span>
+    <span>Anthropic · Claude Code 官方文档 + 本站实测练习</span>
+  </div>
+  <h3><a href="guides/claude-code/">Claude Code 的工作方法：把需求写成可验收的任务</a></h3>
+  <p class="guide-summary">10 章完整实战指南：把一句模糊需求拆解为目标、范围、材料与可执行验收，附完整 Node.js 合成练习与 12 页离线 PDF。</p>
+  <p class="guide-takeaway">把「帮我改好」变成有明确边界和验收命令的任务；看到实际命令输出和边界测试通过，才算交付完成。</p>
+  <div class="guide-foot">
+    <a class="guide-read-link" href="guides/claude-code/">开始阅读 →</a>
+    <div class="guide-extras"><a class="mini-dl" href="downloads/claude-practice.zip" download>练习代码包 ZIP ↓</a><a class="mini-dl" href="downloads/claude-guide.pdf" download>12 页离线 PDF ↓</a><a class="mini-dl" href="downloads/guides/claude-code.md" download>MD ↓</a></div>
+  </div>
+</article><article class="guide-card flagship" data-guide-card data-guide-kind="flagship" data-search-text="卡帕西怎么使用大模型：把资料、工具与程序连成短循环 10 章完整实践路线：区分模型已知、材料明写与待核实项，配套合成 CSV 档案、Python 校验脚本与 11 页离线 PDF。 Andrej Karpathy · How I use LLMs + 本站实测练习 把结论拆成「材料事实、基于事实的建议、目前未知项」三层，涉及计数与汇总时交给程序复算。 01 这本教程要带你完成什么 02 先区分“模型知道”与“材料写了” 03 按任务选工具，不靠一个万能提示 04 准备一份能核对的输入 05 让回答带着证据回来 06 用程序独立检查，而不是让同一句话自证 07 我们自己的实测与局限 08 换一个场景，沿用同一种核对方法 09 学完后做一次反例检查 10 回原作继续深入">
+  <div class="guide-meta">
+    <span class="pill pill-navy">深度十章教程 · 附练习包与 PDF</span>
+    <span>Andrej Karpathy · How I use LLMs + 本站实测练习</span>
+  </div>
+  <h3><a href="guides/karpathy-llms/">卡帕西怎么使用大模型：把资料、工具与程序连成短循环</a></h3>
+  <p class="guide-summary">10 章完整实践路线：区分模型已知、材料明写与待核实项，配套合成 CSV 档案、Python 校验脚本与 11 页离线 PDF。</p>
+  <p class="guide-takeaway">把结论拆成「材料事实、基于事实的建议、目前未知项」三层，涉及计数与汇总时交给程序复算。</p>
+  <div class="guide-foot">
+    <a class="guide-read-link" href="guides/karpathy-llms/">开始阅读 →</a>
+    <div class="guide-extras"><a class="mini-dl" href="downloads/karpathy-practice.zip" download>练习代码包 ZIP ↓</a><a class="mini-dl" href="downloads/karpathy-guide.pdf" download>11 页离线 PDF ↓</a><a class="mini-dl" href="downloads/guides/karpathy-llms.md" download>MD ↓</a></div>
+  </div>
+</article>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card" data-guide-card data-guide-kind="method" data-search-text="Lauren Tan 的 Grok Bot 用法：给每个 Bot 明确的工作 从公开访谈看工程团队怎样委派、交接和检查结果。用两份公开资料，练习做一条有出处的知识视频。 Lauren Tan、Peng Zheng · Peter Yang 访谈 先让一个角色交出能复核的结果，再考虑拆成多个角色。分工时写明输入、交付和谁来验收。 01 从一个明确的角色开始 02 为每个角色写清交接物 03 复制一份任务卡试试 04 用结果决定要不要增加 Bot">
+  <div class="guide-meta">
+    <span class="pill">公开访谈与原创练习</span>
+    <span>Lauren Tan、Peng Zheng · Peter Yang 访谈</span>
+  </div>
+  <h3><a href="guides/grok-bot-workflow/">Lauren Tan 的 Grok Bot 用法：给每个 Bot 明确的工作</a></h3>
+  <p class="guide-summary">从公开访谈看工程团队怎样委派、交接和检查结果。用两份公开资料，练习做一条有出处的知识视频。</p>
+  <p class="guide-takeaway">先让一个角色交出能复核的结果，再考虑拆成多个角色。分工时写明输入、交付和谁来验收。</p>
+  <div class="guide-foot">
+    <a class="guide-read-link" href="guides/grok-bot-workflow/">开始阅读 →</a>
+    <div class="guide-extras"><a class="mini-dl" href="downloads/guides/grok-bot-workflow.md" download>MD ↓</a></div>
+  </div>
+</article><article class="guide-card" data-guide-card data-guide-kind="method" data-search-text="Anthropic 的多智能体研究：一道题值得分几路查？ 从官方工程复盘切入，学习按问题分配精力。练习把公开图表的出处、口径和适用范围分开核查。 Anthropic Engineering 简单事实开一条线。多个互不依赖的方向才值得分开查，每路都交回原文位置和未确认的事项。 01 先判断问题要查多宽 02 用三条线拆一个具体问题 03 给每一路一个停下来的条件 04 比较单路和多路的交付">
+  <div class="guide-meta">
+    <span class="pill">官方工程复盘与原创练习</span>
+    <span>Anthropic Engineering</span>
+  </div>
+  <h3><a href="guides/research-agents/">Anthropic 的多智能体研究：一道题值得分几路查？</a></h3>
+  <p class="guide-summary">从官方工程复盘切入，学习按问题分配精力。练习把公开图表的出处、口径和适用范围分开核查。</p>
+  <p class="guide-takeaway">简单事实开一条线。多个互不依赖的方向才值得分开查，每路都交回原文位置和未确认的事项。</p>
+  <div class="guide-foot">
+    <a class="guide-read-link" href="guides/research-agents/">开始阅读 →</a>
+    <div class="guide-extras"><a class="mini-dl" href="downloads/guides/research-agents.md" download>MD ↓</a></div>
+  </div>
+</article><article class="guide-card" data-guide-card data-guide-kind="method" data-search-text="Teresa Torres 的工作笔记：让 AI 接得住下一期 把固定职责、本期资料和上次交接分开，复用一张角色卡做播客准备。 Teresa Torres · Product Talk 把每次都要说明的要求留在角色卡，把这一次的事实和未知项放进本期资料。用新对话检查交接。 01 给经常重复的工作留一张说明卡 02 只给这一期需要的材料 03 复制这份播客练习 04 检查另一位编辑能否接手 05 原作者怎么做">
+  <div class="guide-meta">
+    <span class="pill">作者公开文章与原创练习</span>
+    <span>Teresa Torres · Product Talk</span>
+  </div>
+  <h3><a href="guides/teresa-work-notes/">Teresa Torres 的工作笔记：让 AI 接得住下一期</a></h3>
+  <p class="guide-summary">把固定职责、本期资料和上次交接分开，复用一张角色卡做播客准备。</p>
+  <p class="guide-takeaway">把每次都要说明的要求留在角色卡，把这一次的事实和未知项放进本期资料。用新对话检查交接。</p>
+  <div class="guide-foot">
+    <a class="guide-read-link" href="guides/teresa-work-notes/">开始阅读 →</a>
+    <div class="guide-extras"><a class="mini-dl" href="downloads/guides/teresa-work-notes.md" download>MD ↓</a></div>
+  </div>
+</article><article class="guide-card" data-guide-card data-guide-kind="method" data-search-text="Simon Willison 的代码移植：先定测试，再交给 AI 读一次有真实测试套件的代码移植，从四个时间码样例学会写验收规则。 Simon Willison 先写最小的可运行检查，再让 AI 实现。交付时看每项结果，然后自己补一个遗漏的边界。 01 先找一个有答案的问题 02 把需求翻译成输入和预期结果 03 把检查结果写进交付 04 别让测试数量代替使用判断">
+  <div class="guide-meta">
+    <span class="pill">作者工程记录与原创练习</span>
+    <span>Simon Willison</span>
+  </div>
+  <h3><a href="guides/tests-first/">Simon Willison 的代码移植：先定测试，再交给 AI</a></h3>
+  <p class="guide-summary">读一次有真实测试套件的代码移植，从四个时间码样例学会写验收规则。</p>
+  <p class="guide-takeaway">先写最小的可运行检查，再让 AI 实现。交付时看每项结果，然后自己补一个遗漏的边界。</p>
+  <div class="guide-foot">
+    <a class="guide-read-link" href="guides/tests-first/">开始阅读 →</a>
+    <div class="guide-extras"><a class="mini-dl" href="downloads/guides/tests-first.md" download>MD ↓</a></div>
+  </div>
+</article><article class="guide-card" data-guide-card data-guide-kind="method" data-search-text="用 Gemini Notebook（原 NotebookLM）读长资料，逐句核对出处 用两份 NASA 公开资料核对登月短片的时间线。把日期、时区和出处放在同一张表里。 Google · Gemini Notebook 每个事件单独列出日期、时区和出处。回到原文核对事件和数据，再写进脚本。 01 带着一个可核对的问题去读 02 用两份材料缩小范围 03 让回答给出可点回的依据 04 点回原文再写进脚本 05 把核对结果留给下一次剪辑">
+  <div class="guide-meta">
+    <span class="pill">官方示范与公开资料练习</span>
+    <span>Google · Gemini Notebook</span>
+  </div>
+  <h3><a href="guides/source-grounded-reading/">用 Gemini Notebook（原 NotebookLM）读长资料，逐句核对出处</a></h3>
+  <p class="guide-summary">用两份 NASA 公开资料核对登月短片的时间线。把日期、时区和出处放在同一张表里。</p>
+  <p class="guide-takeaway">每个事件单独列出日期、时区和出处。回到原文核对事件和数据，再写进脚本。</p>
+  <div class="guide-foot">
+    <a class="guide-read-link" href="guides/source-grounded-reading/">开始阅读 →</a>
+    <div class="guide-extras"><a class="mini-dl" href="downloads/guides/source-grounded-reading.md" download>MD ↓</a></div>
+  </div>
+</article><article class="guide-card" data-guide-card data-guide-kind="method" data-search-text="Werner Robitza 的口播粗剪法：把转写变成剪辑单 用虚构市集口播练习从转写里选段、算时长，并检查剪点是否改变原意。 Werner Robitza 粗剪先拿到素材名、源入点和源出点，再回听检查含义。字幕在最终剪辑上对齐。 01 让 AI 先给一份粗剪单 02 试剪一段虚构口播 03 对照结果，再回素材听一遍 04 把字幕放到最后核对 05 看作者的完整流程">
+  <div class="guide-meta">
+    <span class="pill">作者实践与原创练习</span>
+    <span>Werner Robitza</span>
+  </div>
+  <h3><a href="guides/transcript-to-outline/">Werner Robitza 的口播粗剪法：把转写变成剪辑单</a></h3>
+  <p class="guide-summary">用虚构市集口播练习从转写里选段、算时长，并检查剪点是否改变原意。</p>
+  <p class="guide-takeaway">粗剪先拿到素材名、源入点和源出点，再回听检查含义。字幕在最终剪辑上对齐。</p>
+  <div class="guide-foot">
+    <a class="guide-read-link" href="guides/transcript-to-outline/">开始阅读 →</a>
+    <div class="guide-extras"><a class="mini-dl" href="downloads/guides/transcript-to-outline.md" download>MD ↓</a></div>
+  </div>
+</article><article class="guide-card" data-guide-card data-guide-kind="method" data-search-text="怎么审 AI 草稿：从具体错例找到重复问题 把输入和 AI 草稿并排看，把反复出现的问题写成具体判定规则，再用同一批样本复查。 Hamel Husain、Shreya Shankar 先人工看几条真实任务的输入和输出，再把最严重的错误写成清楚的通过条件。 01 先看草稿错在哪里 02 用四份快讯练一次 03 按问题归类，改一处再试 04 什么时候让 AI 帮忙归类">
+  <div class="guide-meta">
+    <span class="pill">作者评估实践与原创练习</span>
+    <span>Hamel Husain、Shreya Shankar</span>
+  </div>
+  <h3><a href="guides/check-ai-output/">怎么审 AI 草稿：从具体错例找到重复问题</a></h3>
+  <p class="guide-summary">把输入和 AI 草稿并排看，把反复出现的问题写成具体判定规则，再用同一批样本复查。</p>
+  <p class="guide-takeaway">先人工看几条真实任务的输入和输出，再把最严重的错误写成清楚的通过条件。</p>
+  <div class="guide-foot">
+    <a class="guide-read-link" href="guides/check-ai-output/">开始阅读 →</a>
+    <div class="guide-extras"><a class="mini-dl" href="downloads/guides/check-ai-output.md" download>MD ↓</a></div>
+  </div>
+</article><article class="guide-card" data-guide-card data-guide-kind="method" data-search-text="先审资料，再写脚本：把 AI 写稿拆成三步 用两则虚构公园公告，练习资料卡、提纲和口播稿三次交接。关键事实还没核实时，先停下来补查。 Anthropic Engineering 每步先交一份能检查的产物。上一份通过核对后再继续，证据缺失时由编辑补查或调整选题。 01 让每一步交出能检查的东西 02 资料卡先回答「能不能讲」 03 让提纲把范围先说清楚 04 只用通过的提纲写口播">
+  <div class="guide-meta">
+    <span class="pill">官方方法与原创练习</span>
+    <span>Anthropic Engineering</span>
+  </div>
+  <h3><a href="guides/editorial-workflow/">先审资料，再写脚本：把 AI 写稿拆成三步</a></h3>
+  <p class="guide-summary">用两则虚构公园公告，练习资料卡、提纲和口播稿三次交接。关键事实还没核实时，先停下来补查。</p>
+  <p class="guide-takeaway">每步先交一份能检查的产物。上一份通过核对后再继续，证据缺失时由编辑补查或调整选题。</p>
+  <div class="guide-foot">
+    <a class="guide-read-link" href="guides/editorial-workflow/">开始阅读 →</a>
+    <div class="guide-extras"><a class="mini-dl" href="downloads/guides/editorial-workflow.md" download>MD ↓</a></div>
+  </div>
+</article>
+        </div>
+
+        <div id="library-empty" class="empty-state">
+          <p>没有找到匹配的教程或导读。</p>
+          <button type="button" id="library-reset" class="btn btn-outline-dark btn-sm">重置筛选条件</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Toolkit, Interactive NBS Chart & Creator Templates -->
+    <section id="toolkit" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Toolkit &amp; Data Study · 工具箱与离线包</span>
+            <h2>互动图表、可复现练习与原创模板</h2>
+          </div>
+          <p class="section-desc">零门槛直接下载：包含国家统计局蓝金动态图表、离线复现代码包、PDF 读本以及 3 份原创创作检查表。</p>
+        </div>
+
+        <div class="toolkit-layout">
+          <div id="nbs-chart-mount"></div>
+
+          <aside class="downloads-panel">
+            <h3>离线练习包与数据下载</h3>
+            <p>所有压缩包仅包含合成示例输入、任务提示、验证脚本与参考输出，支持离线复跑。</p>
+            <ul class="dl-list">
+              <li class="dl-item">
+                <div>
+                  <strong>Claude Code 练习包 &amp; 12 页 PDF</strong>
+                  <small>Node.js 筛选函数验收实验 + 离线版长文</small>
+                </div>
+                <div class="guide-extras">
+                  <a class="mini-dl" href="downloads/claude-practice.zip" download>ZIP ↓</a>
+                  <a class="mini-dl" href="downloads/claude-guide.pdf" download>PDF ↓</a>
+                </div>
+              </li>
+              <li class="dl-item">
+                <div>
+                  <strong>卡帕西 LLM 练习包 &amp; 11 页 PDF</strong>
+                  <small>合成 CSV 档案证据核对脚本 + 离线版长文</small>
+                </div>
+                <div class="guide-extras">
+                  <a class="mini-dl" href="downloads/karpathy-practice.zip" download>ZIP ↓</a>
+                  <a class="mini-dl" href="downloads/karpathy-guide.pdf" download>PDF ↓</a>
+                </div>
+              </li>
+              <li class="dl-item">
+                <div>
+                  <strong>蓝金动态图表离线模板包</strong>
+                  <small>可修改 data.json 并用 Python 标准库重建</small>
+                </div>
+                <div class="guide-extras">
+                  <a class="mini-dl" href="downloads/fbm-chart-kit.zip" download>ZIP ↓</a>
+                  <a class="mini-dl" href="downloads/fbm-data.csv" download>CSV ↓</a>
+                </div>
+              </li>
+              <li class="dl-item">
+                <div>
+                  <strong>动态图表 1080p 演示视频</strong>
+                  <small>12 秒 1920×1080 / 24fps 无声 MP4 样例</small>
+                </div>
+                <div class="guide-extras">
+                  <a class="mini-dl" href="downloads/fbm-chart-demo.mp4" download>MP4 ↓</a>
+                  <a class="mini-dl" href="downloads/fbm-data.json" download>JSON ↓</a>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="template-grid">
+          <article class="template-card">
+  <span class="pill">原创工作模板 · Markdown</span>
+  <h3><a href="templates/source-check/">资料出处表</a></h3>
+  <p>逐条记录说法、原文位置、数据口径，以及还需要核实的地方。</p>
+  <div class="template-actions">
+    <a class="btn btn-outline-dark btn-sm" href="templates/source-check/">预览与复制 →</a>
+    <a class="mini-dl" style="display:inline-flex;align-items:center;" href="downloads/templates/source-check.md" download>下载 .md ↓</a>
+  </div>
+</article><article class="template-card">
+  <span class="pill">原创工作模板 · Markdown</span>
+  <h3><a href="templates/rough-cut/">口播粗剪清单</a></h3>
+  <p>把带时间的转写整理成可回听的剪辑单，标明剪点和限定条件。</p>
+  <div class="template-actions">
+    <a class="btn btn-outline-dark btn-sm" href="templates/rough-cut/">预览与复制 →</a>
+    <a class="mini-dl" style="display:inline-flex;align-items:center;" href="downloads/templates/rough-cut.md" download>下载 .md ↓</a>
+  </div>
+</article><article class="template-card">
+  <span class="pill">原创工作模板 · Markdown</span>
+  <h3><a href="templates/draft-review/">AI 草稿验收表</a></h3>
+  <p>把草稿和出处并排核对，记录重复错误、待查项与修改建议。</p>
+  <div class="template-actions">
+    <a class="btn btn-outline-dark btn-sm" href="templates/draft-review/">预览与复制 →</a>
+    <a class="mini-dl" style="display:inline-flex;align-items:center;" href="downloads/templates/draft-review.md" download>下载 .md ↓</a>
+  </div>
+</article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="assets/avatar-ui.png" alt="小镇蒸馏家" width="44" height="44" loading="lazy">
+      <div>
+        <strong>小镇蒸馏家 · TownDistill</strong>
+        <span>Ideas distilled. Tools built.</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="index.html#open-source">fbmquant-cli</a>
+      <a href="index.html#methods">方法书架</a>
+      <a href="index.html#toolkit">工具与下载</a>
+      <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant 官网 ↗</a>
+      <a href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+    <div class="footer-copy">
+      <span>小镇蒸馏家 · FBM楼市量化 · 巨人的答案</span>
+      <span>© 2026 TownDistill · 不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</span>
+    </div>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/chart.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

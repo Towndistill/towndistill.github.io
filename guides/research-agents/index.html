@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Anthropic 的多智能体研究：一道题值得分几路查？ · 小镇蒸馏家 TownDistill</title>
+  <meta name="description" content="从官方工程复盘切入，学习按问题分配精力。练习把公开图表的出处、口径和适用范围分开核查。">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="../../index.html">
+      <img class="brand-avatar" src="../../assets/avatar-ui.png" alt="小镇蒸馏家头像" width="38" height="38">
+      <span class="brand-text">
+        <span class="brand-cn">小镇蒸馏家</span>
+        <span class="brand-en">TOWNDISTILL</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../index.html#open-source">开源工具</a>
+      <a href="../../index.html#brands" class="hide-xs">三品牌</a>
+      <a href="../../index.html#methods" aria-current="page">方法书架</a>
+      <a href="../../index.html#toolkit">工具箱</a>
+      <a class="nav-github" href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+  <div class="read-progress" aria-hidden="true"><div class="read-progress-bar"></div></div>
+
+  <header class="reader-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="../../index.html">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="../../index.html#methods">方法书架</a>
+        <span aria-hidden="true">/</span>
+        <span>官方工程复盘与原创练习</span>
+      </nav>
+      <h1>Anthropic 的多智能体研究：一道题值得分几路查？</h1>
+      <p class="reader-summary">从官方工程复盘切入，学习按问题分配精力。练习把公开图表的出处、口径和适用范围分开核查。</p>
+      <div class="reader-meta-row">
+        <span>参考作者：Anthropic Engineering</span>
+        <span>材料口径：工程案例来自 Anthropic 自述。图表任务是可自行尝试的练习。</span>
+      </div>
+      <div class="reader-actions">
+        <a class="btn btn-outline-light btn-sm" href="../../downloads/guides/research-agents.md" download>下载 Markdown ↓</a>
+        <a class="btn btn-outline-light btn-sm" href="../../index.html#methods">← 返回方法书架</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container reader-shell">
+    <aside class="toc-aside" aria-label="章节目录">
+      <p class="toc-title">章节目录（共 4 节）</p>
+      <ul class="toc-list"><li><a href="#sec-1">01 先判断问题要查多宽</a></li><li><a href="#sec-2">02 用三条线拆一个具体问题</a></li><li><a href="#sec-3">03 给每一路一个停下来的条件</a></li><li><a href="#sec-4">04 比较单路和多路的交付</a></li></ul>
+    </aside>
+
+    <article class="article-body" data-guide-slug="research-agents" data-guide-title="Anthropic 的多智能体研究：一道题值得分几路查？">
+      <details class="mobile-toc">
+        <summary>展开章节目录（共 4 节）</summary>
+        <ul class="toc-list" style="margin-top:10px;"><li><a href="#sec-1">01 先判断问题要查多宽</a></li><li><a href="#sec-2">02 用三条线拆一个具体问题</a></li><li><a href="#sec-3">03 给每一路一个停下来的条件</a></li><li><a href="#sec-4">04 比较单路和多路的交付</a></li></ul>
+      </details>
+
+      <div class="takeaway-box">
+        <strong>核心结论 · KEY TAKEAWAY</strong>
+        <p>简单事实开一条线。多个互不依赖的方向才值得分开查，每路都交回原文位置和未确认的事项。</p>
+      </div>
+
+      <div class="prose">
+        <h2 id="sec-1">01 先判断问题要查多宽</h2>
+<p>Anthropic 在发布 Research 的工程复盘里介绍了一个早期错误：简单问题也可能触发 50 个子智能体。它后来明确告诉负责统筹的智能体，简单事实用少量搜索就够，复杂问题才按不同方向派发。原文中的数量是该系统的经验，实际做几路取决于题目和能投入的时间。</p>
+<p>试着比较两个问法。「这份统计是哪天发的？」打开原始发布页就能答。「两份报告为什么看起来互相矛盾？」可能需要分别查指标、统计范围和基期，再把差异摆在一起。</p>
+<h2 id="sec-2">02 用三条线拆一个具体问题</h2>
+<p>以「这张图里的下降能否用来判断某个城市」为练习。任选一张公开图表，找出它对应的原始统计。可以开三个对话，分别给它们不同的任务。</p>
+<div class="table-scroll"><table><thead><tr><th>分工</th><th>交付</th></tr></thead><tbody><tr><td>查出处</td><td>发布单位、发布日期、表名、链接</td></tr><tr><td>查口径</td><td>时间、地区、单位、分母、比较基准</td></tr><tr><td>查边界</td><td>图表能支持的说法、还需要哪些城市级数据</td></tr></tbody></table></div>
+<p>每一路只交三到五条。把重复来源合并，找不到的数据留空。读者可以先手动逐个执行。三项确实能独立开始时，再比较并行是否值得。</p>
+<h2 id="sec-3">03 给每一路一个停下来的条件</h2>
+<div class="code-block"><div class="code-block-head"><span>text</span><button type="button" class="copy-btn" data-copy-target="research-agents-code-1">复制代码</button></div><pre><code id="research-agents-code-1">任务：只核对这张图的统计口径。
+输入：图表、官方发布页。
+输出：时间、地区、单位、同比基准。每项附原文位置。
+如果发布页没有给出某项，标成「待查」。
+查到表和附注即可提交。把城市推断留给下一步。</code></pre></div>
+<p>汇总的时候逐句点回出处。某条数据全国同比下降，只能直接支持该全国性指标的变化。要讲某城市，需要额外的当地统计或能佐证这句话的资料。</p>
+<h2 id="sec-4">04 比较单路和多路的交付</h2>
+<p>同一道题先用一个对话做一次，再按上表分工做一次。记下三件事：花了多久、漏掉几个口径、结论能否被原文直接支持。如果多路只是重复抄同一份摘要，下次把分工缩回一个对话。本页提供自行比较的步骤，结果取决于你使用的题目和资料。</p>
+<p>原作：<a href="https://www.anthropic.com/research/multi-agent-research-system" target="_blank" rel="noopener noreferrer">Anthropic Engineering · How we built our multi-agent research system</a>。可从架构和委派两节开始读。</p>
+      </div>
+
+      <section class="sources-box"><h3>原始出处与核对说明</h3><ul class="source-list"><li><a href="https://www.anthropic.com/research/multi-agent-research-system" target="_blank" rel="noopener noreferrer">How we built our multi-agent research system ↗</a> <span class="pill">官方工程文章</span><small>2025-06-13 发布。文中数量及性能是原团队在特定系统里的记录。</small></li></ul></section>
+      <section class="related-box"><h3>继续关联阅读</h3><div class="related-grid"><a class="related-card" href="../../guides/karpathy-llms/"><strong>卡帕西怎么使用大模型：把资料、工具与程序连成短循环 →</strong><span>继续练习让结论对应到具体材料，并保留数据缺口。</span></a><a class="related-card" href="../../index.html#toolkit"><strong>国家统计局蓝金动态图表与口径核对 →</strong><span>拿一份实际引用官方统计的图表练习核对口径。</span></a></div></section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="../../assets/avatar-ui.png" alt="小镇蒸馏家" width="44" height="44" loading="lazy">
+      <div>
+        <strong>小镇蒸馏家 · TownDistill</strong>
+        <span>Ideas distilled. Tools built.</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="../../index.html#open-source">fbmquant-cli</a>
+      <a href="../../index.html#methods">方法书架</a>
+      <a href="../../index.html#toolkit">工具与下载</a>
+      <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant 官网 ↗</a>
+      <a href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+    <div class="footer-copy">
+      <span>小镇蒸馏家 · FBM楼市量化 · 巨人的答案</span>
+      <span>© 2026 TownDistill · 不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</span>
+    </div>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

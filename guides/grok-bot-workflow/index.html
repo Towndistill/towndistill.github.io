@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lauren Tan 的 Grok Bot 用法：给每个 Bot 明确的工作 · 小镇蒸馏家 TownDistill</title>
+  <meta name="description" content="从公开访谈看工程团队怎样委派、交接和检查结果。用两份公开资料，练习做一条有出处的知识视频。">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="../../index.html">
+      <img class="brand-avatar" src="../../assets/avatar-ui.png" alt="小镇蒸馏家头像" width="38" height="38">
+      <span class="brand-text">
+        <span class="brand-cn">小镇蒸馏家</span>
+        <span class="brand-en">TOWNDISTILL</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../index.html#open-source">开源工具</a>
+      <a href="../../index.html#brands" class="hide-xs">三品牌</a>
+      <a href="../../index.html#methods" aria-current="page">方法书架</a>
+      <a href="../../index.html#toolkit">工具箱</a>
+      <a class="nav-github" href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+  <div class="read-progress" aria-hidden="true"><div class="read-progress-bar"></div></div>
+
+  <header class="reader-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="../../index.html">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="../../index.html#methods">方法书架</a>
+        <span aria-hidden="true">/</span>
+        <span>公开访谈与原创练习</span>
+      </nav>
+      <h1>Lauren Tan 的 Grok Bot 用法：给每个 Bot 明确的工作</h1>
+      <p class="reader-summary">从公开访谈看工程团队怎样委派、交接和检查结果。用两份公开资料，练习做一条有出处的知识视频。</p>
+      <div class="reader-meta-row">
+        <span>参考作者：Lauren Tan、Peng Zheng · Peter Yang 访谈</span>
+        <span>材料口径：整理 Peter Yang 公开访谈和 AI Engineer 大会演讲。文章中的任务卡由我们编写。</span>
+      </div>
+      <div class="reader-actions">
+        <a class="btn btn-outline-light btn-sm" href="../../downloads/guides/grok-bot-workflow.md" download>下载 Markdown ↓</a>
+        <a class="btn btn-outline-light btn-sm" href="../../index.html#methods">← 返回方法书架</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container reader-shell">
+    <aside class="toc-aside" aria-label="章节目录">
+      <p class="toc-title">章节目录（共 4 节）</p>
+      <ul class="toc-list"><li><a href="#sec-1">01 从一个明确的角色开始</a></li><li><a href="#sec-2">02 为每个角色写清交接物</a></li><li><a href="#sec-3">03 复制一份任务卡试试</a></li><li><a href="#sec-4">04 用结果决定要不要增加 Bot</a></li></ul>
+    </aside>
+
+    <article class="article-body" data-guide-slug="grok-bot-workflow" data-guide-title="Lauren Tan 的 Grok Bot 用法：给每个 Bot 明确的工作">
+      <details class="mobile-toc">
+        <summary>展开章节目录（共 4 节）</summary>
+        <ul class="toc-list" style="margin-top:10px;"><li><a href="#sec-1">01 从一个明确的角色开始</a></li><li><a href="#sec-2">02 为每个角色写清交接物</a></li><li><a href="#sec-3">03 复制一份任务卡试试</a></li><li><a href="#sec-4">04 用结果决定要不要增加 Bot</a></li></ul>
+      </details>
+
+      <div class="takeaway-box">
+        <strong>核心结论 · KEY TAKEAWAY</strong>
+        <p>先让一个角色交出能复核的结果，再考虑拆成多个角色。分工时写明输入、交付和谁来验收。</p>
+      </div>
+
+      <div class="prose">
+        <h2 id="sec-1">01 从一个明确的角色开始</h2>
+<p>在 Peter Yang 的公开访谈中，Grok Bot 工程负责人 Lauren Tan 和设计负责人 Peng Zheng 合计展示了 14 个工作与生活中的 Bot。这个数字是访谈展示的示例总数。每个人的配置和当时并行运行的数量，访谈没有给出统一口径。</p>
+<p>Lauren 的工程协调 Bot 会接收大任务，把可分开的部分交给各自负责不同功能的 Bot。分工前，先看事情能不能各自完成。如果两个角色必须反复等对方补资料，就先串行试一次。</p>
+<p><a href="https://www.youtube.com/watch?v=xZ5TEaleUdg&amp;t=1522s" target="_blank" rel="noopener noreferrer">回到访谈 25:22，听 Lauren 介绍工程分工</a></p>
+<h2 id="sec-2">02 为每个角色写清交接物</h2>
+<p>把这个思路用到一条知识视频上。先拿两篇公开资料，让三个角色顺次完成下表。可以在同一个聊天工具里开三次对话。</p>
+<div class="table-scroll"><table><thead><tr><th>角色</th><th>它收到什么</th><th>它交出什么</th></tr></thead><tbody><tr><td>资料员</td><td>同一个问题和两个原始链接</td><td>一张来源表，带作者、日期和对应段落</td></tr><tr><td>核验员</td><td>来源表和原始链接</td><td>哪些说法有原文支持，哪些仍待确认</td></tr><tr><td>撰稿人</td><td>已核实的说法</td><td>一段中文口播草稿，关键判断带来源编号</td></tr></tbody></table></div>
+<p>协调可以先由自己做。资料员交来的出处打不开时，让它说明卡在哪里。撰稿人看到缺证据的地方时，把它提成一个待查问题。</p>
+<h2 id="sec-3">03 复制一份任务卡试试</h2>
+<p>选择两份关于同一主题的公开资料。例如，把主持人的访谈页和大会演讲页并排整理，看看它们分别能支持哪些说法。先把链接填进去，再把下面的任务卡交给资料员。</p>
+<div class="code-block"><div class="code-block-head"><span>text</span><button type="button" class="copy-btn" data-copy-target="grok-bot-workflow-code-1">复制代码</button></div><pre><code id="grok-bot-workflow-code-1">问题：一组 Bot 可以怎样分工，怎样证明输出能用？
+输入：[A] 原始链接一，[B] 原始链接二。
+请最多提取三条可验证的事实。
+每条给出来源编号、对应段落或视频时间和核对状态。
+打不开或原文未说明的内容，填入待核实项。
+交付来源表，供下一位编辑复查。</code></pre></div>
+<h2 id="sec-4">04 用结果决定要不要增加 Bot</h2>
+<p>访谈也谈到验证工作和逐步建立信任。我们把它用在这个练习中：随手挑两句草稿，点回原文，看出处能否直接支持结论。下一轮把其中一个链接换成一篇只转述原作的文章，看看核验角色能否指出需要追到原始材料。最后由编辑确认用哪几句。</p>
+<p>如果单次对话已经能交出同样清楚的结果，保留单次对话即可。这里给的是编辑练习和检查方式，运行效果请用自己的样例判断。</p>
+<ul><li><a href="https://www.youtube.com/watch?v=xZ5TEaleUdg&amp;t=856s" target="_blank" rel="noopener noreferrer">访谈 14:16 · 给 Bot 的工作加上检查</a></li><li><a href="https://www.youtube.com/watch?v=xZ5TEaleUdg&amp;t=2339s" target="_blank" rel="noopener noreferrer">访谈 38:59 · 怎样逐步交给 Bot 更多工作</a></li><li><a href="https://ai.engineer/code/2026/talks/lauren-tan" target="_blank" rel="noopener noreferrer">AI Engineer 大会原页 · Lauren Tan 的工程验证案例</a></li></ul>
+      </div>
+
+      <section class="sources-box"><h3>原始出处与核对说明</h3><ul class="source-list"><li><a href="https://www.youtube.com/watch?v=xZ5TEaleUdg" target="_blank" rel="noopener noreferrer">Peter Yang 原始访谈 · We Built Grok Bot ↗</a> <span class="pill">公开访谈</span><small>两位来宾合计展示 14 个示例。可从 14:16、25:22、38:59 回到相关片段。</small></li><li><a href="https://creatoreconomy.so/p/grok-bot-team-14-best-bots-peng-zheng-lauren-tan" target="_blank" rel="noopener noreferrer">主持人的节目说明与时间表 ↗</a> <span class="pill">主持人原始说明</span><small>采用公开简介与章节索引。</small></li><li><a href="https://ai.engineer/code/2026/talks/lauren-tan" target="_blank" rel="noopener noreferrer">Lauren Tan 在 AI Engineer 的原始演讲 ↗</a> <span class="pill">大会原页</span><small>参照对工作成果做可重复检查的部分。</small></li></ul></section>
+      <section class="related-box"><h3>继续关联阅读</h3><div class="related-grid"><a class="related-card" href="../../guides/research-agents/"><strong>Anthropic 的多智能体研究：一道题值得分几路查？ →</strong><span>继续了解如何判断一件事适不适合多个智能体并行。</span></a></div></section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="../../assets/avatar-ui.png" alt="小镇蒸馏家" width="44" height="44" loading="lazy">
+      <div>
+        <strong>小镇蒸馏家 · TownDistill</strong>
+        <span>Ideas distilled. Tools built.</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="../../index.html#open-source">fbmquant-cli</a>
+      <a href="../../index.html#methods">方法书架</a>
+      <a href="../../index.html#toolkit">工具与下载</a>
+      <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant 官网 ↗</a>
+      <a href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+    <div class="footer-copy">
+      <span>小镇蒸馏家 · FBM楼市量化 · 巨人的答案</span>
+      <span>© 2026 TownDistill · 不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</span>
+    </div>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

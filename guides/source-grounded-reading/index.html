@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>用 Gemini Notebook（原 NotebookLM）读长资料，逐句核对出处 · 小镇蒸馏家 TownDistill</title>
+  <meta name="description" content="用两份 NASA 公开资料核对登月短片的时间线。把日期、时区和出处放在同一张表里。">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="../../index.html">
+      <img class="brand-avatar" src="../../assets/avatar-ui.png" alt="小镇蒸馏家头像" width="38" height="38">
+      <span class="brand-text">
+        <span class="brand-cn">小镇蒸馏家</span>
+        <span class="brand-en">TOWNDISTILL</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../index.html#open-source">开源工具</a>
+      <a href="../../index.html#brands" class="hide-xs">三品牌</a>
+      <a href="../../index.html#methods" aria-current="page">方法书架</a>
+      <a href="../../index.html#toolkit">工具箱</a>
+      <a class="nav-github" href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+  <div class="read-progress" aria-hidden="true"><div class="read-progress-bar"></div></div>
+
+  <header class="reader-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="../../index.html">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="../../index.html#methods">方法书架</a>
+        <span aria-hidden="true">/</span>
+        <span>官方示范与公开资料练习</span>
+      </nav>
+      <h1>用 Gemini Notebook（原 NotebookLM）读长资料，逐句核对出处</h1>
+      <p class="reader-summary">用两份 NASA 公开资料核对登月短片的时间线。把日期、时区和出处放在同一张表里。</p>
+      <div class="reader-meta-row">
+        <span>参考作者：Google · Gemini Notebook</span>
+        <span>材料口径：参考 Google I/O 的公开笔记本。登月日期和时区已人工对照 NASA 原文。</span>
+      </div>
+      <div class="reader-actions">
+        <a class="btn btn-outline-light btn-sm" href="../../downloads/guides/source-grounded-reading.md" download>下载 Markdown ↓</a>
+        <a class="btn btn-outline-light btn-sm" href="../../index.html#methods">← 返回方法书架</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container reader-shell">
+    <aside class="toc-aside" aria-label="章节目录">
+      <p class="toc-title">章节目录（共 5 节）</p>
+      <ul class="toc-list"><li><a href="#sec-1">01 带着一个可核对的问题去读</a></li><li><a href="#sec-2">02 用两份材料缩小范围</a></li><li><a href="#sec-3">03 让回答给出可点回的依据</a></li><li><a href="#sec-4">04 点回原文再写进脚本</a></li><li><a href="#sec-5">05 把核对结果留给下一次剪辑</a></li></ul>
+    </aside>
+
+    <article class="article-body" data-guide-slug="source-grounded-reading" data-guide-title="用 Gemini Notebook（原 NotebookLM）读长资料，逐句核对出处">
+      <details class="mobile-toc">
+        <summary>展开章节目录（共 5 节）</summary>
+        <ul class="toc-list" style="margin-top:10px;"><li><a href="#sec-1">01 带着一个可核对的问题去读</a></li><li><a href="#sec-2">02 用两份材料缩小范围</a></li><li><a href="#sec-3">03 让回答给出可点回的依据</a></li><li><a href="#sec-4">04 点回原文再写进脚本</a></li><li><a href="#sec-5">05 把核对结果留给下一次剪辑</a></li></ul>
+      </details>
+
+      <div class="takeaway-box">
+        <strong>核心结论 · KEY TAKEAWAY</strong>
+        <p>每个事件单独列出日期、时区和出处。回到原文核对事件和数据，再写进脚本。</p>
+      </div>
+
+      <div class="prose">
+        <h2 id="sec-1">01 带着一个可核对的问题去读</h2>
+<p>Google 曾把 I/O 大会的演讲、产品演示和文章整理进一个公开笔记本，读者可以直接追问某项发布。这个做法适合拿来做一期知识内容的资料准备。先写下要讲清的一句话，再挑能回答它的材料。Google 在 2026 年 7 月宣布把 NotebookLM 更名为 Gemini Notebook，旧教程里的 NotebookLM 指的是同一产品。</p>
+<h2 id="sec-2">02 用两份材料缩小范围</h2>
+<p>试着为一条登月短片整理时间线。新建笔记本，只加入这两份公开资料。A 用来了解事件经过，B 用来查任务记录与时区。</p>
+<ul><li>A：<a href="https://www.nasa.gov/history/apollo-11-mission-overview/" target="_blank" rel="noopener noreferrer">NASA 的阿波罗 11 号任务综述</a></li><li>B：<a href="https://www.nasa.gov/wp-content/uploads/2023/04/sp-4029.pdf" target="_blank" rel="noopener noreferrer">NASA 数据手册《Apollo by the Numbers》</a>，定位到 Apollo 11 章节的着陆段落和时间表。</li></ul>
+<h2 id="sec-3">03 让回答给出可点回的依据</h2>
+<p>在来源栏选中 A 和 B，把下面的问题贴进对话。每行只处理一个事件，方便把表格直接交给写稿的人。</p>
+<div class="code-block"><div class="code-block-head"><span>text</span><button type="button" class="copy-btn" data-copy-target="source-grounded-reading-code-1">复制代码</button></div><pre><code id="source-grounded-reading-code-1">查阿波罗 11 号登月舱着陆，以及阿姆斯特朗脚首次触及月面。
+每件事一行，列事件、日期、时间、原文时区和出处。
+带上可点开的引文或 PDF 页码。资料只写日期时，保留原有精度。
+日期差异先核对时区。材料没有交代的细节标「待查」。</code></pre></div>
+<h2 id="sec-4">04 点回原文再写进脚本</h2>
+<p>点开引文，往前后各读一段。看它指向的是舱体着陆、宇航员走出舱门，还是脚接触月面。再核对日期与时区是否用同一口径。下面两行来自资料 B 的任务记录，视频字幕里把时区一起写上。</p>
+<div class="table-scroll"><table><thead><tr><th>事件</th><th>GMT</th><th>美国东部夏令时间（EDT）</th></tr></thead><tbody><tr><td>登月舱着陆</td><td>1969-07-20 20:17:39</td><td>1969-07-20 16:17:39</td></tr><tr><td>阿姆斯特朗首次踏上月面</td><td>1969-07-21 02:56:15</td><td>1969-07-20 22:56:15</td></tr></tbody></table></div>
+<p>先保留经自己复核的两行，再写成一句口播。上面的时间来自人工查阅 NASA 数据手册。跑完练习后，用同样的办法抽查任意两句 AI 摘要，看看引文能否支持整句，包括数字、时间和范围。</p>
+<h2 id="sec-5">05 把核对结果留给下一次剪辑</h2>
+<p>做一张四列的小表，依次记下脚本句子、来源位置、已确认的细节和还要查的细节。发现引文只带回综述时，再追问「请在资料 B 的着陆段落里找两个事件，并保留原时区」。如果 PDF 获取失败，可以用 <a href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm" target="_blank" rel="noopener noreferrer">NASA 的任务摘要网页</a> 继续练习。把出处附在字幕稿旁，日后改一句也能回到原文复核。</p>
+<ul><li><a href="https://blog.google/innovation-and-ai/products/notebooklm/notebooklm-google-io-2026/" target="_blank" rel="noopener noreferrer">Google I/O 2026 的公开笔记本示范</a></li><li><a href="https://support.google.com/gemininotebook/answer/16179559" target="_blank" rel="noopener noreferrer">Google 的对话与引文使用说明</a></li></ul>
+      </div>
+
+      <section class="sources-box"><h3>原始出处与核对说明</h3><ul class="source-list"><li><a href="https://blog.google/innovation-and-ai/products/notebooklm/notebooklm-google-io-2026/" target="_blank" rel="noopener noreferrer">Google I/O 2026 的公开笔记本示范 ↗</a> <span class="pill">官方示范</span><small>2026-05-27 发布。用公开讲演、演示和文章组成笔记本。</small></li><li><a href="https://support.google.com/gemininotebook/answer/16179559" target="_blank" rel="noopener noreferrer">Google 官方帮助 · 使用对话和引文 ↗</a> <span class="pill">官方文档</span><small>查看如何选中资料、点回引文并查看上下文。</small></li><li><a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/" target="_blank" rel="noopener noreferrer">Google 的 Gemini Notebook 更名说明 ↗</a> <span class="pill">官方发布</span><small>2026-07-16 发布。旧导览中的 NotebookLM 是同一产品。</small></li><li><a href="https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm" target="_blank" rel="noopener noreferrer">NASA · Apollo by the Numbers 任务摘要 ↗</a> <span class="pill">官方任务档案</span><small>在着陆叙述中核对着陆和首次踏上月面的时间。</small></li></ul></section>
+      <section class="related-box"><h3>继续关联阅读</h3><div class="related-grid"><a class="related-card" href="../../guides/transcript-to-outline/"><strong>Werner Robitza 的口播粗剪法：把转写变成剪辑单 →</strong><span>资料核实、口播录好后，挑出可以回听和调整的片段。</span></a><a class="related-card" href="../../guides/research-agents/"><strong>Anthropic 的多智能体研究：一道题值得分几路查？ →</strong><span>需要查多个独立方向时，再比较怎样拆开资料任务。</span></a></div></section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="../../assets/avatar-ui.png" alt="小镇蒸馏家" width="44" height="44" loading="lazy">
+      <div>
+        <strong>小镇蒸馏家 · TownDistill</strong>
+        <span>Ideas distilled. Tools built.</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="../../index.html#open-source">fbmquant-cli</a>
+      <a href="../../index.html#methods">方法书架</a>
+      <a href="../../index.html#toolkit">工具与下载</a>
+      <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant 官网 ↗</a>
+      <a href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+    <div class="footer-copy">
+      <span>小镇蒸馏家 · FBM楼市量化 · 巨人的答案</span>
+      <span>© 2026 TownDistill · 不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</span>
+    </div>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

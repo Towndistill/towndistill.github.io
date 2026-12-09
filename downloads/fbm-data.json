@@ -1,0 +1,35 @@
+{
+  "title": "2025 年全国房地产市场",
+  "period": "2025 全年",
+  "source": "国家统计局 · 表 1",
+  "source_url": "https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962324.html",
+  "published_on": "2026-01-19",
+  "checked_on": "2026-11-24",
+  "basis": "上年可比口径 = 100；本年指数 = 100 + 官方同比增速。不是官方景气指数，不反推上年绝对量。",
+  "metrics": [
+    {
+      "id": "area",
+      "short": "销售面积",
+      "label": "新建商品房销售面积",
+      "value": 88101,
+      "unit": "万平方米",
+      "yoy": -8.7
+    },
+    {
+      "id": "sales",
+      "short": "销售额",
+      "label": "新建商品房销售额",
+      "value": 83937,
+      "unit": "亿元",
+      "yoy": -12.6
+    },
+    {
+      "id": "investment",
+      "short": "开发投资",
+      "label": "房地产开发投资",
+      "value": 82788,
+      "unit": "亿元",
+      "yoy": -17.2
+    }
+  ]
+}

@@ -274,17 +274,20 @@ def render_markdown(md_text: str, code_prefix: str) -> tuple[str, list[tuple[str
 
 def page_header(prefix: str, active: str = "") -> str:
     return f"""<a class="skip-link" href="#main">跳到主要内容</a>
+<div id="cyber-cursor" class="cyber-cursor" aria-hidden="true"></div>
+<div id="cyber-cursor-dot" class="cyber-cursor-dot" aria-hidden="true"></div>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand-link" href="{prefix}index.html">
-      <img class="brand-avatar" src="{prefix}assets/avatar-ui.png" alt="小镇蒸馏家头像" width="38" height="38">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <img class="brand-avatar" src="{prefix}assets/avatar-ui.png" alt="小镇蒸馏家头像" width="34" height="34">
       <span class="brand-text">
         <span class="brand-cn">小镇蒸馏家</span>
         <span class="brand-en">TOWNDISTILL</span>
       </span>
     </a>
     <nav class="site-nav" aria-label="主导航">
-      <a href="{prefix}index.html#open-source">开源工具</a>
+      <a href="{prefix}index.html#open-source">开源实验室</a>
       <a href="{prefix}index.html#brands" class="hide-xs">三品牌</a>
       <a href="{prefix}index.html#methods"{' aria-current="page"' if active == 'methods' else ''}>方法书架</a>
       <a href="{prefix}index.html#toolkit"{' aria-current="page"' if active == 'toolkit' else ''}>工具箱</a>
@@ -294,26 +297,31 @@ def page_header(prefix: str, active: str = "") -> str:
 </header>"""
 
 
-def page_footer(prefix: str) -> str:
+def page_footer(prefix: str, is_home: bool = False) -> str:
+    replay_btn = '<button type="button" class="replay-btn" data-replay-opening>重看开场 ↺</button>' if is_home else ""
     return f"""<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <img src="{prefix}assets/avatar-ui.png" alt="小镇蒸馏家" width="44" height="44" loading="lazy">
-      <div>
-        <strong>小镇蒸馏家 · TownDistill</strong>
-        <span>Ideas distilled. Tools built.</span>
+  <div class="container">
+    <p class="footer-wordmark" aria-hidden="true">TOWNDISTILL</p>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="{prefix}assets/avatar-ui.png" alt="小镇蒸馏家" width="44" height="44" loading="lazy">
+        <div>
+          <strong>小镇蒸馏家 · TownDistill</strong>
+          <span>Ideas distilled. Tools built.</span>
+        </div>
       </div>
-    </div>
-    <div class="footer-links">
-      <a href="{prefix}index.html#open-source">fbmquant-cli</a>
-      <a href="{prefix}index.html#methods">方法书架</a>
-      <a href="{prefix}index.html#toolkit">工具与下载</a>
-      <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant 官网 ↗</a>
-      <a href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-    </div>
-    <div class="footer-copy">
-      <span>小镇蒸馏家 · FBM楼市量化 · 巨人的答案</span>
-      <span>© 2026 TownDistill · 不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</span>
+      <div class="footer-links">
+        {replay_btn}
+        <a href="{prefix}index.html#open-source">fbmquant-cli</a>
+        <a href="{prefix}index.html#methods">方法书架</a>
+        <a href="{prefix}index.html#toolkit">工具与下载</a>
+        <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant 官网 ↗</a>
+        <a href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+      <div class="footer-copy">
+        <span>小镇蒸馏家 · FBM楼市量化 · 巨人的答案</span>
+        <span>© 2026 TownDistill · 不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</span>
+      </div>
     </div>
   </div>
 </footer>
@@ -420,7 +428,7 @@ def build() -> None:
   <link rel="icon" type="image/png" href="../../assets/favicon.png">
   <link rel="stylesheet" href="../../assets/styles.css">
 </head>
-<body>
+<body class="is-subpage">
   {page_header("../../", active="methods")}
   <div class="read-progress" aria-hidden="true"><div class="read-progress-bar"></div></div>
 
@@ -511,7 +519,7 @@ def build() -> None:
   <link rel="icon" type="image/png" href="../../assets/favicon.png">
   <link rel="stylesheet" href="../../assets/styles.css">
 </head>
-<body>
+<body class="is-subpage">
   {page_header("../../", active="toolkit")}
   <header class="reader-hero">
     <div class="container">
@@ -560,15 +568,16 @@ def build() -> None:
     # 3. Build homepage cards HTML
     flagship_cards = []
     method_cards = []
-    for g in all_guides:
+    for idx, g in enumerate(all_guides, start=1):
+        num = f"NO.{idx:02d}"
         extras = "".join(
             f'<a class="mini-dl" href="{esc(d["href"])}" download>{esc(d["label"])} ↓</a>'
             for d in g.get("downloads", [])
         )
-        card = f"""<article class="guide-card{' flagship' if g['kind'] == 'flagship' else ''}" data-guide-card data-guide-kind="{esc(g['kind'])}" data-search-text="{esc(guide_search_texts[g['slug']])}">
+        card = f"""<article class="guide-card reveal{' flagship' if g['kind'] == 'flagship' else ''}" data-guide-card data-guide-kind="{esc(g['kind'])}" data-search-text="{esc(guide_search_texts[g['slug']])}">
   <div class="guide-meta">
-    <span class="pill{' pill-navy' if g['kind'] == 'flagship' else ''}">{esc(g["badge"])}</span>
-    <span>{esc(g.get("source_author", ""))}</span>
+    <span class="guide-num">{num}</span>
+    <span class="pill{' pill-gold' if g['kind'] == 'flagship' else ' pill-cyan'}">{esc(g["badge"])}</span>
   </div>
   <h3><a href="guides/{esc(g['slug'])}/">{esc(g["title"])}</a></h3>
   <p class="guide-summary">{esc(g["summary"])}</p>
@@ -584,10 +593,10 @@ def build() -> None:
             method_cards.append(card)
 
     template_cards = []
-    for t in templates_list:
+    for idx, t in enumerate(templates_list, start=1):
         template_cards.append(
-            f"""<article class="template-card">
-  <span class="pill">原创工作模板 · Markdown</span>
+            f"""<article class="template-card reveal">
+  <span class="pill">TEMPLATE {idx:02d} · Markdown</span>
   <h3><a href="templates/{esc(t['slug'])}/">{esc(t["title"])}</a></h3>
   <p>{esc(t["summary"])}</p>
   <div class="template-actions">
@@ -625,13 +634,22 @@ https://raw.githubusercontent.com/Towndistill/fbmquant-cli/main/integrations/ope
 # 火山方舟 / Kimi / 智谱 GLM / MiniMax / DeepSeek Function Calling：
 fbmquant tools-schema"""
 
+    marquee_unit = (
+        '<span>不断探索 <i class="sep">✦</i> KEEP EXPLORING <i class="sep">✦</i> '
+        '不断学习 <i class="sep">✦</i> KEEP LEARNING <i class="sep">✦</i> '
+        '不断创新 <i class="sep">✦</i> KEEP INNOVATING <i class="sep">✦</i> '
+        '不断优化 <i class="sep">✦</i> KEEP OPTIMIZING <i class="sep">✦</i> '
+        '不断迭代 <i class="sep">✦</i> KEEP ITERATING <i class="sep">✦</i> '
+        'AI AGENT <i class="sep">✦</i> MCP SERVER <i class="sep">✦</i></span>'
+    )
+
     index_html = f"""<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>小镇蒸馏家 · TownDistill — Ideas distilled. Tools built.</title>
-  <meta name="description" content="小镇蒸馏家（TownDistill）个人主页：不断探索、学习、创新、优化、迭代。开源 Agent 工具 fbmquant-cli、FBMQuant 楼市量化与 10 篇可复现 AI 实践教程。">
+  <meta name="description" content="小镇蒸馏家（TownDistill）个人官网：AI 与赛博蓝金蒸馏工作室。开源 Agent 工具 fbmquant-cli、FBMQuant 楼市量化与 10 篇可复现 AI 实践教程。">
   <meta property="og:title" content="小镇蒸馏家 · TownDistill">
   <meta property="og:description" content="Ideas distilled. Tools built. 不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代。">
   <meta property="og:image" content="{SITE_URL}/assets/hero-blue.jpg">
@@ -639,48 +657,117 @@ fbmquant tools-schema"""
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+  <!-- 0. Ultra-Fast Cyber Boot Curtain -->
+  <div id="boot-loader" class="boot-loader" aria-hidden="true">
+    <div class="boot-inner">
+      <img class="boot-mark" src="assets/avatar-ui.png" alt="" width="68" height="68">
+      <div class="boot-meta">
+        <span>DISTILLING SIGNAL</span>
+        <span id="boot-pct">000</span>
+      </div>
+      <div class="boot-track"><div id="boot-bar" class="boot-bar"></div></div>
+      <div class="boot-brand">小镇蒸馏家 · TOWNDISTILL</div>
+    </div>
+  </div>
+
   {page_header("")}
 
   <main id="main">
-    <!-- Hero -->
-    <section class="hero" aria-label="品牌开场">
-      <div class="hero-media">
-        <img src="assets/hero-blue.jpg" alt="蒸馏瓶里的海滨小镇主视觉插画" width="1600" height="800" fetchpriority="high" decoding="async">
-        <div class="hero-scrim" aria-hidden="true"></div>
-      </div>
-      <div class="container hero-content">
-        <div class="hero-copy">
-          <span class="hero-eyebrow">TownDistill · 小镇蒸馏家</span>
-          <h1>Ideas distilled.<br><em>Tools built.</em></h1>
-          <p class="hero-motto-cn">不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</p>
-          <p class="hero-motto-en">Keep Exploring · Keep Learning · Keep Innovating · Keep Optimizing · Keep Iterating</p>
-          <p class="hero-lead">把 AI 方法做成真实可跑的开源工具，把每一轮实践、数据口径与可复现练习沉淀成经得起检验的作品。</p>
-          <div class="hero-actions">
-            <a class="btn btn-gold" href="#open-source">探索开源主打 ↗</a>
-            <a class="btn btn-outline-light" href="#methods">翻阅方法书架（10 篇）</a>
-            <a class="btn btn-outline-light" href="#toolkit">工具与离线练习包</a>
+    <!-- 1. Pinned Cinematic Hero + Distillation Flask Scroll Portal -->
+    <section id="portal-track" class="portal-track" aria-label="赛博蓝金蒸馏瓶开场">
+      <div class="portal-stage">
+        <div class="portal-camera" aria-hidden="true">
+          <img src="assets/hero-blue.jpg" alt="蒸馏瓶里的海滨小镇主视觉" width="1600" height="800" fetchpriority="high" decoding="async">
+        </div>
+        <div class="portal-scrim" aria-hidden="true"></div>
+        <div class="portal-sheen" aria-hidden="true"></div>
+
+        <div class="portal-rings" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+
+        <div class="hero-hud" aria-hidden="true">
+          <div class="container hero-hud-inner">
+            <span class="hud-pill">● ONLINE · BATCH 2026.12 · 10 GUIDES · MCP v0.2</span>
+            <span class="hero-hud-right">TOWNDISTILL.GITHUB.IO // AI &amp; CYBER STUDIO</span>
           </div>
         </div>
+
+        <div class="container hero-stage-copy">
+          <div class="hero-copy-wrap">
+            <span class="hero-kicker">AI STUDIO // CYBER DISTILLATION LAB</span>
+            <h1 class="hero-giant"><span class="accent">小</span>镇蒸馏家</h1>
+            <p class="hero-en-sub">Ideas distilled. Tools built.</p>
+            <div class="hero-motto-box">
+              <p class="hero-motto-cn">不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</p>
+              <p class="hero-motto-en">Keep Exploring · Keep Learning · Keep Innovating · Keep Optimizing · Keep Iterating</p>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="#open-source">进入开源实验室 ↗</a>
+              <a class="btn btn-cyber" href="#methods">方法书架（10 篇）</a>
+              <a class="btn btn-outline-light" href="#toolkit">工具箱 &amp; 离线包</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mid-Scroll Cyber Reticle diving into the Distillation Flask -->
+        <div id="portal-reticle" class="portal-reticle" aria-hidden="true">
+          <div class="reticle-core">
+            <svg class="reticle-svg" viewBox="0 0 400 400" fill="none">
+              <g class="reticle-ring-spin">
+                <circle cx="200" cy="200" r="184" stroke="rgba(56,217,255,0.45)" stroke-width="1" stroke-dasharray="6 8"/>
+                <circle cx="200" cy="200" r="158" stroke="rgba(232,194,107,0.5)" stroke-width="1.5" stroke-dasharray="48 16 12 16"/>
+              </g>
+              <line x1="200" y1="6" x2="200" y2="28" stroke="#38d9ff" stroke-width="1.5"/>
+              <line x1="200" y1="372" x2="200" y2="394" stroke="#38d9ff" stroke-width="1.5"/>
+              <line x1="6" y1="200" x2="28" y2="200" stroke="#e8c26b" stroke-width="1.5"/>
+              <line x1="372" y1="200" x2="394" y2="200" stroke="#e8c26b" stroke-width="1.5"/>
+            </svg>
+            <div class="reticle-readout">
+              <span class="reticle-tag">CHAMBER LOCKED // DISTILLATION PORTAL</span>
+              <p>把实践，<em>蒸馏成作品</em>。</p>
+              <div class="reticle-telemetry">
+                <span>CLI · MCP v0.2</span>
+                <span>10 AUDITED GUIDES</span>
+                <span>ZERO NOISE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="portal-cue" aria-hidden="true">
+          <span class="cue-chevrons">⌄</span>
+          <span>向下滑动，潜入蒸馏瓶里的小镇</span>
+        </div>
+        <button type="button" id="skip-portal" class="skip-portal">跳过开场 ↓</button>
       </div>
     </section>
 
-    <!-- Section 1: Flagship Open Source -->
-    <section id="open-source" class="section section-dark">
+    <!-- Cyber Marquee Divider -->
+    <div id="marquee-band" class="marquee-band" aria-label="品牌动态横幅">
+      <div class="marquee-track">
+        {marquee_unit}{marquee_unit}
+      </div>
+      <button type="button" id="marquee-toggle" class="marquee-toggle" aria-label="暂停或继续滚动横幅">暂停 Ⅱ</button>
+    </div>
+
+    <!-- Section 01: Open Source Lab -->
+    <section id="open-source" class="section section-cyber">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
-            <span class="section-kicker">Featured Open Source · 开源主打</span>
+            <span class="section-num">01 // OPEN SOURCE LAB</span>
             <h2>fbmquant-cli v0.2.0</h2>
           </div>
           <p class="section-desc">面向国内外主流 AI Agent 生态打造的官方会员制楼市量化 CLI 与零依赖标准 MCP Server。</p>
         </div>
 
-        <div class="oss-grid">
+        <div class="oss-grid reveal">
           <div>
             <div class="oss-meta">
-              <span class="pill pill-gold">MIT License</span>
+              <span class="pill pill-cyan">MIT LICENSE</span>
               <span class="pill pill-gold">Python 3.9+ 零第三方依赖</span>
-              <span class="pill pill-gold">MCP / OpenAPI 3.1</span>
+              <span class="pill pill-cyan">MCP · OpenAPI 3.1</span>
             </div>
             <h3 class="oss-title">一套客户端，打通国内外 AI 生态</h3>
             <p class="oss-lead">用结构化、可追溯的官方 JSON 数据通道替代脆弱网页抓取；免费注册 FBMQuant 会员即可领取专属 API Key（40 次/天免费额度）。</p>
@@ -702,21 +789,21 @@ fbmquant tools-schema"""
             </div>
             <div class="hero-actions">
               <a class="btn btn-gold" href="https://github.com/Towndistill/fbmquant-cli" target="_blank" rel="noopener noreferrer">GitHub 源码仓库 ↗</a>
-              <a class="btn btn-outline-light" href="https://www.fbmquant.cn/data-access" target="_blank" rel="noopener noreferrer">Agent 接入文档 ↗</a>
+              <a class="btn btn-cyber" href="https://www.fbmquant.cn/data-access" target="_blank" rel="noopener noreferrer">Agent 接入文档 ↗</a>
             </div>
           </div>
 
           <div class="code-box" data-tabs>
             <div class="code-tablist" role="tablist" aria-label="fbmquant-cli 接入方式">
-              <button type="button" role="tab" id="tab-cli" aria-selected="true" tabindex="0">CLI 命令行</button>
-              <button type="button" role="tab" id="tab-mcp" aria-selected="false" tabindex="-1">MCP Server</button>
-              <button type="button" role="tab" id="tab-openapi" aria-selected="false" tabindex="-1">Coze / Function Calling</button>
+              <button type="button" role="tab" id="tab-cli" aria-selected="true" tabindex="0">01. CLI</button>
+              <button type="button" role="tab" id="tab-mcp" aria-selected="false" tabindex="-1">02. MCP Server</button>
+              <button type="button" role="tab" id="tab-openapi" aria-selected="false" tabindex="-1">03. Coze / Tools</button>
             </div>
             <div class="code-panels">
               <div role="tabpanel" aria-labelledby="tab-cli">
                 <div class="code-panel-inner">
                   <div class="code-panel-bar">
-                    <span>bash · 30 秒命令行直查</span>
+                    <span>bash // 30 秒命令行直查</span>
                     <button type="button" class="copy-btn" data-copy-target="snippet-cli">复制</button>
                   </div>
                   <pre><code id="snippet-cli">{esc(cli_snippet)}</code></pre>
@@ -725,7 +812,7 @@ fbmquant tools-schema"""
               <div role="tabpanel" aria-labelledby="tab-mcp" hidden="until-found">
                 <div class="code-panel-inner">
                   <div class="code-panel-bar">
-                    <span>mcp-config.json · WorkBuddy / Trae / Kimi / Cursor / Claude</span>
+                    <span>mcp-config.json // WorkBuddy · Trae · Kimi · Cursor · Claude</span>
                     <button type="button" class="copy-btn" data-copy-target="snippet-mcp">复制</button>
                   </div>
                   <pre><code id="snippet-mcp">{esc(mcp_snippet)}</code></pre>
@@ -734,7 +821,7 @@ fbmquant tools-schema"""
               <div role="tabpanel" aria-labelledby="tab-openapi" hidden="until-found">
                 <div class="code-panel-inner">
                   <div class="code-panel-bar">
-                    <span>OpenAPI 3.1 / OpenAI tools schema</span>
+                    <span>OpenAPI 3.1 // Coze · 火山方舟 · GLM · DeepSeek</span>
                     <button type="button" class="copy-btn" data-copy-target="snippet-openapi">复制</button>
                   </div>
                   <pre><code id="snippet-openapi">{esc(openapi_snippet)}</code></pre>
@@ -746,21 +833,22 @@ fbmquant tools-schema"""
       </div>
     </section>
 
-    <!-- Section 2: Three-Brand Matrix -->
-    <section id="brands" class="section section-alt">
+    <!-- Section 02: Three-Brand Matrix -->
+    <section id="brands" class="section section-paper">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
-            <span class="section-kicker">Brand Matrix · 三品牌分工</span>
+            <span class="section-num">02 // BRAND SYSTEM</span>
             <h2>三条主线，各自聚焦</h2>
           </div>
           <p class="section-desc">主站承载方法、开源与实践沉淀；专业数据研究与视频内容系列各自保持清晰边界。</p>
         </div>
 
         <div class="brand-grid">
-          <article class="brand-card">
+          <article class="brand-card reveal">
+            <span class="card-index">NO.01</span>
             <div class="brand-card-head">
-              <img class="brand-badge-img" src="assets/avatar-glass.jpg" alt="小镇蒸馏家玻璃瓶头像" width="54" height="54" loading="lazy">
+              <img class="brand-badge-img" src="assets/avatar-glass.jpg" alt="小镇蒸馏家玻璃瓶头像" width="56" height="56" loading="lazy">
               <div>
                 <h3>小镇蒸馏家</h3>
                 <small>TOWNDISTILL · 主品牌与工具箱</small>
@@ -773,7 +861,8 @@ fbmquant tools-schema"""
             </div>
           </article>
 
-          <article class="brand-card">
+          <article class="brand-card reveal">
+            <span class="card-index">NO.02</span>
             <div class="brand-card-head">
               <div class="brand-monogram" aria-hidden="true">FBM</div>
               <div>
@@ -788,9 +877,10 @@ fbmquant tools-schema"""
             </div>
           </article>
 
-          <article class="brand-card">
+          <article class="brand-card reveal">
+            <span class="card-index">NO.03</span>
             <div class="brand-card-head">
-              <img class="brand-badge-img" src="assets/giants-logo.jpg" alt="巨人的答案标志" width="54" height="54" loading="lazy">
+              <img class="brand-badge-img" src="assets/giants-logo.jpg" alt="巨人的答案标志" width="56" height="56" loading="lazy">
               <div>
                 <h3>巨人的答案</h3>
                 <small>VIDEO SERIES · 人物与商业研究</small>
@@ -806,12 +896,12 @@ fbmquant tools-schema"""
       </div>
     </section>
 
-    <!-- Section 3: Methods Library (10 Audited Guides) -->
-    <section id="methods" class="section">
+    <!-- Section 03: Field Notes / Methods Library (10 Audited Guides) -->
+    <section id="methods" class="section section-cyber">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
-            <span class="section-kicker">Methods &amp; Guides · 方法书架</span>
+            <span class="section-num">03 // FIELD NOTES &amp; GUIDES</span>
             <h2>10 篇已核验的实践教程与方法导读</h2>
           </div>
           <p class="section-desc">每篇均标注原始出处、口径边界与可动手练习，点开即进入带章节目录与进度记忆的独立阅读页。</p>
@@ -848,23 +938,23 @@ fbmquant tools-schema"""
 
         <div id="library-empty" class="empty-state">
           <p>没有找到匹配的教程或导读。</p>
-          <button type="button" id="library-reset" class="btn btn-outline-dark btn-sm">重置筛选条件</button>
+          <button type="button" id="library-reset" class="btn btn-cyber btn-sm">重置筛选条件</button>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Toolkit, Interactive NBS Chart & Creator Templates -->
-    <section id="toolkit" class="section section-alt">
+    <!-- Section 04: Toolkit, Interactive NBS Chart & Creator Templates -->
+    <section id="toolkit" class="section section-paper">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
-            <span class="section-kicker">Toolkit &amp; Data Study · 工具箱与离线包</span>
+            <span class="section-num">04 // DISTILLATION TOOLKIT</span>
             <h2>互动图表、可复现练习与原创模板</h2>
           </div>
           <p class="section-desc">零门槛直接下载：包含国家统计局蓝金动态图表、离线复现代码包、PDF 读本以及 3 份原创创作检查表。</p>
         </div>
 
-        <div class="toolkit-layout">
+        <div class="toolkit-layout reveal">
           <div id="nbs-chart-mount"></div>
 
           <aside class="downloads-panel">
@@ -922,7 +1012,7 @@ fbmquant tools-schema"""
     </section>
   </main>
 
-  {page_footer("")}
+  {page_footer("", is_home=True)}
   <script src="assets/chart.js" defer></script>
   <script src="assets/site.js" defer></script>
 </body>

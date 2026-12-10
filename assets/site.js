@@ -2,6 +2,10 @@
   'use strict';
 
   const STORAGE_KEY = 'towndistill.reading.v1';
+  const BOOT_KEY = 'towndistill.booted.v2';
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.documentElement.classList.add('js-ready');
+
   const toastEl = document.getElementById('toast');
   let toastTimer = 0;
 
@@ -13,18 +17,217 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('visible'), 2200);
   }
 
-  // 1. Copy buttons (code blocks & templates)
+  // 0. Crisp 0.8s Cyber Boot Curtain (GPU transform only; replays via button)
+  const bootEl = document.getElementById('boot-loader');
+  const bootBar = document.getElementById('boot-bar');
+  const bootPct = document.getElementById('boot-pct');
+
+  function runBootLoader(force) {
+    if (!bootEl || reduceMotion.matches) {
+      if (bootEl) bootEl.classList.add('done');
+      return;
+    }
+    const alreadySeen = sessionStorage.getItem(BOOT_KEY) === '1';
+    if (alreadySeen && !force && location.hash) {
+      bootEl.classList.add('done');
+      return;
+    }
+    bootEl.classList.remove('done');
+    const start = performance.now();
+    const duration = force ? 720 : 680;
+    function step(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      if (bootBar) bootBar.style.transform = `scaleX(${eased.toFixed(3)})`;
+      if (bootPct) bootPct.textContent = String(Math.round(eased * 100)).padStart(3, '0');
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        sessionStorage.setItem(BOOT_KEY, '1');
+        setTimeout(() => bootEl.classList.add('done'), 110);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+  runBootLoader(false);
+
+  // Replay opening button
+  document.querySelectorAll('[data-replay-opening]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      runBootLoader(true);
+    });
+  });
+
+  // 1. 60fps Distillation Flask Scroll Portal (single rAF, GPU transform + opacity only)
+  const portalTrack = document.getElementById('portal-track');
+  const portalReticle = document.getElementById('portal-reticle');
+  const siteHeader = document.querySelector('.site-header');
+
+  if (portalTrack && !reduceMotion.matches) {
+    let ticking = false;
+
+    function updatePortal() {
+      ticking = false;
+      const rect = portalTrack.getBoundingClientRect();
+      const scrollable = Math.max(1, portalTrack.offsetHeight - window.innerHeight);
+      const raw = -rect.top / scrollable;
+      const p = Math.max(0, Math.min(1, raw));
+
+      portalTrack.style.setProperty('--p', p.toFixed(4));
+
+      if (siteHeader) {
+        siteHeader.classList.toggle('scrolled', window.scrollY > 40);
+      }
+
+      // Reticle fades in smoothly during mid-dive (0.30 -> 0.56) and settles out (0.82 -> 1.0)
+      if (portalReticle) {
+        let ro = 0;
+        if (p > 0.28 && p < 0.56) ro = (p - 0.28) / 0.28;
+        else if (p >= 0.56 && p <= 0.84) ro = 1;
+        else if (p > 0.84) ro = Math.max(0, 1 - (p - 0.84) / 0.16);
+        const rs = 0.88 + ro * 0.12;
+        portalReticle.style.opacity = ro.toFixed(3);
+        portalReticle.style.transform = `scale3d(${rs.toFixed(3)}, ${rs.toFixed(3)}, 1)`;
+      }
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updatePortal);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updatePortal();
+
+    // Subtle mouse sheen on desktop fine pointers
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      let sheenRaf = 0;
+      portalTrack.addEventListener('pointermove', (e) => {
+        if (sheenRaf) return;
+        const { clientX, clientY } = e;
+        sheenRaf = requestAnimationFrame(() => {
+          sheenRaf = 0;
+          const r = portalTrack.getBoundingClientRect();
+          if (r.bottom < 0) return;
+          portalTrack.style.setProperty('--gx', `${((clientX / window.innerWidth) * 100).toFixed(1)}%`);
+          portalTrack.style.setProperty('--gy', `${((clientY / window.innerHeight) * 100).toFixed(1)}%`);
+        });
+      }, { passive: true });
+    }
+  } else if (siteHeader) {
+    siteHeader.classList.add('scrolled');
+  }
+
+  // Skip portal button
+  const skipBtn = document.getElementById('skip-portal');
+  if (skipBtn) {
+    skipBtn.addEventListener('click', () => {
+      const target = document.getElementById('open-source');
+      if (target) target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    });
+  }
+
+  // 2. Subtle Cyber Ring Cursor (desktop fine pointers only, 0 layout reads)
+  const cursorRing = document.getElementById('cyber-cursor');
+  const cursorDot = document.getElementById('cyber-cursor-dot');
+  if (cursorRing && cursorDot && matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.matches) {
+    let mx = -100, my = -100, rx = -100, ry = -100, rafId = 0, active = false;
+
+    function animCursor() {
+      rx += (mx - rx) * 0.22;
+      ry += (my - ry) * 0.22;
+      const half = cursorRing.classList.contains('hovering') ? 24 : 17;
+      cursorRing.style.transform = `translate3d(${(rx - half).toFixed(1)}px, ${(ry - half).toFixed(1)}px, 0)`;
+      cursorDot.style.transform = `translate3d(${(mx - 2.5).toFixed(1)}px, ${(my - 2.5).toFixed(1)}px, 0)`;
+      if (Math.abs(mx - rx) > 0.3 || Math.abs(my - ry) > 0.3) {
+        rafId = requestAnimationFrame(animCursor);
+      } else {
+        rafId = 0;
+      }
+    }
+
+    document.addEventListener('pointermove', (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      if (!active) {
+        active = true;
+        rx = mx;
+        ry = my;
+        cursorRing.classList.add('active');
+        cursorDot.classList.add('active');
+      }
+      const interactive = Boolean(e.target.closest('a, button, input, summary, [role="tab"]'));
+      cursorRing.classList.toggle('hovering', interactive);
+      cursorDot.classList.toggle('hovering', interactive);
+      if (!rafId) rafId = requestAnimationFrame(animCursor);
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+      active = false;
+      cursorRing.classList.remove('active');
+      cursorDot.classList.remove('active');
+    });
+  }
+
+  // 3. Tactile Click Ripple on primary buttons
+  if (!reduceMotion.matches) {
+    document.addEventListener('pointerdown', (e) => {
+      const target = e.target.closest('.btn, .filter-pill, .copy-btn');
+      if (!target || target.disabled) return;
+      target.classList.add('has-ripple');
+      const r = target.getBoundingClientRect();
+      const dot = document.createElement('span');
+      dot.className = 'click-ripple';
+      dot.style.left = `${e.clientX - r.left}px`;
+      dot.style.top = `${e.clientY - r.top}px`;
+      target.append(dot);
+      dot.animate(
+        [
+          { transform: 'translate(-50%,-50%) scale(0)', opacity: 0.45 },
+          { transform: 'translate(-50%,-50%) scale(5.5)', opacity: 0 }
+        ],
+        { duration: 280, easing: 'ease-out' }
+      ).finished.catch(() => {}).finally(() => dot.remove());
+    });
+  }
+
+  // 4. Scroll Reveal Observer (single lightweight observer, unobserving once shown)
+  const reveals = Array.from(document.querySelectorAll('.reveal'));
+  if (reveals.length && !reduceMotion.matches && 'IntersectionObserver' in window) {
+    const revObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revObs.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -60px 0px', threshold: 0.05 });
+    reveals.forEach((el) => revObs.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('in-view'));
+  }
+
+  // 5. Marquee Pause Toggle (WCAG 2.2.2)
+  const marqueeBand = document.getElementById('marquee-band');
+  const marqueeToggle = document.getElementById('marquee-toggle');
+  if (marqueeBand && marqueeToggle) {
+    marqueeToggle.addEventListener('click', () => {
+      const paused = marqueeBand.classList.toggle('paused');
+      marqueeToggle.textContent = paused ? '继续 ▷' : '暂停 Ⅱ';
+    });
+  }
+
+  // 6. Copy buttons
   document.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-copy-target], [data-copy-raw]');
     if (!btn) return;
-    let text = '';
-    if (btn.dataset.copyRaw) {
-      const src = document.getElementById(btn.dataset.copyRaw);
-      text = src ? src.textContent : '';
-    } else if (btn.dataset.copyTarget) {
-      const target = document.getElementById(btn.dataset.copyTarget);
-      text = target ? target.textContent : '';
-    }
+    const id = btn.dataset.copyRaw || btn.dataset.copyTarget;
+    const target = id ? document.getElementById(id) : null;
+    const text = target ? target.textContent : '';
     if (!text) return;
     try {
       await navigator.clipboard.writeText(text);
@@ -37,7 +240,7 @@
     }
   });
 
-  // 2. Accessible Code Tabs (selection follows focus + hidden="until-found" beforematch sync)
+  // 7. Accessible Code Tabs (selection follows focus + hidden="until-found" beforematch sync)
   document.querySelectorAll('[data-tabs]').forEach((wrap) => {
     const tabs = Array.from(wrap.querySelectorAll('[role="tab"]'));
     const panels = Array.from(wrap.querySelectorAll('[role="tabpanel"]'));
@@ -50,11 +253,8 @@
       });
       panels.forEach((p) => {
         const match = p.getAttribute('aria-labelledby') === tab.id;
-        if (match) {
-          p.removeAttribute('hidden');
-        } else {
-          p.setAttribute('hidden', 'until-found');
-        }
+        if (match) p.removeAttribute('hidden');
+        else p.setAttribute('hidden', 'until-found');
       });
       if (shouldFocus) {
         tab.focus();
@@ -85,7 +285,7 @@
     });
   });
 
-  // 3. Homepage Library Filter & Instant Search
+  // 8. Homepage Library Filter & Instant Search
   const filterButtons = Array.from(document.querySelectorAll('[data-guide-filter]'));
   const searchInput = document.getElementById('library-search');
   const searchClear = document.getElementById('library-search-clear');
@@ -114,13 +314,9 @@
       if (searchClear) searchClear.classList.toggle('visible', q.length > 0);
       if (emptyState) emptyState.classList.toggle('visible', shown === 0);
       if (searchStatus) {
-        if (q) {
-          searchStatus.textContent = `匹配 “${searchInput.value.trim()}”：共 ${shown} 篇内容`;
-        } else if (activeFilter !== 'all') {
-          searchStatus.textContent = `当前分类共 ${shown} 篇内容`;
-        } else {
-          searchStatus.textContent = '';
-        }
+        if (q) searchStatus.textContent = `MATCH "${searchInput.value.trim()}" // ${shown} RESULTS`;
+        else if (activeFilter !== 'all') searchStatus.textContent = `FILTER // ${shown} GUIDES`;
+        else searchStatus.textContent = '';
       }
     }
 
@@ -142,43 +338,27 @@
       });
     }
 
-    if (searchClear && searchInput) {
-      searchClear.addEventListener('click', () => {
-        searchInput.value = '';
-        activeFilter = 'all';
-        filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.guideFilter === 'all')));
-        applyFilter();
-        searchInput.focus();
-      });
-    }
-
+    const resetAll = () => {
+      if (searchInput) searchInput.value = '';
+      activeFilter = 'all';
+      filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.guideFilter === 'all')));
+      applyFilter();
+    };
+    if (searchClear) searchClear.addEventListener('click', () => { resetAll(); searchInput?.focus(); });
     const resetBtn = document.getElementById('library-reset');
-    if (resetBtn && searchInput) {
-      resetBtn.addEventListener('click', () => {
-        searchInput.value = '';
-        activeFilter = 'all';
-        filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.guideFilter === 'all')));
-        applyFilter();
-      });
-    }
+    if (resetBtn) resetBtn.addEventListener('click', resetAll);
   }
 
-  // 4. Local Reading Progress (save on reader page, show Resume banner on homepage)
+  // 9. Local Reading Progress
   function loadReadingState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       return raw ? JSON.parse(raw) : null;
-    } catch {
-      return null;
-    }
+    } catch { return null; }
   }
 
   function saveReadingState(state) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      /* ignore private mode storage errors */
-    }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
   }
 
   const resumeBanner = document.getElementById('resume-banner');
@@ -187,17 +367,13 @@
     if (saved && saved.url && saved.title) {
       const label = resumeBanner.querySelector('[data-resume-label]');
       const link = resumeBanner.querySelector('[data-resume-link]');
-      if (label) {
-        label.textContent = saved.chapter ? `${saved.title} · ${saved.chapter}` : saved.title;
-      }
-      if (link) {
-        link.href = saved.hash ? `${saved.url}#${saved.hash}` : saved.url;
-      }
+      if (label) label.textContent = saved.chapter ? `${saved.title} · ${saved.chapter}` : saved.title;
+      if (link) link.href = saved.hash ? `${saved.url}#${saved.hash}` : saved.url;
       resumeBanner.classList.add('visible');
     }
   }
 
-  // 5. Reader Page: TOC Highlighting + Progress Saving + Scroll Bar Fallback
+  // 10. Reader Page: TOC Highlighting + Progress Saving + Scroll Bar Fallback
   const articleEl = document.querySelector('[data-guide-slug]');
   if (articleEl) {
     const slug = articleEl.dataset.guideSlug;
@@ -209,14 +385,7 @@
     function markActive(id) {
       tocLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
       const h = headings.find((el) => el.id === id);
-      saveReadingState({
-        slug,
-        title,
-        url,
-        hash: id,
-        chapter: h ? h.textContent.trim() : '',
-        updatedAt: Date.now()
-      });
+      saveReadingState({ slug, title, url, hash: id, chapter: h ? h.textContent.trim() : '', updatedAt: Date.now() });
     }
 
     if (headings.length) {
@@ -226,11 +395,8 @@
         if (visible.length) markActive(visible[0].target.id);
       }, { rootMargin: '-90px 0px -65% 0px', threshold: 0 });
       headings.forEach((h) => observer.observe(h));
-    } else {
-      saveReadingState({ slug, title, url, hash: '', chapter: '', updatedAt: Date.now() });
     }
 
-    // Fallback for browsers without CSS scroll-driven animations
     if (!CSS.supports('animation-timeline', 'scroll()')) {
       const bar = document.querySelector('.read-progress-bar');
       const updateBar = () => {
@@ -243,7 +409,7 @@
     }
   }
 
-  // 6. Mount NBS Interactive Blue-Gold Chart on Homepage
+  // 11. Mount NBS Interactive Blue-Gold Chart
   const chartMount = document.getElementById('nbs-chart-mount');
   if (chartMount && window.TownChart) {
     window.TownChart.mount(chartMount);

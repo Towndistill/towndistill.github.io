@@ -1,0 +1,43 @@
+[
+  {
+    "id": "fbmquant-cli",
+    "eyebrow": "开源项目 · MIT",
+    "title": "fbmquant-cli",
+    "desc": "一行命令，让 AI 助手读懂楼市数据。支持命令行、MCP 与主流 Agent 平台插件。",
+    "compat": "兼容 Claude · Cursor · Kimi · 豆包 Coze · DeepSeek · WorkBuddy",
+    "image": "work-cli",
+    "terminal": true,
+    "links": [
+      {"label": "GitHub ↗", "href": "https://github.com/Towndistill/fbmquant-cli", "primary": true},
+      {"label": "接入文档 ↗", "href": "https://www.fbmquant.cn/data-access", "primary": false}
+    ]
+  },
+  {
+    "id": "fbmquant",
+    "eyebrow": "数据研究",
+    "title": "FBMQuant 楼市量化",
+    "desc": "厦门及重点城市的房地产数据：每日成交、新房档案与市场报告。",
+    "image": "work-fbm",
+    "logo": "assets/fbmquant-logo.jpg",
+    "logo_alt": "FBMQuant 房不卖楼市量化徽章",
+    "terminal": false,
+    "status": "公开站点",
+    "links": [
+      {"label": "访问 fbmquant.cn ↗", "href": "https://www.fbmquant.cn", "primary": false}
+    ]
+  },
+  {
+    "id": "giants",
+    "eyebrow": "视频系列",
+    "title": "巨人的答案",
+    "desc": "拆解穿越周期的商业人物与关键抉择。",
+    "image": "work-giants",
+    "logo": "assets/giants-logo.jpg",
+    "logo_alt": "巨人的答案标志",
+    "terminal": false,
+    "status": "即将上线",
+    "links": [
+      {"label": "看相关制作笔记 →", "href": "notes/", "primary": false}
+    ]
+  }
+]

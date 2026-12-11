@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>小镇蒸馏家 · TownDistill</title>
+  <subtitle>小镇蒸馏家（TownDistill）：把 AI 实践蒸馏成工具、方法和作品。开源项目、学习笔记与每日 AI 精选。</subtitle>
+  <link href="https://towndistill.github.io/feed.xml" rel="self"/>
+  <link href="https://towndistill.github.io/"/>
+  <id>https://towndistill.github.io/</id>
+  <updated>2026-12-11T07:46:21Z</updated>
+  <entry>
+    <id>https://towndistill.github.io/guides/claude-code/</id>
+    <title>Claude Code 的工作方法：把需求写成可验收的任务</title>
+    <link href="https://towndistill.github.io/guides/claude-code/"/>
+    <updated>2026-12-11T07:46:21Z</updated>
+    <summary>10 章完整实战指南：把一句模糊需求拆解为目标、范围、材料与可执行验收，附完整 Node.js 合成练习与 12 页离线 PDF。</summary>
+  </entry>
+  <entry>
+    <id>https://towndistill.github.io/guides/karpathy-llms/</id>
+    <title>卡帕西怎么使用大模型：把资料、工具与程序连成短循环</title>
+    <link href="https://towndistill.github.io/guides/karpathy-llms/"/>
+    <updated>2026-12-11T07:46:21Z</updated>
+    <summary>10 章完整实践路线：区分模型已知、材料明写与待核实项，配套合成 CSV 档案、Python 校验脚本与 11 页离线 PDF。</summary>
+  </entry>
+  <entry>
+    <id>https://towndistill.github.io/guides/grok-bot-workflow/</id>
+    <title>Lauren Tan 的 Grok Bot 用法：给每个 Bot 明确的工作</title>
+    <link href="https://towndistill.github.io/guides/grok-bot-workflow/"/>
+    <updated>2026-12-11T07:46:21Z</updated>
+    <summary>从公开访谈看工程团队怎样委派、交接和检查结果。用两份公开资料，练习做一条有出处的知识视频。</summary>
+  </entry>
+  <entry>
+    <id>https://towndistill.github.io/guides/research-agents/</id>
+    <title>Anthropic 的多智能体研究：一道题值得分几路查？</title>
+    <link href="https://towndistill.github.io/guides/research-agents/"/>
+    <updated>2026-12-11T07:46:21Z</updated>
+    <summary>从官方工程复盘切入，学习按问题分配精力。练习把公开图表的出处、口径和适用范围分开核查。</summary>
+  </entry>
+  <entry>
+    <id>https://towndistill.github.io/guides/teresa-work-notes/</id>
+    <title>Teresa Torres 的工作笔记：让 AI 接得住下一期</title>
+    <link href="https://towndistill.github.io/guides/teresa-work-notes/"/>
+    <updated>2026-12-11T07:46:21Z</updated>
+    <summary>把固定职责、本期资料和上次交接分开，复用一张角色卡做播客准备。</summary>
+  </entry>
+  <entry>
+    <id>https://towndistill.github.io/guides/tests-first/</id>
+    <title>Simon Willison 的代码移植：先定测试，再交给 AI</title>
+    <link href="https://towndistill.github.io/guides/tests-first/"/>
+    <updated>2026-12-11T07:46:21Z</updated>
+    <summary>读一次有真实测试套件的代码移植，从四个时间码样例学会写验收规则。</summary>
+  </entry>
+  <entry>
+    <id>https://towndistill.github.io/guides/source-grounded-reading/</id>
+    <title>用 Gemini Notebook（原 NotebookLM）读长资料，逐句核对出处</title>
+    <link href="https://towndistill.github.io/guides/source-grounded-reading/"/>
+    <updated>2026-12-11T07:46:21Z</updated>
+    <summary>用两份 NASA 公开资料核对登月短片的时间线。把日期、时区和出处放在同一张表里。</summary>
+  </entry>
+  <entry>
+    <id>https://towndistill.github.io/guides/transcript-to-outline/</id>
+    <title>Werner Robitza 的口播粗剪法：把转写变成剪辑单</title>
+    <link href="https://towndistill.github.io/guides/transcript-to-outline/"/>
+    <updated>2026-12-11T07:46:21Z</updated>
+    <summary>用虚构市集口播练习从转写里选段、算时长，并检查剪点是否改变原意。</summary>
+  </entry>
+  <entry>
+    <id>https://towndistill.github.io/guides/check-ai-output/</id>
+    <title>怎么审 AI 草稿：从具体错例找到重复问题</title>
+    <link href="https://towndistill.github.io/guides/check-ai-output/"/>
+    <updated>2026-12-11T07:46:21Z</updated>
+    <summary>把输入和 AI 草稿并排看，把反复出现的问题写成具体判定规则，再用同一批样本复查。</summary>
+  </entry>
+  <entry>
+    <id>https://towndistill.github.io/guides/editorial-workflow/</id>
+    <title>先审资料，再写脚本：把 AI 写稿拆成三步</title>
+    <link href="https://towndistill.github.io/guides/editorial-workflow/"/>
+    <updated>2026-12-11T07:46:21Z</updated>
+    <summary>用两则虚构公园公告，练习资料卡、提纲和口播稿三次交接。关键事实还没核实时，先停下来补查。</summary>
+  </entry>
+</feed>

@@ -6,6 +6,8 @@
   <title>工具箱 · 小镇蒸馏家 TownDistill</title>
   <meta name="description" content="拿去就能用的模板、练习包和数据小样。">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="alternate" type="application/atom+xml" title="小镇蒸馏家 · TownDistill" href="../feed.xml">
+  <link rel="expect" href="#main" blocking="render">
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body class="is-subpage">
@@ -34,19 +36,30 @@
 </header>
 
   <header class="reader-hero">
-    <div class="container">
-      <nav class="breadcrumb" aria-label="面包屑导航">
-        <a href="../index.html">首页</a>
-        <span aria-hidden="true">/</span>
-        <span>工具箱</span>
-      </nav>
-      <h1>工具箱</h1>
-      <p class="reader-summary">拿去就能用的模板、练习包和数据小样。</p>
+    <div class="container hero-split">
+      <div>
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="../index.html">首页</a>
+          <span aria-hidden="true">/</span>
+          <span>工具箱</span>
+        </nav>
+        <h1>工具箱</h1>
+        <p class="reader-summary">拿去就能用的模板、练习包和数据小样。</p>
+        <div class="hero-toc-chips" aria-label="本页目录">
+          <span class="hero-toc-label">本页目录</span>
+          <a class="toc-chip" href="#templates">创作模板（3）↓</a>
+          <a class="toc-chip" href="#kits">练习包与 PDF ↓</a>
+          <a class="toc-chip" href="#sample">全国数据小样 ↓</a>
+        </div>
+      </div>
+      <div class="hero-split-cover media">
+        <picture><source type="image/webp" srcset="../assets/img/explore-lab-600.webp 600w, ../assets/img/explore-lab-1200.webp 1200w" sizes="(max-width:720px) 100vw, 460px"><img src="../assets/img/explore-lab-1200.webp" alt="工具箱封面" width="1200" height="675" fetchpriority="high" decoding="async"></picture>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="section section-paper">
+    <section id="templates" class="section section-paper">
       <div class="container">
         <div class="section-head reveal">
           <div>
@@ -85,7 +98,7 @@
       </div>
     </section>
 
-    <section class="section section-cyber">
+    <section id="kits" class="section section-cyber">
       <div class="container">
         <div class="section-head reveal">
           <div>
@@ -141,7 +154,7 @@
       </div>
     </section>
 
-    <section class="section section-paper">
+    <section id="sample" class="section section-paper">
       <div class="container">
         <div class="section-head reveal">
           <div>

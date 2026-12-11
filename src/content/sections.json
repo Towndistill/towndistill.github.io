@@ -1,0 +1,34 @@
+[
+  {
+    "key": "works",
+    "title_cn": "作品",
+    "title_en": "Works",
+    "intro": "开源工具、数据研究和视频内容，三条线各自生长。",
+    "href": "#works",
+    "image": "explore-works"
+  },
+  {
+    "key": "signal",
+    "title_cn": "精选",
+    "title_en": "Signal",
+    "intro": "每天自动收集 AI 一手信源的新文章。",
+    "href": "signal/",
+    "image": "explore-signal"
+  },
+  {
+    "key": "notes",
+    "title_cn": "笔记",
+    "title_en": "Notes",
+    "intro": "读一手资料，动手试过，再写下来。",
+    "href": "notes/",
+    "image": "explore-notes"
+  },
+  {
+    "key": "lab",
+    "title_cn": "工具箱",
+    "title_en": "Lab",
+    "intro": "拿去就能用的模板、练习包和数据小样。",
+    "href": "lab/",
+    "image": "explore-lab"
+  }
+]

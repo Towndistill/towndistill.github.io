@@ -6,6 +6,8 @@
   <title>精选 · 小镇蒸馏家 TownDistill</title>
   <meta name="description" content="每天自动收集 AI 领域一手信源的新文章。只放标题和原文链接，请去原站阅读。">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="alternate" type="application/atom+xml" title="小镇蒸馏家 · TownDistill" href="../feed.xml">
+  <link rel="expect" href="#main" blocking="render">
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body class="is-subpage">
@@ -34,19 +36,29 @@
 </header>
 
   <header class="reader-hero">
-    <div class="container">
-      <nav class="breadcrumb" aria-label="面包屑导航">
-        <a href="../index.html">首页</a>
-        <span aria-hidden="true">/</span>
-        <span>精选</span>
-      </nav>
-      <h1>精选</h1>
-      <p class="reader-summary">每天自动收集 AI 领域一手信源的新文章。只放标题和原文链接，请去原站阅读。</p>
+    <div class="container hero-split">
+      <div>
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="../index.html">首页</a>
+          <span aria-hidden="true">/</span>
+          <span>精选</span>
+        </nav>
+        <h1>精选</h1>
+        <p class="reader-summary">每天自动收集 AI 领域一手信源的新文章。只放标题和原文链接，请去原站阅读。</p>
+        <div class="hero-toc-chips" aria-label="本页目录">
+          <span class="hero-toc-label">本页目录</span>
+          <a class="toc-chip" href="#latest">按日期归档（38 条）↓</a>
+          <a class="toc-chip" href="#sources">跟踪信源（11 个）↓</a>
+        </div>
+      </div>
+      <div class="hero-split-cover media">
+        <picture><source type="image/webp" srcset="../assets/img/explore-signal-600.webp 600w, ../assets/img/explore-signal-1200.webp 1200w" sizes="(max-width:720px) 100vw, 460px"><img src="../assets/img/explore-signal-1200.webp" alt="AI 精选信源封面" width="1200" height="675" fetchpriority="high" decoding="async"></picture>
+      </div>
     </div>
   </header>
 
   <main id="main" class="section section-paper">
-    <div class="container">
+    <div id="latest" class="container">
       <div class="library-toolbar">
         <div class="filter-pills" role="group" aria-label="按信源筛选">
           <button type="button" class="filter-pill" data-signal-filter="all" aria-pressed="true">全部来源</button><button type="button" class="filter-pill" data-signal-filter="阮一峰" aria-pressed="false">阮一峰</button><button type="button" class="filter-pill" data-signal-filter="Simon Willison" aria-pressed="false">Simon Willison</button><button type="button" class="filter-pill" data-signal-filter="GitHub Blog · AI" aria-pressed="false">GitHub Blog · AI</button><button type="button" class="filter-pill" data-signal-filter="Latent Space" aria-pressed="false">Latent Space</button><button type="button" class="filter-pill" data-signal-filter="Hugging Face" aria-pressed="false">Hugging Face</button><button type="button" class="filter-pill" data-signal-filter="Google DeepMind" aria-pressed="false">Google DeepMind</button><button type="button" class="filter-pill" data-signal-filter="Google AI" aria-pressed="false">Google AI</button><button type="button" class="filter-pill" data-signal-filter="OpenAI" aria-pressed="false">OpenAI</button>
@@ -321,7 +333,7 @@
   <span class="signal-date">2026-11-27</span>
 </li></ul></div>
 
-      <p class="stat-footnote" style="margin-top:32px;">持续跟踪的一手信源：Simon Willison · OpenAI · Google DeepMind · Google AI · Hugging Face · Hamel Husain · Lilian Weng · Latent Space · GitHub Blog · AI · 宝玉 · 阮一峰</p>
+      <p id="sources" class="stat-footnote" style="margin-top:32px;">持续跟踪的一手信源：Simon Willison · OpenAI · Google DeepMind · Google AI · Hugging Face · Hamel Husain · Lilian Weng · Latent Space · GitHub Blog · AI · 宝玉 · 阮一峰</p>
     </div>
   </main>
 

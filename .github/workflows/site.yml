@@ -24,6 +24,8 @@ jobs:
         if: github.event_name != 'push'
         run: python3 scripts/fetch_signal.py
       - run: python3 build.py
+      - name: Check performance budget
+        run: python3 scripts/check_budget.py
       - name: Commit refreshed signal
         if: github.event_name != 'push'
         run: |

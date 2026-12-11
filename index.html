@@ -9,6 +9,8 @@
   <meta property="og:description" content="小镇蒸馏家（TownDistill）：把 AI 实践蒸馏成工具、方法和作品。开源项目、学习笔记与每日 AI 精选。">
   <meta property="og:image" content="https://towndistill.github.io/assets/hero-blue.jpg">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="alternate" type="application/atom+xml" title="小镇蒸馏家 · TownDistill" href="feed.xml">
+  <link rel="expect" href="#main" blocking="render">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
@@ -53,7 +55,7 @@
     <section id="portal-track" class="portal-track" aria-label="小镇蒸馏家开场">
       <div class="portal-stage">
         <div class="portal-camera" aria-hidden="true">
-          <img src="assets/hero-blue.jpg" alt="蒸馏瓶里的海滨小镇主视觉" width="1600" height="800" fetchpriority="high" decoding="async">
+          <picture><source type="image/webp" srcset="assets/img/hero-900.webp 900w, assets/img/hero-1600.webp 1600w" sizes="100vw"><img src="assets/hero-blue.jpg" alt="蒸馏瓶里的海滨小镇主视觉" width="1600" height="800" fetchpriority="high" decoding="async"></picture>
         </div>
         <div class="portal-scrim" aria-hidden="true"></div>
         <div class="portal-sheen" aria-hidden="true"></div>
@@ -114,27 +116,78 @@
       <button type="button" id="marquee-toggle" class="marquee-toggle" aria-label="暂停或继续滚动横幅">暂停 Ⅱ</button>
     </div>
 
-    <!-- 3. Works Bento -->
+    <!-- 3. Explore Directory Band -->
+    <section id="explore" class="section section-paper">
+      <div class="container">
+        <div class="chapter-intro">
+          <div>
+            <span class="section-num">EXPLORE · 目录导览</span>
+            <h2 class="chapter-title">四个入口，走进小镇蒸馏家</h2>
+          </div>
+          <p class="section-desc">从工具作品、每日精选、学习笔记到开箱即用模板，每一站都能直接用起来。</p>
+        </div>
+
+        <div class="explore-grid">
+          <a class="explore-card reveal" href="#works">
+            <div class="media">
+              <picture><source type="image/webp" srcset="assets/img/explore-works-600.webp 600w, assets/img/explore-works-1200.webp 1200w" sizes="(max-width:720px) 100vw, 300px"><img src="assets/img/explore-works-1200.webp" alt="作品" width="1200" height="675" loading="lazy" decoding="async"></picture>
+            </div>
+            <span class="explore-tag">Works</span>
+            <h3>作品</h3>
+            <p>开源工具、数据研究和视频内容，三条线各自生长。</p>
+            <span class="explore-go">进入目录 →</span>
+          </a><a class="explore-card reveal" href="signal/">
+            <div class="media">
+              <picture><source type="image/webp" srcset="assets/img/explore-signal-600.webp 600w, assets/img/explore-signal-1200.webp 1200w" sizes="(max-width:720px) 100vw, 300px"><img src="assets/img/explore-signal-1200.webp" alt="精选" width="1200" height="675" loading="lazy" decoding="async"></picture>
+            </div>
+            <span class="explore-tag">Signal</span>
+            <h3>精选</h3>
+            <p>每天自动收集 AI 一手信源的新文章。</p>
+            <span class="explore-go">进入目录 →</span>
+          </a><a class="explore-card reveal" href="notes/">
+            <div class="media">
+              <picture><source type="image/webp" srcset="assets/img/explore-notes-600.webp 600w, assets/img/explore-notes-1200.webp 1200w" sizes="(max-width:720px) 100vw, 300px"><img src="assets/img/explore-notes-1200.webp" alt="笔记" width="1200" height="675" loading="lazy" decoding="async"></picture>
+            </div>
+            <span class="explore-tag">Notes</span>
+            <h3>笔记</h3>
+            <p>读一手资料，动手试过，再写下来。</p>
+            <span class="explore-go">进入目录 →</span>
+          </a><a class="explore-card reveal" href="lab/">
+            <div class="media">
+              <picture><source type="image/webp" srcset="assets/img/explore-lab-600.webp 600w, assets/img/explore-lab-1200.webp 1200w" sizes="(max-width:720px) 100vw, 300px"><img src="assets/img/explore-lab-1200.webp" alt="工具箱" width="1200" height="675" loading="lazy" decoding="async"></picture>
+            </div>
+            <span class="explore-tag">Lab</span>
+            <h3>工具箱</h3>
+            <p>拿去就能用的模板、练习包和数据小样。</p>
+            <span class="explore-go">进入目录 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Works Bento -->
     <section id="works" class="section section-cyber">
       <div class="container">
-        <div class="section-head reveal">
+        <div class="chapter-intro">
           <div>
-            <span class="section-num">01 · WORKS</span>
-            <h2>我在做的事</h2>
+            <span class="section-num">01 · WORKS · 章节一</span>
+            <h2 class="chapter-title">把实践写成工具与公开数据</h2>
           </div>
-          <p class="section-desc">开源工具、数据研究和视频内容，三条线各自生长。</p>
+          <p class="section-desc">开源工具、楼市量化研究和商业人物视频，三条线各自生长。</p>
         </div>
 
         <div class="works-bento">
           <article class="work-card big reveal">
             <div>
+              <div class="work-card-media work-card-big-media media">
+                <picture class="parallax"><source type="image/webp" srcset="assets/img/work-cli-600.webp 600w, assets/img/work-cli-1200.webp 1200w" sizes="(max-width:720px) 100vw, 640px"><img src="assets/img/work-cli-1200.webp" alt="fbmquant-cli" width="1200" height="800" loading="lazy" decoding="async"></picture>
+              </div>
               <span class="work-eyebrow">开源项目 · MIT</span>
               <h3>fbmquant-cli</h3>
               <p class="work-desc">一行命令，让 AI 助手读懂楼市数据。支持命令行、MCP 与主流 Agent 平台插件。</p>
               <p class="work-compat">兼容 Claude · Cursor · Kimi · 豆包 Coze · DeepSeek · WorkBuddy</p>
               <div class="hero-actions" style="margin-bottom:22px;">
-                <a class="btn btn-gold btn-sm" href="https://github.com/Towndistill/fbmquant-cli" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a class="btn btn-cyber btn-sm" href="https://www.fbmquant.cn/data-access" target="_blank" rel="noopener noreferrer">接入文档 ↗</a>
+                <a class="btn btn-gold btn-sm" href="https://github.com/Towndistill/fbmquant-cli" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="btn btn-cyber btn-sm" href="https://www.fbmquant.cn/data-access" target="_blank" rel="noopener noreferrer">接入文档 ↗</a>
               </div>
             </div>
 
@@ -179,9 +232,10 @@ $ fbmquant summary --city xiamen</code></pre>
                 </div>
               </div>
             </div>
-          </article>
-
-          <article class="work-card small reveal">
+          </article><article class="work-card small reveal">
+            <div class="work-card-media media">
+              <picture class="parallax"><source type="image/webp" srcset="assets/img/work-fbm-600.webp 600w, assets/img/work-fbm-1200.webp 1200w" sizes="(max-width:720px) 100vw, 420px"><img src="assets/img/work-fbm-1200.webp" alt="FBMQuant 楼市量化" width="1200" height="675" loading="lazy" decoding="async"></picture>
+            </div>
             <div class="work-small-head">
               <img class="work-logo" src="assets/fbmquant-logo.jpg" alt="FBMQuant 房不卖楼市量化徽章" width="64" height="64" loading="lazy">
               <div>
@@ -194,9 +248,10 @@ $ fbmquant summary --city xiamen</code></pre>
               <span>公开站点</span>
               <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">访问 fbmquant.cn ↗</a>
             </div>
-          </article>
-
-          <article class="work-card small reveal">
+          </article><article class="work-card small reveal">
+            <div class="work-card-media media">
+              <picture class="parallax"><source type="image/webp" srcset="assets/img/work-giants-600.webp 600w, assets/img/work-giants-1200.webp 1200w" sizes="(max-width:720px) 100vw, 420px"><img src="assets/img/work-giants-1200.webp" alt="巨人的答案" width="1200" height="675" loading="lazy" decoding="async"></picture>
+            </div>
             <div class="work-small-head">
               <img class="work-logo" src="assets/giants-logo.jpg" alt="巨人的答案标志" width="64" height="64" loading="lazy">
               <div>
@@ -214,15 +269,15 @@ $ fbmquant summary --city xiamen</code></pre>
       </div>
     </section>
 
-    <!-- 4. Signal Feed -->
+    <!-- 5. Signal Feed -->
     <section id="signal" class="section section-paper">
       <div class="container">
-        <div class="section-head reveal">
+        <div class="chapter-intro">
           <div>
-            <span class="section-num">02 · SIGNAL</span>
-            <h2>今天值得读的</h2>
+            <span class="section-num">02 · SIGNAL · 章节二</span>
+            <h2 class="chapter-title">今天值得读的 AI 精选</h2>
           </div>
-          <p class="section-desc">每天自动收集 AI 领域一手信源的新文章，偶尔附上我的点评。</p>
+          <p class="section-desc">每天自动收集 AI 领域一手信源的新文章，只留干货与原站直达。</p>
         </div>
 
         <ul class="signal-list reveal"><li class="signal-row">
@@ -275,19 +330,29 @@ $ fbmquant summary --city xiamen</code></pre>
       </div>
     </section>
 
-    <!-- 5. Notes Teaser -->
+    <!-- 6. Notes Horizontal Snap Carousel -->
     <section id="notes" class="section section-cyber">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-num">03 · NOTES</span>
-            <h2>学习笔记</h2>
+        <section class="notes-carousel" data-carousel aria-roledescription="carousel" aria-label="学习笔记精选">
+          <div class="chapter-intro">
+            <div>
+              <span class="section-num">03 · NOTES · 章节三</span>
+              <h2 class="chapter-title">全部 10 篇一手学习笔记</h2>
+            </div>
+            <div class="carousel-header-actions">
+              <button type="button" class="carousel-btn" data-carousel-prev aria-label="上一组笔记">←</button>
+              <button type="button" class="carousel-btn" data-carousel-next aria-label="下一组笔记">→</button>
+              <a class="btn btn-cyber btn-sm" href="notes/">进入目录 →</a>
+            </div>
           </div>
-          <p class="section-desc">读一手资料，自己动手试过，再写下来。</p>
-        </div>
 
-        <div class="guide-grid">
-          <article class="guide-card reveal flagship">
+          <p class="visually-hidden" data-carousel-status role="status" aria-live="polite"></p>
+
+          <div class="notes-track" data-carousel-track tabindex="0">
+            <div class="note-slide" data-carousel-slide data-slide-title="Claude Code 的工作方法：把需求写成可验收的任务" role="group" aria-roledescription="slide" aria-label="1 of 10"><article class="guide-card reveal flagship">
+  <a class="guide-cover media" href="guides/claude-code/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="assets/img/note-claude-code-600.webp 600w, assets/img/note-claude-code-1200.webp 1200w" sizes="(max-width:720px) 84vw, 380px"><img src="assets/img/note-claude-code-1200.webp" alt="Claude Code 的工作方法：把需求写成可验收的任务" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-claude-code;"></picture>
+  </a>
   <div class="guide-meta">
     <span class="pill pill-gold">长篇教程</span>
     <span>Anthropic · Claude Code 官方文档 + 本站实测练习</span>
@@ -298,7 +363,10 @@ $ fbmquant summary --city xiamen</code></pre>
     <a class="guide-read-link" href="guides/claude-code/">阅读 →</a>
     
   </div>
-</article><article class="guide-card reveal flagship">
+</article></div><div class="note-slide" data-carousel-slide data-slide-title="卡帕西怎么使用大模型：把资料、工具与程序连成短循环" role="group" aria-roledescription="slide" aria-label="2 of 10"><article class="guide-card reveal flagship">
+  <a class="guide-cover media" href="guides/karpathy-llms/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="assets/img/note-karpathy-llms-600.webp 600w, assets/img/note-karpathy-llms-1200.webp 1200w" sizes="(max-width:720px) 84vw, 380px"><img src="assets/img/note-karpathy-llms-1200.webp" alt="卡帕西怎么使用大模型：把资料、工具与程序连成短循环" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-karpathy-llms;"></picture>
+  </a>
   <div class="guide-meta">
     <span class="pill pill-gold">长篇教程</span>
     <span>Andrej Karpathy · How I use LLMs + 本站实测练习</span>
@@ -309,7 +377,10 @@ $ fbmquant summary --city xiamen</code></pre>
     <a class="guide-read-link" href="guides/karpathy-llms/">阅读 →</a>
     
   </div>
-</article><article class="guide-card reveal">
+</article></div><div class="note-slide" data-carousel-slide data-slide-title="Lauren Tan 的 Grok Bot 用法：给每个 Bot 明确的工作" role="group" aria-roledescription="slide" aria-label="3 of 10"><article class="guide-card reveal">
+  <a class="guide-cover media" href="guides/grok-bot-workflow/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="assets/img/note-grok-bot-workflow-600.webp 600w, assets/img/note-grok-bot-workflow-1200.webp 1200w" sizes="(max-width:720px) 84vw, 380px"><img src="assets/img/note-grok-bot-workflow-1200.webp" alt="Lauren Tan 的 Grok Bot 用法：给每个 Bot 明确的工作" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-grok-bot-workflow;"></picture>
+  </a>
   <div class="guide-meta">
     <span class="pill pill-cyan">方法导读</span>
     <span>Lauren Tan、Peng Zheng · Peter Yang 访谈</span>
@@ -320,7 +391,10 @@ $ fbmquant summary --city xiamen</code></pre>
     <a class="guide-read-link" href="guides/grok-bot-workflow/">阅读 →</a>
     
   </div>
-</article><article class="guide-card reveal">
+</article></div><div class="note-slide" data-carousel-slide data-slide-title="Anthropic 的多智能体研究：一道题值得分几路查？" role="group" aria-roledescription="slide" aria-label="4 of 10"><article class="guide-card reveal">
+  <a class="guide-cover media" href="guides/research-agents/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="assets/img/note-research-agents-600.webp 600w, assets/img/note-research-agents-1200.webp 1200w" sizes="(max-width:720px) 84vw, 380px"><img src="assets/img/note-research-agents-1200.webp" alt="Anthropic 的多智能体研究：一道题值得分几路查？" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-research-agents;"></picture>
+  </a>
   <div class="guide-meta">
     <span class="pill pill-cyan">方法导读</span>
     <span>Anthropic Engineering</span>
@@ -331,12 +405,93 @@ $ fbmquant summary --city xiamen</code></pre>
     <a class="guide-read-link" href="guides/research-agents/">阅读 →</a>
     
   </div>
-</article>
-        </div>
-
-        <div class="section-foot-link">
-          <a class="btn btn-cyber btn-sm" href="notes/">全部 10 篇笔记 →</a>
-        </div>
+</article></div><div class="note-slide" data-carousel-slide data-slide-title="Teresa Torres 的工作笔记：让 AI 接得住下一期" role="group" aria-roledescription="slide" aria-label="5 of 10"><article class="guide-card reveal">
+  <a class="guide-cover media" href="guides/teresa-work-notes/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="assets/img/note-teresa-work-notes-600.webp 600w, assets/img/note-teresa-work-notes-1200.webp 1200w" sizes="(max-width:720px) 84vw, 380px"><img src="assets/img/note-teresa-work-notes-1200.webp" alt="Teresa Torres 的工作笔记：让 AI 接得住下一期" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-teresa-work-notes;"></picture>
+  </a>
+  <div class="guide-meta">
+    <span class="pill pill-cyan">方法导读</span>
+    <span>Teresa Torres · Product Talk</span>
+  </div>
+  <h3><a href="guides/teresa-work-notes/">Teresa Torres 的工作笔记：让 AI 接得住下一期</a></h3>
+  <p class="guide-summary">把固定职责、本期资料和上次交接分开，复用一张角色卡做播客准备。</p>
+  <div class="guide-foot">
+    <a class="guide-read-link" href="guides/teresa-work-notes/">阅读 →</a>
+    
+  </div>
+</article></div><div class="note-slide" data-carousel-slide data-slide-title="Simon Willison 的代码移植：先定测试，再交给 AI" role="group" aria-roledescription="slide" aria-label="6 of 10"><article class="guide-card reveal">
+  <a class="guide-cover media" href="guides/tests-first/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="assets/img/note-tests-first-600.webp 600w, assets/img/note-tests-first-1200.webp 1200w" sizes="(max-width:720px) 84vw, 380px"><img src="assets/img/note-tests-first-1200.webp" alt="Simon Willison 的代码移植：先定测试，再交给 AI" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-tests-first;"></picture>
+  </a>
+  <div class="guide-meta">
+    <span class="pill pill-cyan">方法导读</span>
+    <span>Simon Willison</span>
+  </div>
+  <h3><a href="guides/tests-first/">Simon Willison 的代码移植：先定测试，再交给 AI</a></h3>
+  <p class="guide-summary">读一次有真实测试套件的代码移植，从四个时间码样例学会写验收规则。</p>
+  <div class="guide-foot">
+    <a class="guide-read-link" href="guides/tests-first/">阅读 →</a>
+    
+  </div>
+</article></div><div class="note-slide" data-carousel-slide data-slide-title="用 Gemini Notebook（原 NotebookLM）读长资料，逐句核对出处" role="group" aria-roledescription="slide" aria-label="7 of 10"><article class="guide-card reveal">
+  <a class="guide-cover media" href="guides/source-grounded-reading/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="assets/img/note-source-grounded-reading-600.webp 600w, assets/img/note-source-grounded-reading-1200.webp 1200w" sizes="(max-width:720px) 84vw, 380px"><img src="assets/img/note-source-grounded-reading-1200.webp" alt="用 Gemini Notebook（原 NotebookLM）读长资料，逐句核对出处" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-source-grounded-reading;"></picture>
+  </a>
+  <div class="guide-meta">
+    <span class="pill pill-cyan">方法导读</span>
+    <span>Google · Gemini Notebook</span>
+  </div>
+  <h3><a href="guides/source-grounded-reading/">用 Gemini Notebook（原 NotebookLM）读长资料，逐句核对出处</a></h3>
+  <p class="guide-summary">用两份 NASA 公开资料核对登月短片的时间线。把日期、时区和出处放在同一张表里。</p>
+  <div class="guide-foot">
+    <a class="guide-read-link" href="guides/source-grounded-reading/">阅读 →</a>
+    
+  </div>
+</article></div><div class="note-slide" data-carousel-slide data-slide-title="Werner Robitza 的口播粗剪法：把转写变成剪辑单" role="group" aria-roledescription="slide" aria-label="8 of 10"><article class="guide-card reveal">
+  <a class="guide-cover media" href="guides/transcript-to-outline/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="assets/img/note-transcript-to-outline-600.webp 600w, assets/img/note-transcript-to-outline-1200.webp 1200w" sizes="(max-width:720px) 84vw, 380px"><img src="assets/img/note-transcript-to-outline-1200.webp" alt="Werner Robitza 的口播粗剪法：把转写变成剪辑单" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-transcript-to-outline;"></picture>
+  </a>
+  <div class="guide-meta">
+    <span class="pill pill-cyan">方法导读</span>
+    <span>Werner Robitza</span>
+  </div>
+  <h3><a href="guides/transcript-to-outline/">Werner Robitza 的口播粗剪法：把转写变成剪辑单</a></h3>
+  <p class="guide-summary">用虚构市集口播练习从转写里选段、算时长，并检查剪点是否改变原意。</p>
+  <div class="guide-foot">
+    <a class="guide-read-link" href="guides/transcript-to-outline/">阅读 →</a>
+    
+  </div>
+</article></div><div class="note-slide" data-carousel-slide data-slide-title="怎么审 AI 草稿：从具体错例找到重复问题" role="group" aria-roledescription="slide" aria-label="9 of 10"><article class="guide-card reveal">
+  <a class="guide-cover media" href="guides/check-ai-output/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="assets/img/note-check-ai-output-600.webp 600w, assets/img/note-check-ai-output-1200.webp 1200w" sizes="(max-width:720px) 84vw, 380px"><img src="assets/img/note-check-ai-output-1200.webp" alt="怎么审 AI 草稿：从具体错例找到重复问题" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-check-ai-output;"></picture>
+  </a>
+  <div class="guide-meta">
+    <span class="pill pill-cyan">方法导读</span>
+    <span>Hamel Husain、Shreya Shankar</span>
+  </div>
+  <h3><a href="guides/check-ai-output/">怎么审 AI 草稿：从具体错例找到重复问题</a></h3>
+  <p class="guide-summary">把输入和 AI 草稿并排看，把反复出现的问题写成具体判定规则，再用同一批样本复查。</p>
+  <div class="guide-foot">
+    <a class="guide-read-link" href="guides/check-ai-output/">阅读 →</a>
+    
+  </div>
+</article></div><div class="note-slide" data-carousel-slide data-slide-title="先审资料，再写脚本：把 AI 写稿拆成三步" role="group" aria-roledescription="slide" aria-label="10 of 10"><article class="guide-card reveal">
+  <a class="guide-cover media" href="guides/editorial-workflow/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="assets/img/note-editorial-workflow-600.webp 600w, assets/img/note-editorial-workflow-1200.webp 1200w" sizes="(max-width:720px) 84vw, 380px"><img src="assets/img/note-editorial-workflow-1200.webp" alt="先审资料，再写脚本：把 AI 写稿拆成三步" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-editorial-workflow;"></picture>
+  </a>
+  <div class="guide-meta">
+    <span class="pill pill-cyan">方法导读</span>
+    <span>Anthropic Engineering</span>
+  </div>
+  <h3><a href="guides/editorial-workflow/">先审资料，再写脚本：把 AI 写稿拆成三步</a></h3>
+  <p class="guide-summary">用两则虚构公园公告，练习资料卡、提纲和口播稿三次交接。关键事实还没核实时，先停下来补查。</p>
+  <div class="guide-foot">
+    <a class="guide-read-link" href="guides/editorial-workflow/">阅读 →</a>
+    
+  </div>
+</article></div>
+          </div>
+        </section>
       </div>
     </section>
 

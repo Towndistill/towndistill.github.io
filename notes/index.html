@@ -6,6 +6,8 @@
   <title>学习笔记 · 小镇蒸馏家 TownDistill</title>
   <meta name="description" content="读一手资料，自己动手试过，再写下来。共 10 篇长篇教程与方法导读。">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="alternate" type="application/atom+xml" title="小镇蒸馏家 · TownDistill" href="../feed.xml">
+  <link rel="expect" href="#main" blocking="render">
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body class="is-subpage">
@@ -34,14 +36,24 @@
 </header>
 
   <header class="reader-hero">
-    <div class="container">
-      <nav class="breadcrumb" aria-label="面包屑导航">
-        <a href="../index.html">首页</a>
-        <span aria-hidden="true">/</span>
-        <span>笔记</span>
-      </nav>
-      <h1>学习笔记</h1>
-      <p class="reader-summary">读一手资料，自己动手试过，再写下来。共 10 篇。</p>
+    <div class="container hero-split">
+      <div>
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="../index.html">首页</a>
+          <span aria-hidden="true">/</span>
+          <span>笔记</span>
+        </nav>
+        <h1>学习笔记</h1>
+        <p class="reader-summary">读一手资料，自己动手试过，再写下来。共 10 篇长篇教程与方法导读。</p>
+        <div class="hero-toc-chips" aria-label="本页目录">
+          <span class="hero-toc-label">本页目录</span>
+          <a class="toc-chip" href="#flagship">长篇教程（2）↓</a>
+          <a class="toc-chip" href="#methods">方法导读（8）↓</a>
+        </div>
+      </div>
+      <div class="hero-split-cover media">
+        <picture><source type="image/webp" srcset="../assets/img/explore-notes-600.webp 600w, ../assets/img/explore-notes-1200.webp 1200w" sizes="(max-width:720px) 100vw, 460px"><img src="../assets/img/explore-notes-1200.webp" alt="学习笔记目录封面" width="1200" height="675" fetchpriority="high" decoding="async"></picture>
+      </div>
     </div>
   </header>
 
@@ -68,8 +80,11 @@
       </div>
       <p id="library-search-status" class="search-status" aria-live="polite"></p>
 
-      <div class="flagship-grid">
+      <div id="flagship" class="flagship-grid">
         <article class="guide-card reveal flagship" data-guide-card data-guide-kind="flagship" data-search-text="Claude Code 的工作方法：把需求写成可验收的任务 10 章完整实战指南：把一句模糊需求拆解为目标、范围、材料与可执行验收，附完整 Node.js 合成练习与 12 页离线 PDF。 Anthropic · Claude Code 官方文档 + 本站实测练习 把「帮我改好」变成有明确边界和验收命令的任务；看到实际命令输出和边界测试通过，才算交付完成。 01 从一个小任务开始 02 给任务一个能检查的终点 03 先确认你手里的 Claude Code 04 把重复条件写短，把硬约束交给程序 05 动手：复制三个文件，复现一次修复 06 我们真正跑到了哪一步 07 把失败变成下一次能用的信息 08 用到一个网站，怎样才算交付 09 你的练习与验收 10 来源、版本与使用范围">
+  <a class="guide-cover media" href="../guides/claude-code/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="../assets/img/note-claude-code-600.webp 600w, ../assets/img/note-claude-code-1200.webp 1200w" sizes="(max-width:720px) 100vw, 480px"><img src="../assets/img/note-claude-code-1200.webp" alt="Claude Code 的工作方法：把需求写成可验收的任务" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-claude-code;"></picture>
+  </a>
   <div class="guide-meta">
     <span class="pill pill-gold">长篇教程</span>
     <span>Anthropic · Claude Code 官方文档 + 本站实测练习</span>
@@ -81,6 +96,9 @@
     <div class="guide-extras"><a class="mini-dl" href="../downloads/claude-practice.zip" download>练习包 ↓</a><a class="mini-dl" href="../downloads/claude-guide.pdf" download>PDF ↓</a><a class="mini-dl" href="../downloads/guides/claude-code.md" download>MD ↓</a></div>
   </div>
 </article><article class="guide-card reveal flagship" data-guide-card data-guide-kind="flagship" data-search-text="卡帕西怎么使用大模型：把资料、工具与程序连成短循环 10 章完整实践路线：区分模型已知、材料明写与待核实项，配套合成 CSV 档案、Python 校验脚本与 11 页离线 PDF。 Andrej Karpathy · How I use LLMs + 本站实测练习 把结论拆成「材料事实、基于事实的建议、目前未知项」三层，涉及计数与汇总时交给程序复算。 01 这本教程要带你完成什么 02 先区分“模型知道”与“材料写了” 03 按任务选工具，不靠一个万能提示 04 准备一份能核对的输入 05 让回答带着证据回来 06 用程序独立检查，而不是让同一句话自证 07 我们自己的实测与局限 08 换一个场景，沿用同一种核对方法 09 学完后做一次反例检查 10 回原作继续深入">
+  <a class="guide-cover media" href="../guides/karpathy-llms/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="../assets/img/note-karpathy-llms-600.webp 600w, ../assets/img/note-karpathy-llms-1200.webp 1200w" sizes="(max-width:720px) 100vw, 480px"><img src="../assets/img/note-karpathy-llms-1200.webp" alt="卡帕西怎么使用大模型：把资料、工具与程序连成短循环" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-karpathy-llms;"></picture>
+  </a>
   <div class="guide-meta">
     <span class="pill pill-gold">长篇教程</span>
     <span>Andrej Karpathy · How I use LLMs + 本站实测练习</span>
@@ -94,8 +112,11 @@
 </article>
       </div>
 
-      <div class="guide-grid">
+      <div id="methods" class="guide-grid">
         <article class="guide-card reveal" data-guide-card data-guide-kind="method" data-search-text="Lauren Tan 的 Grok Bot 用法：给每个 Bot 明确的工作 从公开访谈看工程团队怎样委派、交接和检查结果。用两份公开资料，练习做一条有出处的知识视频。 Lauren Tan、Peng Zheng · Peter Yang 访谈 先让一个角色交出能复核的结果，再考虑拆成多个角色。分工时写明输入、交付和谁来验收。 01 从一个明确的角色开始 02 为每个角色写清交接物 03 复制一份任务卡试试 04 用结果决定要不要增加 Bot">
+  <a class="guide-cover media" href="../guides/grok-bot-workflow/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="../assets/img/note-grok-bot-workflow-600.webp 600w, ../assets/img/note-grok-bot-workflow-1200.webp 1200w" sizes="(max-width:720px) 100vw, 480px"><img src="../assets/img/note-grok-bot-workflow-1200.webp" alt="Lauren Tan 的 Grok Bot 用法：给每个 Bot 明确的工作" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-grok-bot-workflow;"></picture>
+  </a>
   <div class="guide-meta">
     <span class="pill pill-cyan">方法导读</span>
     <span>Lauren Tan、Peng Zheng · Peter Yang 访谈</span>
@@ -107,6 +128,9 @@
     <div class="guide-extras"><a class="mini-dl" href="../downloads/guides/grok-bot-workflow.md" download>MD ↓</a></div>
   </div>
 </article><article class="guide-card reveal" data-guide-card data-guide-kind="method" data-search-text="Anthropic 的多智能体研究：一道题值得分几路查？ 从官方工程复盘切入，学习按问题分配精力。练习把公开图表的出处、口径和适用范围分开核查。 Anthropic Engineering 简单事实开一条线。多个互不依赖的方向才值得分开查，每路都交回原文位置和未确认的事项。 01 先判断问题要查多宽 02 用三条线拆一个具体问题 03 给每一路一个停下来的条件 04 比较单路和多路的交付">
+  <a class="guide-cover media" href="../guides/research-agents/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="../assets/img/note-research-agents-600.webp 600w, ../assets/img/note-research-agents-1200.webp 1200w" sizes="(max-width:720px) 100vw, 480px"><img src="../assets/img/note-research-agents-1200.webp" alt="Anthropic 的多智能体研究：一道题值得分几路查？" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-research-agents;"></picture>
+  </a>
   <div class="guide-meta">
     <span class="pill pill-cyan">方法导读</span>
     <span>Anthropic Engineering</span>
@@ -118,6 +142,9 @@
     <div class="guide-extras"><a class="mini-dl" href="../downloads/guides/research-agents.md" download>MD ↓</a></div>
   </div>
 </article><article class="guide-card reveal" data-guide-card data-guide-kind="method" data-search-text="Teresa Torres 的工作笔记：让 AI 接得住下一期 把固定职责、本期资料和上次交接分开，复用一张角色卡做播客准备。 Teresa Torres · Product Talk 把每次都要说明的要求留在角色卡，把这一次的事实和未知项放进本期资料。用新对话检查交接。 01 给经常重复的工作留一张说明卡 02 只给这一期需要的材料 03 复制这份播客练习 04 检查另一位编辑能否接手 05 原作者怎么做">
+  <a class="guide-cover media" href="../guides/teresa-work-notes/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="../assets/img/note-teresa-work-notes-600.webp 600w, ../assets/img/note-teresa-work-notes-1200.webp 1200w" sizes="(max-width:720px) 100vw, 480px"><img src="../assets/img/note-teresa-work-notes-1200.webp" alt="Teresa Torres 的工作笔记：让 AI 接得住下一期" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-teresa-work-notes;"></picture>
+  </a>
   <div class="guide-meta">
     <span class="pill pill-cyan">方法导读</span>
     <span>Teresa Torres · Product Talk</span>
@@ -129,6 +156,9 @@
     <div class="guide-extras"><a class="mini-dl" href="../downloads/guides/teresa-work-notes.md" download>MD ↓</a></div>
   </div>
 </article><article class="guide-card reveal" data-guide-card data-guide-kind="method" data-search-text="Simon Willison 的代码移植：先定测试，再交给 AI 读一次有真实测试套件的代码移植，从四个时间码样例学会写验收规则。 Simon Willison 先写最小的可运行检查，再让 AI 实现。交付时看每项结果，然后自己补一个遗漏的边界。 01 先找一个有答案的问题 02 把需求翻译成输入和预期结果 03 把检查结果写进交付 04 别让测试数量代替使用判断">
+  <a class="guide-cover media" href="../guides/tests-first/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="../assets/img/note-tests-first-600.webp 600w, ../assets/img/note-tests-first-1200.webp 1200w" sizes="(max-width:720px) 100vw, 480px"><img src="../assets/img/note-tests-first-1200.webp" alt="Simon Willison 的代码移植：先定测试，再交给 AI" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-tests-first;"></picture>
+  </a>
   <div class="guide-meta">
     <span class="pill pill-cyan">方法导读</span>
     <span>Simon Willison</span>
@@ -140,6 +170,9 @@
     <div class="guide-extras"><a class="mini-dl" href="../downloads/guides/tests-first.md" download>MD ↓</a></div>
   </div>
 </article><article class="guide-card reveal" data-guide-card data-guide-kind="method" data-search-text="用 Gemini Notebook（原 NotebookLM）读长资料，逐句核对出处 用两份 NASA 公开资料核对登月短片的时间线。把日期、时区和出处放在同一张表里。 Google · Gemini Notebook 每个事件单独列出日期、时区和出处。回到原文核对事件和数据，再写进脚本。 01 带着一个可核对的问题去读 02 用两份材料缩小范围 03 让回答给出可点回的依据 04 点回原文再写进脚本 05 把核对结果留给下一次剪辑">
+  <a class="guide-cover media" href="../guides/source-grounded-reading/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="../assets/img/note-source-grounded-reading-600.webp 600w, ../assets/img/note-source-grounded-reading-1200.webp 1200w" sizes="(max-width:720px) 100vw, 480px"><img src="../assets/img/note-source-grounded-reading-1200.webp" alt="用 Gemini Notebook（原 NotebookLM）读长资料，逐句核对出处" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-source-grounded-reading;"></picture>
+  </a>
   <div class="guide-meta">
     <span class="pill pill-cyan">方法导读</span>
     <span>Google · Gemini Notebook</span>
@@ -151,6 +184,9 @@
     <div class="guide-extras"><a class="mini-dl" href="../downloads/guides/source-grounded-reading.md" download>MD ↓</a></div>
   </div>
 </article><article class="guide-card reveal" data-guide-card data-guide-kind="method" data-search-text="Werner Robitza 的口播粗剪法：把转写变成剪辑单 用虚构市集口播练习从转写里选段、算时长，并检查剪点是否改变原意。 Werner Robitza 粗剪先拿到素材名、源入点和源出点，再回听检查含义。字幕在最终剪辑上对齐。 01 让 AI 先给一份粗剪单 02 试剪一段虚构口播 03 对照结果，再回素材听一遍 04 把字幕放到最后核对 05 看作者的完整流程">
+  <a class="guide-cover media" href="../guides/transcript-to-outline/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="../assets/img/note-transcript-to-outline-600.webp 600w, ../assets/img/note-transcript-to-outline-1200.webp 1200w" sizes="(max-width:720px) 100vw, 480px"><img src="../assets/img/note-transcript-to-outline-1200.webp" alt="Werner Robitza 的口播粗剪法：把转写变成剪辑单" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-transcript-to-outline;"></picture>
+  </a>
   <div class="guide-meta">
     <span class="pill pill-cyan">方法导读</span>
     <span>Werner Robitza</span>
@@ -162,6 +198,9 @@
     <div class="guide-extras"><a class="mini-dl" href="../downloads/guides/transcript-to-outline.md" download>MD ↓</a></div>
   </div>
 </article><article class="guide-card reveal" data-guide-card data-guide-kind="method" data-search-text="怎么审 AI 草稿：从具体错例找到重复问题 把输入和 AI 草稿并排看，把反复出现的问题写成具体判定规则，再用同一批样本复查。 Hamel Husain、Shreya Shankar 先人工看几条真实任务的输入和输出，再把最严重的错误写成清楚的通过条件。 01 先看草稿错在哪里 02 用四份快讯练一次 03 按问题归类，改一处再试 04 什么时候让 AI 帮忙归类">
+  <a class="guide-cover media" href="../guides/check-ai-output/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="../assets/img/note-check-ai-output-600.webp 600w, ../assets/img/note-check-ai-output-1200.webp 1200w" sizes="(max-width:720px) 100vw, 480px"><img src="../assets/img/note-check-ai-output-1200.webp" alt="怎么审 AI 草稿：从具体错例找到重复问题" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-check-ai-output;"></picture>
+  </a>
   <div class="guide-meta">
     <span class="pill pill-cyan">方法导读</span>
     <span>Hamel Husain、Shreya Shankar</span>
@@ -173,6 +212,9 @@
     <div class="guide-extras"><a class="mini-dl" href="../downloads/guides/check-ai-output.md" download>MD ↓</a></div>
   </div>
 </article><article class="guide-card reveal" data-guide-card data-guide-kind="method" data-search-text="先审资料，再写脚本：把 AI 写稿拆成三步 用两则虚构公园公告，练习资料卡、提纲和口播稿三次交接。关键事实还没核实时，先停下来补查。 Anthropic Engineering 每步先交一份能检查的产物。上一份通过核对后再继续，证据缺失时由编辑补查或调整选题。 01 让每一步交出能检查的东西 02 资料卡先回答「能不能讲」 03 让提纲把范围先说清楚 04 只用通过的提纲写口播">
+  <a class="guide-cover media" href="../guides/editorial-workflow/" tabindex="-1" aria-hidden="true">
+    <picture><source type="image/webp" srcset="../assets/img/note-editorial-workflow-600.webp 600w, ../assets/img/note-editorial-workflow-1200.webp 1200w" sizes="(max-width:720px) 100vw, 480px"><img src="../assets/img/note-editorial-workflow-1200.webp" alt="先审资料，再写脚本：把 AI 写稿拆成三步" width="1200" height="675" loading="lazy" decoding="async" style="view-transition-name:cover-editorial-workflow;"></picture>
+  </a>
   <div class="guide-meta">
     <span class="pill pill-cyan">方法导读</span>
     <span>Anthropic Engineering</span>

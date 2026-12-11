@@ -429,4 +429,72 @@
       updateBar();
     }
   }
+
+  // 11. Notes Horizontal Snap Carousel (Prev/Next + Live Status)
+  document.querySelectorAll('[data-carousel]').forEach((root) => {
+    const track = root.querySelector('[data-carousel-track]');
+    const slides = Array.from(root.querySelectorAll('[data-carousel-slide]'));
+    const prevBtn = root.querySelector('[data-carousel-prev]');
+    const nextBtn = root.querySelector('[data-carousel-next]');
+    const statusEl = root.querySelector('[data-carousel-status]');
+    if (!track || !slides.length) return;
+
+    function getStep() {
+      const first = slides[0];
+      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '20') || 20;
+      return first ? first.getBoundingClientRect().width + gap : 340;
+    }
+
+    function activeSlideIndex() {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      slides.forEach((s, idx) => {
+        const sMid = s.offsetLeft + s.offsetWidth / 2;
+        const dist = Math.abs(sMid - mid);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+      return bestIdx;
+    }
+
+    function syncCarouselState() {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (prevBtn) prevBtn.disabled = track.scrollLeft <= 6;
+      if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll - 6;
+      const idx = activeSlideIndex();
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+      if (statusEl) {
+        const title = slides[idx]?.dataset.slideTitle || `第 ${idx + 1} 篇`;
+        statusEl.textContent = `当前聚焦第 ${idx + 1} / ${slides.length} 篇：${title}`;
+      }
+    }
+
+    const scrollBehavior = () => (reduceMotion.matches ? 'auto' : 'smooth');
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        track.scrollBy({ left: -getStep(), behavior: scrollBehavior() });
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        track.scrollBy({ left: getStep(), behavior: scrollBehavior() });
+      });
+    }
+
+    let scrollTimer = 0;
+    const onScrollSettled = () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(syncCarouselState, 90);
+    };
+    track.addEventListener('scroll', onScrollSettled, { passive: true });
+    if ('onscrollend' in window) {
+      track.addEventListener('scrollend', syncCarouselState, { passive: true });
+    }
+    window.addEventListener('resize', syncCarouselState, { passive: true });
+    syncCarouselState();
+  });
 })();

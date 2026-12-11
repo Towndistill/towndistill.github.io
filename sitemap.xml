@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://towndistill.github.io/</loc></url>
+  <url><loc>https://towndistill.github.io/notes/</loc></url>
+  <url><loc>https://towndistill.github.io/lab/</loc></url>
+  <url><loc>https://towndistill.github.io/signal/</loc></url>
+  <url><loc>https://towndistill.github.io/about/</loc></url>
   <url><loc>https://towndistill.github.io/guides/claude-code/</loc></url>
   <url><loc>https://towndistill.github.io/guides/karpathy-llms/</loc></url>
   <url><loc>https://towndistill.github.io/guides/grok-bot-workflow/</loc></url>

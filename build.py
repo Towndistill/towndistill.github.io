@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import html
 import json
-import os
 import re
+from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CONTENT_DIR = ROOT / "src" / "content"
 SITE_URL = "https://towndistill.github.io"
+SITE_DESC = "小镇蒸馏家（TownDistill）：把 AI 实践蒸馏成工具、方法和作品。开源项目、学习笔记与每日 AI 精选。"
 
 FLAGSHIP_TUTORIALS = [
     {
@@ -18,16 +19,13 @@ FLAGSHIP_TUTORIALS = [
         "slug": "claude-code",
         "file": "claude-code.md",
         "kind": "flagship",
-        "badge": "深度十章教程 · 附练习包与 PDF",
         "title": "Claude Code 的工作方法：把需求写成可验收的任务",
         "summary": "10 章完整实战指南：把一句模糊需求拆解为目标、范围、材料与可执行验收，附完整 Node.js 合成练习与 12 页离线 PDF。",
         "source_author": "Anthropic · Claude Code 官方文档 + 本站实测练习",
-        "source_kind": "官方文档梳理与原创实测",
-        "data_basis": "结合 Claude Code 官方最佳实践编写；练习使用合成数据与本地 Node.js 验证，不连接真实线上库。",
         "takeaway": "把「帮我改好」变成有明确边界和验收命令的任务；看到实际命令输出和边界测试通过，才算交付完成。",
         "downloads": [
-            {"label": "练习代码包 ZIP", "href": "downloads/claude-practice.zip"},
-            {"label": "12 页离线 PDF", "href": "downloads/claude-guide.pdf"},
+            {"label": "练习包", "href": "downloads/claude-practice.zip"},
+            {"label": "PDF", "href": "downloads/claude-guide.pdf"},
         ],
         "sources": [
             {
@@ -53,16 +51,13 @@ FLAGSHIP_TUTORIALS = [
         "slug": "karpathy-llms",
         "file": "karpathy-llms.md",
         "kind": "flagship",
-        "badge": "深度十章教程 · 附练习包与 PDF",
         "title": "卡帕西怎么使用大模型：把资料、工具与程序连成短循环",
         "summary": "10 章完整实践路线：区分模型已知、材料明写与待核实项，配套合成 CSV 档案、Python 校验脚本与 11 页离线 PDF。",
         "source_author": "Andrej Karpathy · How I use LLMs + 本站实测练习",
-        "source_kind": "公开讲座梳理与原创练习",
-        "data_basis": "依据原视频公开章节与作者板书整理；练习档案与校验程序均为本站原创合成样例。",
         "takeaway": "把结论拆成「材料事实、基于事实的建议、目前未知项」三层，涉及计数与汇总时交给程序复算。",
         "downloads": [
-            {"label": "练习代码包 ZIP", "href": "downloads/karpathy-practice.zip"},
-            {"label": "11 页离线 PDF", "href": "downloads/karpathy-guide.pdf"},
+            {"label": "练习包", "href": "downloads/karpathy-practice.zip"},
+            {"label": "PDF", "href": "downloads/karpathy-guide.pdf"},
         ],
         "sources": [
             {
@@ -99,13 +94,11 @@ def render_inline(text: str) -> str:
         placeholders.append(html_str)
         return key
 
-    # 1. Inline code
     def repl_code(m: re.Match[str]) -> str:
         return stash(f"<code>{esc(m.group(1))}</code>")
 
     s = re.sub(r"`([^`\n]+)`", repl_code, text)
 
-    # 2. Links [label](url)
     def repl_link(m: re.Match[str]) -> str:
         label = esc(m.group(1))
         url = m.group(2).strip()
@@ -115,15 +108,10 @@ def render_inline(text: str) -> str:
         return stash(f'<a href="{esc(url)}"{ext}>{label}</a>')
 
     s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", repl_link, s)
-
-    # 3. Escape remaining raw text
     s = esc(s)
-
-    # 4. Bold and italic
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", s)
 
-    # 5. Restore placeholders
     for idx, val in enumerate(placeholders):
         s = s.replace(f"\x00PH{idx}\x00", val)
     return s
@@ -157,7 +145,6 @@ def render_markdown(md_text: str, code_prefix: str) -> tuple[str, list[tuple[str
             i += 1
             continue
 
-        # Fenced code block
         if stripped.startswith("```"):
             lang = stripped[3:].strip() or "text"
             code_lines: list[str] = []
@@ -178,7 +165,6 @@ def render_markdown(md_text: str, code_prefix: str) -> tuple[str, list[tuple[str
             )
             continue
 
-        # Headings
         m_h = re.match(r"^(#{1,4})\s+(.+)$", stripped)
         if m_h:
             level = len(m_h.group(1))
@@ -194,13 +180,11 @@ def render_markdown(md_text: str, code_prefix: str) -> tuple[str, list[tuple[str
             i += 1
             continue
 
-        # Horizontal rule
         if re.match(r"^([-*_])\1{2,}$", stripped):
             out.append("<hr>")
             i += 1
             continue
 
-        # Table
         if "|" in stripped and i + 1 < n and is_table_sep(lines[i + 1]):
             headers = split_row(lines[i])
             i += 2
@@ -219,7 +203,6 @@ def render_markdown(md_text: str, code_prefix: str) -> tuple[str, list[tuple[str
             )
             continue
 
-        # Blockquote
         if stripped.startswith(">"):
             q_lines: list[str] = []
             while i < n and lines[i].strip().startswith(">"):
@@ -229,7 +212,6 @@ def render_markdown(md_text: str, code_prefix: str) -> tuple[str, list[tuple[str
             out.append(f"<blockquote><p>{q_html}</p></blockquote>")
             continue
 
-        # Unordered list
         if re.match(r"^[-*+]\s+", stripped):
             items: list[str] = []
             while i < n and re.match(r"^[-*+]\s+", lines[i].strip()):
@@ -239,7 +221,6 @@ def render_markdown(md_text: str, code_prefix: str) -> tuple[str, list[tuple[str
             out.append(f'<ul>{"".join(items)}</ul>')
             continue
 
-        # Ordered list
         if re.match(r"^\d+\.\s+", stripped):
             items = []
             while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
@@ -249,7 +230,6 @@ def render_markdown(md_text: str, code_prefix: str) -> tuple[str, list[tuple[str
             out.append(f'<ol>{"".join(items)}</ol>')
             continue
 
-        # Paragraph
         p_lines = [stripped]
         i += 1
         while i < n:
@@ -287,10 +267,11 @@ def page_header(prefix: str, active: str = "") -> str:
       </span>
     </a>
     <nav class="site-nav" aria-label="主导航">
-      <a href="{prefix}index.html#open-source">开源实验室</a>
-      <a href="{prefix}index.html#brands" class="hide-xs">三品牌</a>
-      <a href="{prefix}index.html#methods"{' aria-current="page"' if active == 'methods' else ''}>方法书架</a>
-      <a href="{prefix}index.html#toolkit"{' aria-current="page"' if active == 'toolkit' else ''}>工具箱</a>
+      <a href="{prefix}index.html#works"{' aria-current="page"' if active == 'works' else ''}>作品</a>
+      <a href="{prefix}signal/"{' aria-current="page"' if active == 'signal' else ''}>精选</a>
+      <a href="{prefix}notes/"{' aria-current="page"' if active == 'notes' else ''}>笔记</a>
+      <a href="{prefix}lab/" class="hide-xs"{' aria-current="page"' if active == 'lab' else ''}>工具箱</a>
+      <a href="{prefix}about/" class="hide-xs"{' aria-current="page"' if active == 'about' else ''}>关于</a>
       <a class="nav-github" href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </nav>
   </div>
@@ -312,14 +293,16 @@ def page_footer(prefix: str, is_home: bool = False) -> str:
       </div>
       <div class="footer-links">
         {replay_btn}
-        <a href="{prefix}index.html#open-source">fbmquant-cli</a>
-        <a href="{prefix}index.html#methods">方法书架</a>
-        <a href="{prefix}index.html#toolkit">工具与下载</a>
-        <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant 官网 ↗</a>
+        <a href="{prefix}index.html#works">作品</a>
+        <a href="{prefix}signal/">精选</a>
+        <a href="{prefix}notes/">笔记</a>
+        <a href="{prefix}lab/">工具箱</a>
+        <a href="{prefix}about/">关于</a>
+        <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant ↗</a>
         <a href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
       <div class="footer-copy">
-        <span>小镇蒸馏家 · FBM楼市量化 · 巨人的答案</span>
+        <span>小镇蒸馏家 · FBMQuant · 巨人的答案</span>
         <span>© 2026 TownDistill · 不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</span>
       </div>
     </div>
@@ -328,52 +311,744 @@ def page_footer(prefix: str, is_home: bool = False) -> str:
 <div id="toast" class="toast" role="status" aria-live="polite"></div>"""
 
 
-def build() -> None:
-    method_guides_raw = json.loads((CONTENT_DIR / "method-guides.json").read_text(encoding="utf-8"))
-    templates_raw = json.loads((CONTENT_DIR / "creator-templates.json").read_text(encoding="utf-8"))
+def render_note_card(g: dict, prefix: str, include_downloads: bool = False, search_attr: str = "") -> str:
+    label = "长篇教程" if g["kind"] == "flagship" else "方法导读"
+    badge_cls = "pill-gold" if g["kind"] == "flagship" else "pill-cyan"
+    author = g.get("source_author", "TownDistill")
+    extras_html = ""
+    if include_downloads:
+        dl_links = "".join(
+            f'<a class="mini-dl" href="{prefix}{esc(d["href"])}" download>{esc(d["label"])} ↓</a>'
+            for d in g.get("downloads", [])
+        )
+        dl_links += f'<a class="mini-dl" href="{prefix}{esc(g["dl_md"])}" download>MD ↓</a>'
+        extras_html = f'<div class="guide-extras">{dl_links}</div>'
+    search_attrs = (
+        f' data-guide-card data-guide-kind="{esc(g["kind"])}" data-search-text="{esc(search_attr)}"'
+        if search_attr
+        else ""
+    )
+    return f"""<article class="guide-card reveal{' flagship' if g['kind'] == 'flagship' else ''}"{search_attrs}>
+  <div class="guide-meta">
+    <span class="pill {badge_cls}">{label}</span>
+    <span>{esc(author)}</span>
+  </div>
+  <h3><a href="{prefix}guides/{esc(g['slug'])}/">{esc(g["title"])}</a></h3>
+  <p class="guide-summary">{esc(g["summary"])}</p>
+  <div class="guide-foot">
+    <a class="guide-read-link" href="{prefix}guides/{esc(g['slug'])}/">阅读 →</a>
+    {extras_html}
+  </div>
+</article>"""
 
-    all_guides: list[dict] = []
-    for item in FLAGSHIP_TUTORIALS:
-        g = dict(item)
-        g["md_path"] = CONTENT_DIR / "tutorials" / g["file"]
-        g["dl_md"] = f"downloads/guides/{g['file']}"
-        all_guides.append(g)
 
-    for item in method_guides_raw:
-        slug = item["id"].replace("method-", "")
-        g = dict(item)
-        g["slug"] = slug
-        g["kind"] = "method"
-        g["badge"] = item.get("source_kind", "公开方法导读")
-        g["downloads"] = []
-        g["md_path"] = CONTENT_DIR / "tutorials" / item["file"]
-        g["dl_md"] = f"downloads/guides/{item['file']}"
-        all_guides.append(g)
+def render_signal_row(item: dict, picks_map: dict[str, str], with_filter_attr: bool = False) -> str:
+    link = item.get("link", "")
+    note = picks_map.get(link, "").strip()
+    has_pick = link in picks_map
+    pick_badge = '<span class="signal-pick">推荐</span>' if has_pick else ""
+    note_html = f'<p class="signal-note">{esc(note)}</p>' if note else ""
+    filter_attr = f' data-signal-row data-source="{esc(item["source"])}"' if with_filter_attr else ""
+    return f"""<li class="signal-row"{filter_attr}>
+  <span class="signal-source">{esc(item["source"])}</span>
+  <div class="signal-main">
+    <a class="signal-title" href="{esc(link)}" target="_blank" rel="noopener noreferrer">{pick_badge}{esc(item["title"])}</a>
+    {note_html}
+  </div>
+  <span class="signal-date">{esc(item["date"])}</span>
+</li>"""
 
-    # Lookup map for resolving related IDs cleanly
-    id_to_target: dict[str, tuple[str, str]] = {
-        "work-325f37162da0": ("index.html#toolkit", "国家统计局蓝金动态图表与口径核对"),
-        "work-900c2fde2804": ("templates/rough-cut/", "口播粗剪清单模板"),
+
+def build_home(all_guides: list[dict], signal_items: list[dict], picks_map: dict[str, str]) -> None:
+    cli_snippet = """$ pip install git+https://github.com/Towndistill/fbmquant-cli.git
+$ fbmquant login <YOUR_API_KEY>
+$ fbmquant summary --city xiamen"""
+
+    mcp_snippet = """{
+  "mcpServers": {
+    "fbmquant": {
+      "command": "fbmquant",
+      "args": ["mcp"],
+      "env": {
+        "FBM_API_KEY": "<YOUR_API_KEY>"
+      }
     }
+  }
+}"""
+
+    marquee_unit = (
+        '<span>不断探索 <i class="sep">✦</i> KEEP EXPLORING <i class="sep">✦</i> '
+        '不断学习 <i class="sep">✦</i> KEEP LEARNING <i class="sep">✦</i> '
+        '不断创新 <i class="sep">✦</i> KEEP INNOVATING <i class="sep">✦</i> '
+        '不断优化 <i class="sep">✦</i> KEEP OPTIMIZING <i class="sep">✦</i> '
+        '不断迭代 <i class="sep">✦</i> KEEP ITERATING <i class="sep">✦</i></span>'
+    )
+
+    latest_signal = signal_items[:6]
+    signal_block = (
+        f'<ul class="signal-list reveal">{"".join(render_signal_row(it, picks_map) for it in latest_signal)}</ul>'
+        if latest_signal
+        else ""
+    )
+
+    home_notes = all_guides[:4]
+    notes_cards = "".join(render_note_card(g, prefix="", include_downloads=False) for g in home_notes)
+
+    index_html = f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>小镇蒸馏家 · TownDistill — Ideas distilled. Tools built.</title>
+  <meta name="description" content="{SITE_DESC}">
+  <meta property="og:title" content="小镇蒸馏家 · TownDistill">
+  <meta property="og:description" content="{SITE_DESC}">
+  <meta property="og:image" content="{SITE_URL}/assets/hero-blue.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div id="boot-loader" class="boot-loader" aria-hidden="true">
+    <div class="boot-inner">
+      <img class="boot-mark" src="assets/avatar-ui.png" alt="" width="68" height="68">
+      <div class="boot-meta">
+        <span>LOADING</span>
+        <span id="boot-pct">000</span>
+      </div>
+      <div class="boot-track"><div id="boot-bar" class="boot-bar"></div></div>
+      <div class="boot-brand">小镇蒸馏家 · TOWNDISTILL</div>
+    </div>
+  </div>
+
+  {page_header("")}
+
+  <main id="main">
+    <!-- 1. Hero Portal -->
+    <section id="portal-track" class="portal-track" aria-label="小镇蒸馏家开场">
+      <div class="portal-stage">
+        <div class="portal-camera" aria-hidden="true">
+          <img src="assets/hero-blue.jpg" alt="蒸馏瓶里的海滨小镇主视觉" width="1600" height="800" fetchpriority="high" decoding="async">
+        </div>
+        <div class="portal-scrim" aria-hidden="true"></div>
+        <div class="portal-sheen" aria-hidden="true"></div>
+
+        <div class="portal-rings" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+
+        <div class="container hero-stage-copy">
+          <div class="hero-copy-wrap">
+            <span class="hero-kicker">AI 实践 · 数据 · 内容创作</span>
+            <h1 class="hero-giant"><span class="accent">小</span>镇蒸馏家</h1>
+            <p class="hero-en-sub">Ideas distilled. Tools built.</p>
+            <div class="hero-motto-box">
+              <p class="hero-motto-cn">不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</p>
+              <p class="hero-motto-en">Keep Exploring · Keep Learning · Keep Innovating · Keep Optimizing · Keep Iterating</p>
+            </div>
+            <p class="hero-lead">把每一次 AI 实践，蒸馏成能复用的工具、方法和作品。</p>
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="#works">看看作品 ↓</a>
+              <a class="btn btn-cyber" href="notes/">读读笔记</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="portal-reticle" class="portal-reticle" aria-hidden="true">
+          <div class="reticle-core">
+            <svg class="reticle-svg" viewBox="0 0 400 400" fill="none">
+              <g class="reticle-ring-spin">
+                <circle cx="200" cy="200" r="184" stroke="rgba(56,217,255,0.45)" stroke-width="1" stroke-dasharray="6 8"/>
+                <circle cx="200" cy="200" r="158" stroke="rgba(232,194,107,0.5)" stroke-width="1.5" stroke-dasharray="48 16 12 16"/>
+              </g>
+              <line x1="200" y1="6" x2="200" y2="28" stroke="#38d9ff" stroke-width="1.5"/>
+              <line x1="200" y1="372" x2="200" y2="394" stroke="#38d9ff" stroke-width="1.5"/>
+              <line x1="6" y1="200" x2="28" y2="200" stroke="#e8c26b" stroke-width="1.5"/>
+              <line x1="372" y1="200" x2="394" y2="200" stroke="#e8c26b" stroke-width="1.5"/>
+            </svg>
+            <div class="reticle-readout">
+              <span class="reticle-tag">TOWNDISTILL</span>
+              <p>把实践，<em>蒸馏成作品</em>。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="portal-cue" aria-hidden="true">
+          <span class="cue-chevrons">⌄</span>
+          <span>向下滑动，走进蒸馏瓶里的小镇</span>
+        </div>
+        <button type="button" id="skip-portal" class="skip-portal">跳过开场 ↓</button>
+      </div>
+    </section>
+
+    <!-- 2. Marquee -->
+    <div id="marquee-band" class="marquee-band" aria-label="品牌格言">
+      <div class="marquee-track">
+        {marquee_unit}{marquee_unit}
+      </div>
+      <button type="button" id="marquee-toggle" class="marquee-toggle" aria-label="暂停或继续滚动横幅">暂停 Ⅱ</button>
+    </div>
+
+    <!-- 3. Works Bento -->
+    <section id="works" class="section section-cyber">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-num">01 · WORKS</span>
+            <h2>我在做的事</h2>
+          </div>
+          <p class="section-desc">开源工具、数据研究和视频内容，三条线各自生长。</p>
+        </div>
+
+        <div class="works-bento">
+          <article class="work-card big reveal">
+            <div>
+              <span class="work-eyebrow">开源项目 · MIT</span>
+              <h3>fbmquant-cli</h3>
+              <p class="work-desc">一行命令，让 AI 助手读懂楼市数据。支持命令行、MCP 与主流 Agent 平台插件。</p>
+              <p class="work-compat">兼容 Claude · Cursor · Kimi · 豆包 Coze · DeepSeek · WorkBuddy</p>
+              <div class="hero-actions" style="margin-bottom:22px;">
+                <a class="btn btn-gold btn-sm" href="https://github.com/Towndistill/fbmquant-cli" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="btn btn-cyber btn-sm" href="https://www.fbmquant.cn/data-access" target="_blank" rel="noopener noreferrer">接入文档 ↗</a>
+              </div>
+            </div>
+
+            <div class="term-window" data-tabs>
+              <div class="term-chrome">
+                <div class="term-chrome-left">
+                  <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="term-tablist" role="tablist" aria-label="fbmquant-cli 接入示例">
+                    <button type="button" role="tab" id="tab-cli" aria-selected="true" tabindex="0">CLI</button>
+                    <button type="button" role="tab" id="tab-mcp" aria-selected="false" tabindex="-1">MCP</button>
+                  </div>
+                </div>
+              </div>
+              <div class="code-panels">
+                <div role="tabpanel" aria-labelledby="tab-cli">
+                  <div class="code-panel-inner">
+                    <div class="term-copy-wrap">
+                      <button type="button" class="copy-btn" data-copy-target="snippet-cli">复制</button>
+                    </div>
+                    <pre><code id="snippet-cli">{esc(cli_snippet)}</code></pre>
+                  </div>
+                </div>
+                <div role="tabpanel" aria-labelledby="tab-mcp" hidden="until-found">
+                  <div class="code-panel-inner">
+                    <div class="term-copy-wrap">
+                      <button type="button" class="copy-btn" data-copy-target="snippet-mcp">复制</button>
+                    </div>
+                    <pre><code id="snippet-mcp">{esc(mcp_snippet)}</code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card small reveal">
+            <div class="work-small-head">
+              <img class="work-logo" src="assets/fbmquant-logo.jpg" alt="FBMQuant 房不卖楼市量化徽章" width="64" height="64" loading="lazy">
+              <div>
+                <span class="work-eyebrow">数据研究</span>
+                <h3>FBMQuant 楼市量化</h3>
+              </div>
+            </div>
+            <p class="work-desc">厦门及重点城市的房地产数据：每日成交、新房档案与市场报告。</p>
+            <div class="work-foot">
+              <span>公开站点</span>
+              <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">访问 fbmquant.cn ↗</a>
+            </div>
+          </article>
+
+          <article class="work-card small reveal">
+            <div class="work-small-head">
+              <img class="work-logo" src="assets/giants-logo.jpg" alt="巨人的答案标志" width="64" height="64" loading="lazy">
+              <div>
+                <span class="work-eyebrow">视频系列</span>
+                <h3>巨人的答案</h3>
+              </div>
+            </div>
+            <p class="work-desc">拆解穿越周期的商业人物与关键抉择。</p>
+            <div class="work-foot">
+              <span class="work-foot-muted">即将上线</span>
+              <a href="notes/">看相关制作笔记 →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Signal Feed -->
+    <section id="signal" class="section section-paper">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-num">02 · SIGNAL</span>
+            <h2>今天值得读的</h2>
+          </div>
+          <p class="section-desc">每天自动收集 AI 领域一手信源的新文章，偶尔附上我的点评。</p>
+        </div>
+
+        {signal_block}
+
+        <div class="section-foot-link">
+          <a class="btn btn-outline-dark btn-sm" href="signal/">查看全部 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Notes Teaser -->
+    <section id="notes" class="section section-cyber">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-num">03 · NOTES</span>
+            <h2>学习笔记</h2>
+          </div>
+          <p class="section-desc">读一手资料，自己动手试过，再写下来。</p>
+        </div>
+
+        <div class="guide-grid">
+          {notes_cards}
+        </div>
+
+        <div class="section-foot-link">
+          <a class="btn btn-cyber btn-sm" href="notes/">全部 10 篇笔记 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. About Teaser -->
+    <section class="section section-paper">
+      <div class="container about-teaser reveal">
+        <div>
+          <h2>关于小镇蒸馏家</h2>
+          <p>这里记录我用 AI 做数据、做工具、做内容的过程。好方法不该只停在收藏夹里。</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-outline-dark" href="about/">更多关于我 →</a>
+          <a class="btn btn-gold" href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {page_footer("", is_home=True)}
+  <script src="assets/site.js" defer></script>
+</body>
+</html>
+"""
+    (ROOT / "index.html").write_text(index_html, encoding="utf-8")
+
+
+def build_notes(all_guides: list[dict], guide_search_texts: dict[str, str]) -> None:
+    flagship_cards = []
+    method_cards = []
     for g in all_guides:
-        id_to_target[g["id"]] = (f"guides/{g['slug']}/", g["title"])
+        card = render_note_card(
+            g,
+            prefix="../",
+            include_downloads=True,
+            search_attr=guide_search_texts[g["slug"]],
+        )
+        if g["kind"] == "flagship":
+            flagship_cards.append(card)
+        else:
+            method_cards.append(card)
 
-    guide_search_texts: dict[str, str] = {}
-    sitemap_urls: list[str] = [f"{SITE_URL}/"]
+    notes_html = f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>学习笔记 · 小镇蒸馏家 TownDistill</title>
+  <meta name="description" content="读一手资料，自己动手试过，再写下来。共 10 篇长篇教程与方法导读。">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body class="is-subpage">
+  {page_header("../", active="notes")}
 
-    # 1. Build all 10 standalone guide reader pages
+  <header class="reader-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="../index.html">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>笔记</span>
+      </nav>
+      <h1>学习笔记</h1>
+      <p class="reader-summary">读一手资料，自己动手试过，再写下来。共 10 篇。</p>
+    </div>
+  </header>
+
+  <main id="main" class="section section-cyber">
+    <div class="container">
+      <div id="resume-banner" class="resume-banner" role="region" aria-label="继续阅读">
+        <div>
+          <span>上次阅读进度：</span>
+          <strong data-resume-label></strong>
+        </div>
+        <a class="btn btn-gold btn-sm" data-resume-link href="#">继续上次章节 →</a>
+      </div>
+
+      <div class="library-toolbar">
+        <div class="filter-pills" role="group" aria-label="筛选笔记分类">
+          <button type="button" class="filter-pill" data-guide-filter="all" aria-pressed="true">全部（10）</button>
+          <button type="button" class="filter-pill" data-guide-filter="flagship" aria-pressed="false">长篇教程（2）</button>
+          <button type="button" class="filter-pill" data-guide-filter="method" aria-pressed="false">方法导读（8）</button>
+        </div>
+        <div class="search-wrap">
+          <input id="library-search" class="search-input" type="search" placeholder="搜索笔记、作者、关键词（按 / 聚焦）" aria-label="搜索学习笔记">
+          <button type="button" id="library-search-clear" class="search-clear" aria-label="清空搜索">×</button>
+        </div>
+      </div>
+      <p id="library-search-status" class="search-status" aria-live="polite"></p>
+
+      <div class="flagship-grid">
+        {"".join(flagship_cards)}
+      </div>
+
+      <div class="guide-grid">
+        {"".join(method_cards)}
+      </div>
+
+      <div id="library-empty" class="empty-state">
+        <p>没有找到匹配的笔记。</p>
+        <button type="button" id="library-reset" class="btn btn-cyber btn-sm">重置筛选条件</button>
+      </div>
+    </div>
+  </main>
+
+  {page_footer("../")}
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>
+"""
+    out = ROOT / "notes"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(notes_html, encoding="utf-8")
+
+
+def build_lab(templates_list: list[dict]) -> None:
+    template_cards = []
+    for t in templates_list:
+        template_cards.append(
+            f"""<article class="template-card reveal">
+  <span class="pill">模板 · Markdown</span>
+  <h3><a href="../templates/{esc(t['slug'])}/">{esc(t["title"])}</a></h3>
+  <p>{esc(t["summary"])}</p>
+  <div class="template-actions">
+    <a class="btn btn-outline-dark btn-sm" href="../templates/{esc(t['slug'])}/">预览 →</a>
+    <a class="mini-dl" style="display:inline-flex;align-items:center;" href="../{esc(t['dl_md'])}" download>下载 .md ↓</a>
+  </div>
+</article>"""
+        )
+
+    stats = [
+        {"label": "新建商品房销售面积", "num": "88,101", "unit": "万㎡", "change": "↓ 8.7%", "pct": "91.3%"},
+        {"label": "新建商品房销售额", "num": "83,937", "unit": "亿元", "change": "↓ 12.6%", "pct": "87.4%"},
+        {"label": "房地产开发投资", "num": "82,788", "unit": "亿元", "change": "↓ 17.2%", "pct": "82.8%"},
+    ]
+    stat_tiles = "".join(
+        f"""<div class="stat-tile reveal">
+  <span class="stat-label">{esc(s["label"])}</span>
+  <div class="stat-value-row">
+    <strong class="stat-num">{esc(s["num"])}</strong>
+    <span class="stat-unit">{esc(s["unit"])}</span>
+  </div>
+  <span class="stat-badge">{esc(s["change"])}</span>
+  <div class="stat-bar-track" aria-hidden="true"><i class="stat-bar-fill" style="width:{s['pct']}"></i></div>
+</div>"""
+        for s in stats
+    )
+
+    lab_html = f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>工具箱 · 小镇蒸馏家 TownDistill</title>
+  <meta name="description" content="拿去就能用的模板、练习包和数据小样。">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body class="is-subpage">
+  {page_header("../", active="lab")}
+
+  <header class="reader-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="../index.html">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>工具箱</span>
+      </nav>
+      <h1>工具箱</h1>
+      <p class="reader-summary">拿去就能用的模板、练习包和数据小样。</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section section-paper">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-num">TEMPLATES</span>
+            <h2>创作模板</h2>
+          </div>
+          <p class="section-desc">整理自日常工作流的三份检查清单，打开即可复制或下载原文件。</p>
+        </div>
+        <div class="template-grid">
+          {"".join(template_cards)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cyber">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-num">PRACTICE KITS</span>
+            <h2>练习包与离线读本</h2>
+          </div>
+          <p class="section-desc">配套教程的离线材料，解压即可在本地跑通。</p>
+        </div>
+
+        <aside class="downloads-panel reveal" style="color:var(--ink);">
+          <ul class="dl-list">
+            <li class="dl-item">
+              <div>
+                <strong>Claude Code 练习包</strong>
+                <small>配套代码与 12 页 PDF</small>
+              </div>
+              <div class="guide-extras">
+                <a class="mini-dl" style="color:var(--navy-900);border-color:var(--line-strong);background:var(--surface);" href="../downloads/claude-practice.zip" download>ZIP ↓</a>
+                <a class="mini-dl" style="color:var(--navy-900);border-color:var(--line-strong);background:var(--surface);" href="../downloads/claude-guide.pdf" download>PDF ↓</a>
+              </div>
+            </li>
+            <li class="dl-item">
+              <div>
+                <strong>卡帕西 LLM 练习包</strong>
+                <small>配套数据与 11 页 PDF</small>
+              </div>
+              <div class="guide-extras">
+                <a class="mini-dl" style="color:var(--navy-900);border-color:var(--line-strong);background:var(--surface);" href="../downloads/karpathy-practice.zip" download>ZIP ↓</a>
+                <a class="mini-dl" style="color:var(--navy-900);border-color:var(--line-strong);background:var(--surface);" href="../downloads/karpathy-guide.pdf" download>PDF ↓</a>
+              </div>
+            </li>
+            <li class="dl-item">
+              <div>
+                <strong>蓝金图表模板</strong>
+                <small>改一份数据，生成自己的动态图表</small>
+              </div>
+              <div class="guide-extras">
+                <a class="mini-dl" style="color:var(--navy-900);border-color:var(--line-strong);background:var(--surface);" href="../downloads/fbm-chart-kit.zip" download>ZIP ↓</a>
+                <a class="mini-dl" style="color:var(--navy-900);border-color:var(--line-strong);background:var(--surface);" href="../downloads/fbm-data.csv" download>CSV ↓</a>
+              </div>
+            </li>
+            <li class="dl-item">
+              <div>
+                <strong>图表演示视频</strong>
+                <small>12 秒 1080p 样片</small>
+              </div>
+              <div class="guide-extras">
+                <a class="mini-dl" style="color:var(--navy-900);border-color:var(--line-strong);background:var(--surface);" href="../downloads/fbm-chart-demo.mp4" download>MP4 ↓</a>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-paper">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-num">DATA SAMPLE</span>
+            <h2>数据小样 · 2025 全国房地产</h2>
+          </div>
+          <p class="section-desc">上方图表模板使用的公开数据样本，三项年度核心指标一目了然。</p>
+        </div>
+
+        <div class="stat-tiles">
+          {stat_tiles}
+        </div>
+        <p class="stat-footnote">数据来源：<a href="https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962324.html" target="_blank" rel="noopener noreferrer">国家统计局（2026-01-19 发布）↗</a></p>
+      </div>
+    </section>
+  </main>
+
+  {page_footer("../")}
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>
+"""
+    out = ROOT / "lab"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(lab_html, encoding="utf-8")
+
+
+def build_signal(signal_items: list[dict], picks_map: dict[str, str], feeds: list[dict]) -> None:
+    capped = signal_items[:80]
+    sources_seen: list[str] = []
+    for it in capped:
+        src = it.get("source", "")
+        if src and src not in sources_seen:
+            sources_seen.append(src)
+
+    filter_pills = '<button type="button" class="filter-pill" data-signal-filter="all" aria-pressed="true">全部来源</button>'
+    filter_pills += "".join(
+        f'<button type="button" class="filter-pill" data-signal-filter="{esc(s)}" aria-pressed="false">{esc(s)}</button>'
+        for s in sources_seen
+    )
+
+    by_date: dict[str, list[dict]] = defaultdict(list)
+    for it in capped:
+        by_date[it.get("date", "未知日期")].append(it)
+
+    groups_html = []
+    for d in sorted(by_date.keys(), reverse=True):
+        rows = "".join(render_signal_row(it, picks_map, with_filter_attr=True) for it in by_date[d])
+        groups_html.append(
+            f'<div class="signal-group" data-signal-group>'
+            f'<h3 class="signal-group-date">{esc(d)}</h3>'
+            f'<ul class="signal-list">{rows}</ul>'
+            f'</div>'
+        )
+
+    body_content = (
+        "".join(groups_html)
+        if groups_html
+        else '<p style="color:var(--ink-muted);">暂无已收录条目，每日定时任务会自动抓取更新。</p>'
+    )
+    feed_names = " · ".join(esc(f["name"]) for f in feeds)
+
+    signal_html = f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>精选 · 小镇蒸馏家 TownDistill</title>
+  <meta name="description" content="每天自动收集 AI 领域一手信源的新文章。只放标题和原文链接，请去原站阅读。">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body class="is-subpage">
+  {page_header("../", active="signal")}
+
+  <header class="reader-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="../index.html">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>精选</span>
+      </nav>
+      <h1>精选</h1>
+      <p class="reader-summary">每天自动收集 AI 领域一手信源的新文章。只放标题和原文链接，请去原站阅读。</p>
+    </div>
+  </header>
+
+  <main id="main" class="section section-paper">
+    <div class="container">
+      <div class="library-toolbar">
+        <div class="filter-pills" role="group" aria-label="按信源筛选">
+          {filter_pills}
+        </div>
+      </div>
+
+      {body_content}
+
+      <p class="stat-footnote" style="margin-top:32px;">持续跟踪的一手信源：{feed_names}</p>
+    </div>
+  </main>
+
+  {page_footer("../")}
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>
+"""
+    out = ROOT / "signal"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(signal_html, encoding="utf-8")
+
+
+def build_about() -> None:
+    about_html = f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>关于 · 小镇蒸馏家 TownDistill</title>
+  <meta name="description" content="小镇蒸馏家（TownDistill）是一个 AI 实践者的工作室。">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body class="is-subpage">
+  {page_header("../", active="about")}
+
+  <header class="reader-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="../index.html">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>关于</span>
+      </nav>
+      <h1>关于小镇蒸馏家</h1>
+    </div>
+  </header>
+
+  <main id="main" class="section section-paper">
+    <div class="container" style="max-width:880px;">
+      <article class="article-body">
+        <div class="about-hero">
+          <img class="about-avatar" src="../assets/avatar-glass.jpg" alt="小镇蒸馏家头像" width="160" height="160">
+          <div class="prose">
+            <p>小镇蒸馏家（TownDistill）是一个 AI 实践者的工作室。</p>
+            <p>我关心三件事：用 AI 做真实可用的工具，用数据把楼市讲清楚，用视频讲好商业人物的故事。</p>
+            <p>这个网站是我的公开笔记本：作品、学习笔记和每日精选都会持续更新。</p>
+          </div>
+        </div>
+
+        <div class="hero-motto-box" style="background:var(--paper);border-left-color:var(--gold-500);">
+          <p class="hero-motto-cn" style="color:var(--navy-900);">不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</p>
+          <p class="hero-motto-en" style="color:var(--gold-600);">Keep Exploring · Keep Learning · Keep Innovating · Keep Optimizing · Keep Iterating</p>
+        </div>
+
+        <section class="related-box">
+          <h3>在这里找到我</h3>
+          <div class="related-grid">
+            <a class="related-card" href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">
+              <strong>GitHub 主页 ↗</strong>
+              <span>github.com/Towndistill</span>
+            </a>
+            <a class="related-card" href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">
+              <strong>FBMQuant 楼市量化 ↗</strong>
+              <span>www.fbmquant.cn</span>
+            </a>
+            <a class="related-card" href="https://github.com/Towndistill/fbmquant-cli" target="_blank" rel="noopener noreferrer">
+              <strong>fbmquant-cli 仓库 ↗</strong>
+              <span>CLI &amp; MCP 开源客户端</span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  {page_footer("../")}
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>
+"""
+    out = ROOT / "about"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(about_html, encoding="utf-8")
+
+
+def build_guides(all_guides: list[dict], id_to_target: dict[str, tuple[str, str]]) -> list[str]:
+    urls: list[str] = []
     for g in all_guides:
         md_text = g["md_path"].read_text(encoding="utf-8")
         body_html, toc = render_markdown(md_text, g["slug"])
-        guide_search_texts[g["slug"]] = " ".join(
-            [
-                g["title"],
-                g["summary"],
-                g.get("source_author", ""),
-                g.get("takeaway", ""),
-                " ".join(t for _, t in toc),
-            ]
-        )
+        badge_label = "长篇教程" if g["kind"] == "flagship" else "方法导读"
+        short_title = g["title"].split("：")[0]
 
         toc_items = "".join(f'<li><a href="#{sid}">{esc(t)}</a></li>' for sid, t in toc)
         dl_buttons = "".join(
@@ -384,21 +1059,19 @@ def build() -> None:
 
         sources_html = ""
         if g.get("sources"):
-            s_lis = []
-            for src in g["sources"]:
-                s_lis.append(
-                    f'<li><a href="{esc(src["url"])}" target="_blank" rel="noopener noreferrer">{esc(src["title"])} ↗</a>'
-                    f' <span class="pill">{esc(src.get("kind", "公开来源"))}</span>'
-                    f'<small>{esc(src.get("reuse_note", ""))}</small></li>'
-                )
+            s_lis = [
+                f'<li><a href="{esc(src["url"])}" target="_blank" rel="noopener noreferrer">{esc(src["title"])} ↗</a>'
+                f' <span class="pill">{esc(src.get("kind", "公开来源"))}</span>'
+                f'<small>{esc(src.get("reuse_note", ""))}</small></li>'
+                for src in g["sources"]
+            ]
             sources_html = (
                 '<section class="sources-box">'
-                '<h3>原始出处与核对说明</h3>'
+                '<h3>原文出处</h3>'
                 f'<ul class="source-list">{"".join(s_lis)}</ul>'
                 '</section>'
             )
 
-        related_html = ""
         rel_cards = []
         for rel in g.get("related", []):
             target = id_to_target.get(rel["id"])
@@ -410,13 +1083,14 @@ def build() -> None:
                 f'<strong>{esc(rtitle)} →</strong>'
                 f'<span>{esc(rel.get("context", ""))}</span></a>'
             )
-        if rel_cards:
-            related_html = (
-                '<section class="related-box">'
-                '<h3>继续关联阅读</h3>'
-                f'<div class="related-grid">{"".join(rel_cards)}</div>'
-                '</section>'
-            )
+        related_html = (
+            '<section class="related-box">'
+            '<h3>接着读</h3>'
+            f'<div class="related-grid">{"".join(rel_cards)}</div>'
+            '</section>'
+            if rel_cards
+            else ""
+        )
 
         guide_page = f"""<!doctype html>
 <html lang="zh-CN">
@@ -429,7 +1103,7 @@ def build() -> None:
   <link rel="stylesheet" href="../../assets/styles.css">
 </head>
 <body class="is-subpage">
-  {page_header("../../", active="methods")}
+  {page_header("../../", active="notes")}
   <div class="read-progress" aria-hidden="true"><div class="read-progress-bar"></div></div>
 
   <header class="reader-hero">
@@ -437,19 +1111,19 @@ def build() -> None:
       <nav class="breadcrumb" aria-label="面包屑导航">
         <a href="../../index.html">首页</a>
         <span aria-hidden="true">/</span>
-        <a href="../../index.html#methods">方法书架</a>
+        <a href="../../notes/">笔记</a>
         <span aria-hidden="true">/</span>
-        <span>{esc(g["badge"])}</span>
+        <span>{esc(short_title)}</span>
       </nav>
+      <span class="pill pill-cyan" style="margin-bottom:12px;">{badge_label}</span>
       <h1>{esc(g["title"])}</h1>
       <p class="reader-summary">{esc(g["summary"])}</p>
       <div class="reader-meta-row">
-        <span>参考作者：{esc(g.get("source_author", "TownDistill"))}</span>
-        <span>材料口径：{esc(g.get("data_basis", ""))}</span>
+        <span>来源：{esc(g.get("source_author", "TownDistill"))}</span>
       </div>
       <div class="reader-actions">
         {dl_buttons}
-        <a class="btn btn-outline-light btn-sm" href="../../index.html#methods">← 返回方法书架</a>
+        <a class="btn btn-outline-light btn-sm" href="../../notes/">← 全部笔记</a>
       </div>
     </div>
   </header>
@@ -467,7 +1141,7 @@ def build() -> None:
       </details>
 
       <div class="takeaway-box">
-        <strong>核心结论 · KEY TAKEAWAY</strong>
+        <strong>一句话总结</strong>
         <p>{esc(g.get("takeaway", ""))}</p>
       </div>
 
@@ -488,21 +1162,16 @@ def build() -> None:
         out_dir = ROOT / "guides" / g["slug"]
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "index.html").write_text(guide_page, encoding="utf-8")
-        sitemap_urls.append(f"{SITE_URL}/guides/{g['slug']}/")
+        urls.append(f"{SITE_URL}/guides/{g['slug']}/")
+    return urls
 
-    # 2. Build all 3 standalone creator template pages
-    templates_list: list[dict] = []
-    for t in templates_raw:
-        slug = t["id"].replace("template-", "")
-        t_item = dict(t)
-        t_item["slug"] = slug
-        t_item["md_path"] = CONTENT_DIR / "templates" / t["file"]
-        t_item["dl_md"] = f"downloads/templates/{t['file']}"
-        templates_list.append(t_item)
 
-        raw_md = t_item["md_path"].read_text(encoding="utf-8")
-        body_html, _ = render_markdown(raw_md, f"tpl-{slug}")
-        companion = id_to_target.get(t_item.get("guide", ""))
+def build_templates(templates_list: list[dict], id_to_target: dict[str, tuple[str, str]]) -> list[str]:
+    urls: list[str] = []
+    for t in templates_list:
+        raw_md = t["md_path"].read_text(encoding="utf-8")
+        body_html, _ = render_markdown(raw_md, f"tpl-{t['slug']}")
+        companion = id_to_target.get(t.get("guide", ""))
         companion_btn = (
             f'<a class="btn btn-outline-light btn-sm" href="../../{esc(companion[0])}">配套教程：{esc(companion[1][:22])} ↗</a>'
             if companion
@@ -514,27 +1183,27 @@ def build() -> None:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{esc(t_item["title"])} · 创作模板 · 小镇蒸馏家</title>
-  <meta name="description" content="{esc(t_item["summary"])}">
+  <title>{esc(t["title"])} · 模板 · 小镇蒸馏家</title>
+  <meta name="description" content="{esc(t["summary"])}">
   <link rel="icon" type="image/png" href="../../assets/favicon.png">
   <link rel="stylesheet" href="../../assets/styles.css">
 </head>
 <body class="is-subpage">
-  {page_header("../../", active="toolkit")}
+  {page_header("../../", active="lab")}
   <header class="reader-hero">
     <div class="container">
       <nav class="breadcrumb" aria-label="面包屑导航">
         <a href="../../index.html">首页</a>
         <span aria-hidden="true">/</span>
-        <a href="../../index.html#toolkit">工具箱与模板</a>
+        <a href="../../lab/">工具箱</a>
         <span aria-hidden="true">/</span>
-        <span>{esc(t_item["title"])}</span>
+        <span>{esc(t["title"])}</span>
       </nav>
-      <h1>{esc(t_item["title"])}</h1>
-      <p class="reader-summary">{esc(t_item["summary"])}</p>
+      <h1>{esc(t["title"])}</h1>
+      <p class="reader-summary">{esc(t["summary"])}</p>
       <div class="reader-actions">
         <button type="button" class="btn btn-gold btn-sm" data-copy-raw="raw-template-md">一键复制 Markdown</button>
-        <a class="btn btn-outline-light btn-sm" href="../../{esc(t_item["dl_md"])}" download>下载 .md 文件 ↓</a>
+        <a class="btn btn-outline-light btn-sm" href="../../{esc(t["dl_md"])}" download>下载 .md 文件 ↓</a>
         {companion_btn}
       </div>
     </div>
@@ -547,7 +1216,7 @@ def build() -> None:
       </div>
       <div class="code-block" style="margin-top:32px;">
         <div class="code-block-head">
-          <span>Markdown 原文（{esc(t_item["file"])}）</span>
+          <span>Markdown 原文（{esc(t["file"])}）</span>
           <button type="button" class="copy-btn" data-copy-raw="raw-template-md">复制原文</button>
         </div>
         <pre><code id="raw-template-md">{esc(raw_md)}</code></pre>
@@ -560,467 +1229,85 @@ def build() -> None:
 </body>
 </html>
 """
-        tdir = ROOT / "templates" / slug
+        tdir = ROOT / "templates" / t["slug"]
         tdir.mkdir(parents=True, exist_ok=True)
         (tdir / "index.html").write_text(tpl_page, encoding="utf-8")
-        sitemap_urls.append(f"{SITE_URL}/templates/{slug}/")
+        urls.append(f"{SITE_URL}/templates/{t['slug']}/")
+    return urls
 
-    # 3. Build homepage cards HTML
-    flagship_cards = []
-    method_cards = []
-    for idx, g in enumerate(all_guides, start=1):
-        num = f"NO.{idx:02d}"
-        extras = "".join(
-            f'<a class="mini-dl" href="{esc(d["href"])}" download>{esc(d["label"])} ↓</a>'
-            for d in g.get("downloads", [])
-        )
-        card = f"""<article class="guide-card reveal{' flagship' if g['kind'] == 'flagship' else ''}" data-guide-card data-guide-kind="{esc(g['kind'])}" data-search-text="{esc(guide_search_texts[g['slug']])}">
-  <div class="guide-meta">
-    <span class="guide-num">{num}</span>
-    <span class="pill{' pill-gold' if g['kind'] == 'flagship' else ' pill-cyan'}">{esc(g["badge"])}</span>
-  </div>
-  <h3><a href="guides/{esc(g['slug'])}/">{esc(g["title"])}</a></h3>
-  <p class="guide-summary">{esc(g["summary"])}</p>
-  <p class="guide-takeaway">{esc(g.get("takeaway", ""))}</p>
-  <div class="guide-foot">
-    <a class="guide-read-link" href="guides/{esc(g['slug'])}/">开始阅读 →</a>
-    <div class="guide-extras">{extras}<a class="mini-dl" href="{esc(g['dl_md'])}" download>MD ↓</a></div>
-  </div>
-</article>"""
-        if g["kind"] == "flagship":
-            flagship_cards.append(card)
-        else:
-            method_cards.append(card)
 
-    template_cards = []
-    for idx, t in enumerate(templates_list, start=1):
-        template_cards.append(
-            f"""<article class="template-card reveal">
-  <span class="pill">TEMPLATE {idx:02d} · Markdown</span>
-  <h3><a href="templates/{esc(t['slug'])}/">{esc(t["title"])}</a></h3>
-  <p>{esc(t["summary"])}</p>
-  <div class="template-actions">
-    <a class="btn btn-outline-dark btn-sm" href="templates/{esc(t['slug'])}/">预览与复制 →</a>
-    <a class="mini-dl" style="display:inline-flex;align-items:center;" href="{esc(t['dl_md'])}" download>下载 .md ↓</a>
-  </div>
-</article>"""
-        )
+def build() -> None:
+    method_guides_raw = json.loads((CONTENT_DIR / "method-guides.json").read_text(encoding="utf-8"))
+    templates_raw = json.loads((CONTENT_DIR / "creator-templates.json").read_text(encoding="utf-8"))
+    feeds = json.loads((CONTENT_DIR / "signal-feeds.json").read_text(encoding="utf-8"))
 
-    cli_snippet = """# 1. 安装（纯 Python 3.9+ 标准库，国内环境零依赖秒装）
-pip install git+https://github.com/Towndistill/fbmquant-cli.git
+    signal_path = CONTENT_DIR / "signal.json"
+    signal_items = json.loads(signal_path.read_text(encoding="utf-8")) if signal_path.exists() else []
+    picks_path = CONTENT_DIR / "signal-picks.json"
+    picks_raw = json.loads(picks_path.read_text(encoding="utf-8")) if picks_path.exists() else []
+    picks_map = {p["link"]: p.get("note", "") for p in picks_raw if isinstance(p, dict) and p.get("link")}
 
-# 2. 绑定 FBMQuant 免费会员 API Key（官网微信扫码 1 秒领取）
-fbmquant login <YOUR_API_KEY>
+    all_guides: list[dict] = []
+    for item in FLAGSHIP_TUTORIALS:
+        g = dict(item)
+        g["md_path"] = CONTENT_DIR / "tutorials" / g["file"]
+        g["dl_md"] = f"downloads/guides/{g['file']}"
+        all_guides.append(g)
 
-# 3. 命令行直查楼市量化摘要与单盘档案
-fbmquant summary --city xiamen --json
-fbmquant new-home --city xiamen --q 环东万宸"""
+    for item in method_guides_raw:
+        slug = item["id"].replace("method-", "")
+        g = dict(item)
+        g["slug"] = slug
+        g["kind"] = "method"
+        g["downloads"] = []
+        g["md_path"] = CONTENT_DIR / "tutorials" / item["file"]
+        g["dl_md"] = f"downloads/guides/{item['file']}"
+        all_guides.append(g)
 
-    mcp_snippet = """{
-  "mcpServers": {
-    "fbmquant": {
-      "command": "fbmquant",
-      "args": ["mcp"],
-      "env": {
-        "FBM_API_KEY": "替换为您的 FBMQuant 会员 API Key"
-      }
+    templates_list: list[dict] = []
+    for t in templates_raw:
+        slug = t["id"].replace("template-", "")
+        t_item = dict(t)
+        t_item["slug"] = slug
+        t_item["md_path"] = CONTENT_DIR / "templates" / t["file"]
+        t_item["dl_md"] = f"downloads/templates/{t['file']}"
+        templates_list.append(t_item)
+
+    id_to_target: dict[str, tuple[str, str]] = {
+        "work-325f37162da0": ("lab/", "2025 全国房地产数据小样与图表模板"),
+        "work-900c2fde2804": ("templates/rough-cut/", "口播粗剪清单模板"),
     }
-  }
-}"""
+    for g in all_guides:
+        id_to_target[g["id"]] = (f"guides/{g['slug']}/", g["title"])
 
-    openapi_snippet = """# 扣子 Coze / 豆包智能体 / Dify：直接导入 OpenAPI 3.1 描述文件
-https://raw.githubusercontent.com/Towndistill/fbmquant-cli/main/integrations/openapi.json
+    guide_search_texts: dict[str, str] = {}
+    for g in all_guides:
+        md_text = g["md_path"].read_text(encoding="utf-8")
+        _, toc = render_markdown(md_text, g["slug"])
+        guide_search_texts[g["slug"]] = " ".join([
+            g["title"],
+            g["summary"],
+            g.get("source_author", ""),
+            g.get("takeaway", ""),
+            " ".join(t for _, t in toc),
+        ])
 
-# 火山方舟 / Kimi / 智谱 GLM / MiniMax / DeepSeek Function Calling：
-fbmquant tools-schema"""
+    build_home(all_guides, signal_items, picks_map)
+    build_notes(all_guides, guide_search_texts)
+    build_lab(templates_list)
+    build_signal(signal_items, picks_map, feeds)
+    build_about()
+    guide_urls = build_guides(all_guides, id_to_target)
+    template_urls = build_templates(templates_list, id_to_target)
 
-    marquee_unit = (
-        '<span>不断探索 <i class="sep">✦</i> KEEP EXPLORING <i class="sep">✦</i> '
-        '不断学习 <i class="sep">✦</i> KEEP LEARNING <i class="sep">✦</i> '
-        '不断创新 <i class="sep">✦</i> KEEP INNOVATING <i class="sep">✦</i> '
-        '不断优化 <i class="sep">✦</i> KEEP OPTIMIZING <i class="sep">✦</i> '
-        '不断迭代 <i class="sep">✦</i> KEEP ITERATING <i class="sep">✦</i> '
-        'AI AGENT <i class="sep">✦</i> MCP SERVER <i class="sep">✦</i></span>'
-    )
+    sitemap_urls = [
+        f"{SITE_URL}/",
+        f"{SITE_URL}/notes/",
+        f"{SITE_URL}/lab/",
+        f"{SITE_URL}/signal/",
+        f"{SITE_URL}/about/",
+    ] + guide_urls + template_urls
 
-    index_html = f"""<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>小镇蒸馏家 · TownDistill — Ideas distilled. Tools built.</title>
-  <meta name="description" content="小镇蒸馏家（TownDistill）个人官网：AI 与赛博蓝金蒸馏工作室。开源 Agent 工具 fbmquant-cli、FBMQuant 楼市量化与 10 篇可复现 AI 实践教程。">
-  <meta property="og:title" content="小镇蒸馏家 · TownDistill">
-  <meta property="og:description" content="Ideas distilled. Tools built. 不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代。">
-  <meta property="og:image" content="{SITE_URL}/assets/hero-blue.jpg">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/styles.css">
-</head>
-<body>
-  <!-- 0. Ultra-Fast Cyber Boot Curtain -->
-  <div id="boot-loader" class="boot-loader" aria-hidden="true">
-    <div class="boot-inner">
-      <img class="boot-mark" src="assets/avatar-ui.png" alt="" width="68" height="68">
-      <div class="boot-meta">
-        <span>DISTILLING SIGNAL</span>
-        <span id="boot-pct">000</span>
-      </div>
-      <div class="boot-track"><div id="boot-bar" class="boot-bar"></div></div>
-      <div class="boot-brand">小镇蒸馏家 · TOWNDISTILL</div>
-    </div>
-  </div>
-
-  {page_header("")}
-
-  <main id="main">
-    <!-- 1. Pinned Cinematic Hero + Distillation Flask Scroll Portal -->
-    <section id="portal-track" class="portal-track" aria-label="赛博蓝金蒸馏瓶开场">
-      <div class="portal-stage">
-        <div class="portal-camera" aria-hidden="true">
-          <img src="assets/hero-blue.jpg" alt="蒸馏瓶里的海滨小镇主视觉" width="1600" height="800" fetchpriority="high" decoding="async">
-        </div>
-        <div class="portal-scrim" aria-hidden="true"></div>
-        <div class="portal-sheen" aria-hidden="true"></div>
-
-        <div class="portal-rings" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
-
-        <div class="hero-hud" aria-hidden="true">
-          <div class="container hero-hud-inner">
-            <span class="hud-pill">● ONLINE · BATCH 2026.12 · 10 GUIDES · MCP v0.2</span>
-            <span class="hero-hud-right">TOWNDISTILL.GITHUB.IO // AI &amp; CYBER STUDIO</span>
-          </div>
-        </div>
-
-        <div class="container hero-stage-copy">
-          <div class="hero-copy-wrap">
-            <span class="hero-kicker">AI STUDIO // CYBER DISTILLATION LAB</span>
-            <h1 class="hero-giant"><span class="accent">小</span>镇蒸馏家</h1>
-            <p class="hero-en-sub">Ideas distilled. Tools built.</p>
-            <div class="hero-motto-box">
-              <p class="hero-motto-cn">不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</p>
-              <p class="hero-motto-en">Keep Exploring · Keep Learning · Keep Innovating · Keep Optimizing · Keep Iterating</p>
-            </div>
-            <div class="hero-actions">
-              <a class="btn btn-gold" href="#open-source">进入开源实验室 ↗</a>
-              <a class="btn btn-cyber" href="#methods">方法书架（10 篇）</a>
-              <a class="btn btn-outline-light" href="#toolkit">工具箱 &amp; 离线包</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mid-Scroll Cyber Reticle diving into the Distillation Flask -->
-        <div id="portal-reticle" class="portal-reticle" aria-hidden="true">
-          <div class="reticle-core">
-            <svg class="reticle-svg" viewBox="0 0 400 400" fill="none">
-              <g class="reticle-ring-spin">
-                <circle cx="200" cy="200" r="184" stroke="rgba(56,217,255,0.45)" stroke-width="1" stroke-dasharray="6 8"/>
-                <circle cx="200" cy="200" r="158" stroke="rgba(232,194,107,0.5)" stroke-width="1.5" stroke-dasharray="48 16 12 16"/>
-              </g>
-              <line x1="200" y1="6" x2="200" y2="28" stroke="#38d9ff" stroke-width="1.5"/>
-              <line x1="200" y1="372" x2="200" y2="394" stroke="#38d9ff" stroke-width="1.5"/>
-              <line x1="6" y1="200" x2="28" y2="200" stroke="#e8c26b" stroke-width="1.5"/>
-              <line x1="372" y1="200" x2="394" y2="200" stroke="#e8c26b" stroke-width="1.5"/>
-            </svg>
-            <div class="reticle-readout">
-              <span class="reticle-tag">CHAMBER LOCKED // DISTILLATION PORTAL</span>
-              <p>把实践，<em>蒸馏成作品</em>。</p>
-              <div class="reticle-telemetry">
-                <span>CLI · MCP v0.2</span>
-                <span>10 AUDITED GUIDES</span>
-                <span>ZERO NOISE</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="portal-cue" aria-hidden="true">
-          <span class="cue-chevrons">⌄</span>
-          <span>向下滑动，潜入蒸馏瓶里的小镇</span>
-        </div>
-        <button type="button" id="skip-portal" class="skip-portal">跳过开场 ↓</button>
-      </div>
-    </section>
-
-    <!-- Cyber Marquee Divider -->
-    <div id="marquee-band" class="marquee-band" aria-label="品牌动态横幅">
-      <div class="marquee-track">
-        {marquee_unit}{marquee_unit}
-      </div>
-      <button type="button" id="marquee-toggle" class="marquee-toggle" aria-label="暂停或继续滚动横幅">暂停 Ⅱ</button>
-    </div>
-
-    <!-- Section 01: Open Source Lab -->
-    <section id="open-source" class="section section-cyber">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-num">01 // OPEN SOURCE LAB</span>
-            <h2>fbmquant-cli v0.2.0</h2>
-          </div>
-          <p class="section-desc">面向国内外主流 AI Agent 生态打造的官方会员制楼市量化 CLI 与零依赖标准 MCP Server。</p>
-        </div>
-
-        <div class="oss-grid reveal">
-          <div>
-            <div class="oss-meta">
-              <span class="pill pill-cyan">MIT LICENSE</span>
-              <span class="pill pill-gold">Python 3.9+ 零第三方依赖</span>
-              <span class="pill pill-cyan">MCP · OpenAPI 3.1</span>
-            </div>
-            <h3 class="oss-title">一套客户端，打通国内外 AI 生态</h3>
-            <p class="oss-lead">用结构化、可追溯的官方 JSON 数据通道替代脆弱网页抓取；免费注册 FBMQuant 会员即可领取专属 API Key（40 次/天免费额度）。</p>
-            <ul class="oss-features">
-              <li>内置 3 个标准 MCP 工具：<code>fbmquant_me</code>、<code>fbmquant_market_summary</code>、<code>fbmquant_new_home_lookup</code></li>
-              <li>国内环境零依赖秒装，同时提供 OpenAPI 3.1 插件描述与 OpenAI 兼容 <code>tools-schema</code></li>
-              <li>严格遵守零匿名抓取原则与数据口径追溯，不提供未授权全库批量镜像</li>
-            </ul>
-            <div class="eco-chips" aria-label="支持的 AI 平台">
-              <span class="eco-chip">豆包 / 扣子 Coze</span>
-              <span class="eco-chip">火山方舟 / Trae</span>
-              <span class="eco-chip">腾讯 WorkBuddy</span>
-              <span class="eco-chip">Kimi</span>
-              <span class="eco-chip">智谱 GLM</span>
-              <span class="eco-chip">MiniMax</span>
-              <span class="eco-chip">DeepSeek</span>
-              <span class="eco-chip">Claude / Cursor</span>
-              <span class="eco-chip">OpenClaw</span>
-            </div>
-            <div class="hero-actions">
-              <a class="btn btn-gold" href="https://github.com/Towndistill/fbmquant-cli" target="_blank" rel="noopener noreferrer">GitHub 源码仓库 ↗</a>
-              <a class="btn btn-cyber" href="https://www.fbmquant.cn/data-access" target="_blank" rel="noopener noreferrer">Agent 接入文档 ↗</a>
-            </div>
-          </div>
-
-          <div class="code-box" data-tabs>
-            <div class="code-tablist" role="tablist" aria-label="fbmquant-cli 接入方式">
-              <button type="button" role="tab" id="tab-cli" aria-selected="true" tabindex="0">01. CLI</button>
-              <button type="button" role="tab" id="tab-mcp" aria-selected="false" tabindex="-1">02. MCP Server</button>
-              <button type="button" role="tab" id="tab-openapi" aria-selected="false" tabindex="-1">03. Coze / Tools</button>
-            </div>
-            <div class="code-panels">
-              <div role="tabpanel" aria-labelledby="tab-cli">
-                <div class="code-panel-inner">
-                  <div class="code-panel-bar">
-                    <span>bash // 30 秒命令行直查</span>
-                    <button type="button" class="copy-btn" data-copy-target="snippet-cli">复制</button>
-                  </div>
-                  <pre><code id="snippet-cli">{esc(cli_snippet)}</code></pre>
-                </div>
-              </div>
-              <div role="tabpanel" aria-labelledby="tab-mcp" hidden="until-found">
-                <div class="code-panel-inner">
-                  <div class="code-panel-bar">
-                    <span>mcp-config.json // WorkBuddy · Trae · Kimi · Cursor · Claude</span>
-                    <button type="button" class="copy-btn" data-copy-target="snippet-mcp">复制</button>
-                  </div>
-                  <pre><code id="snippet-mcp">{esc(mcp_snippet)}</code></pre>
-                </div>
-              </div>
-              <div role="tabpanel" aria-labelledby="tab-openapi" hidden="until-found">
-                <div class="code-panel-inner">
-                  <div class="code-panel-bar">
-                    <span>OpenAPI 3.1 // Coze · 火山方舟 · GLM · DeepSeek</span>
-                    <button type="button" class="copy-btn" data-copy-target="snippet-openapi">复制</button>
-                  </div>
-                  <pre><code id="snippet-openapi">{esc(openapi_snippet)}</code></pre>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 02: Three-Brand Matrix -->
-    <section id="brands" class="section section-paper">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-num">02 // BRAND SYSTEM</span>
-            <h2>三条主线，各自聚焦</h2>
-          </div>
-          <p class="section-desc">主站承载方法、开源与实践沉淀；专业数据研究与视频内容系列各自保持清晰边界。</p>
-        </div>
-
-        <div class="brand-grid">
-          <article class="brand-card reveal">
-            <span class="card-index">NO.01</span>
-            <div class="brand-card-head">
-              <img class="brand-badge-img" src="assets/avatar-glass.jpg" alt="小镇蒸馏家玻璃瓶头像" width="56" height="56" loading="lazy">
-              <div>
-                <h3>小镇蒸馏家</h3>
-                <small>TOWNDISTILL · 主品牌与工具箱</small>
-              </div>
-            </div>
-            <p>围绕 AI 工程工作流、开源客户端与可复现教程，把每一次真实踩坑和验证记录蒸馏成他人也能直接复用的方法。</p>
-            <div class="brand-card-foot">
-              <span>开源 · 教程 · 模板</span>
-              <a href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub 主页 ↗</a>
-            </div>
-          </article>
-
-          <article class="brand-card reveal">
-            <span class="card-index">NO.02</span>
-            <div class="brand-card-head">
-              <div class="brand-monogram" aria-hidden="true">FBM</div>
-              <div>
-                <h3>FBMQuant 楼市量化</h3>
-                <small>REAL ESTATE DATA · 数据研究</small>
-              </div>
-            </div>
-            <p>聚焦厦门及重点城市房地产市场数据研究、日频网签追踪、单盘量化档案与会员制 Agent 数据接口。</p>
-            <div class="brand-card-foot">
-              <span>已上线公开站点</span>
-              <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">访问 fbmquant.cn ↗</a>
-            </div>
-          </article>
-
-          <article class="brand-card reveal">
-            <span class="card-index">NO.03</span>
-            <div class="brand-card-head">
-              <img class="brand-badge-img" src="assets/giants-logo.jpg" alt="巨人的答案标志" width="56" height="56" loading="lazy">
-              <div>
-                <h3>巨人的答案</h3>
-                <small>VIDEO SERIES · 人物与商业研究</small>
-              </div>
-            </div>
-            <p>拆解穿越周期的商业案例与人物关键抉择，将一手资料、时间线核对与脚本结构制作成深度视频系列。</p>
-            <div class="brand-card-foot">
-              <span>视频系列筹备中</span>
-              <a href="#methods">查看相关制作方法 →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 03: Field Notes / Methods Library (10 Audited Guides) -->
-    <section id="methods" class="section section-cyber">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-num">03 // FIELD NOTES &amp; GUIDES</span>
-            <h2>10 篇已核验的实践教程与方法导读</h2>
-          </div>
-          <p class="section-desc">每篇均标注原始出处、口径边界与可动手练习，点开即进入带章节目录与进度记忆的独立阅读页。</p>
-        </div>
-
-        <div id="resume-banner" class="resume-banner" role="region" aria-label="继续阅读">
-          <div>
-            <span>上次阅读进度：</span>
-            <strong data-resume-label></strong>
-          </div>
-          <a class="btn btn-gold btn-sm" data-resume-link href="#methods">继续上次章节 →</a>
-        </div>
-
-        <div class="library-toolbar">
-          <div class="filter-pills" role="group" aria-label="筛选教程分类">
-            <button type="button" class="filter-pill" data-guide-filter="all" aria-pressed="true">全部（10 篇）</button>
-            <button type="button" class="filter-pill" data-guide-filter="flagship" aria-pressed="false">深度十章教程（2）</button>
-            <button type="button" class="filter-pill" data-guide-filter="method" aria-pressed="false">公开方法导读（8）</button>
-          </div>
-          <div class="search-wrap">
-            <input id="library-search" class="search-input" type="search" placeholder="搜索教程、作者、关键词（按 / 聚焦）" aria-label="搜索方法书架">
-            <button type="button" id="library-search-clear" class="search-clear" aria-label="清空搜索">×</button>
-          </div>
-        </div>
-        <p id="library-search-status" class="search-status" aria-live="polite"></p>
-
-        <div class="flagship-grid">
-          {"".join(flagship_cards)}
-        </div>
-
-        <div class="guide-grid">
-          {"".join(method_cards)}
-        </div>
-
-        <div id="library-empty" class="empty-state">
-          <p>没有找到匹配的教程或导读。</p>
-          <button type="button" id="library-reset" class="btn btn-cyber btn-sm">重置筛选条件</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 04: Toolkit, Interactive NBS Chart & Creator Templates -->
-    <section id="toolkit" class="section section-paper">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-num">04 // DISTILLATION TOOLKIT</span>
-            <h2>互动图表、可复现练习与原创模板</h2>
-          </div>
-          <p class="section-desc">零门槛直接下载：包含国家统计局蓝金动态图表、离线复现代码包、PDF 读本以及 3 份原创创作检查表。</p>
-        </div>
-
-        <div class="toolkit-layout reveal">
-          <div id="nbs-chart-mount"></div>
-
-          <aside class="downloads-panel">
-            <h3>离线练习包与数据下载</h3>
-            <p>所有压缩包仅包含合成示例输入、任务提示、验证脚本与参考输出，支持离线复跑。</p>
-            <ul class="dl-list">
-              <li class="dl-item">
-                <div>
-                  <strong>Claude Code 练习包 &amp; 12 页 PDF</strong>
-                  <small>Node.js 筛选函数验收实验 + 离线版长文</small>
-                </div>
-                <div class="guide-extras">
-                  <a class="mini-dl" href="downloads/claude-practice.zip" download>ZIP ↓</a>
-                  <a class="mini-dl" href="downloads/claude-guide.pdf" download>PDF ↓</a>
-                </div>
-              </li>
-              <li class="dl-item">
-                <div>
-                  <strong>卡帕西 LLM 练习包 &amp; 11 页 PDF</strong>
-                  <small>合成 CSV 档案证据核对脚本 + 离线版长文</small>
-                </div>
-                <div class="guide-extras">
-                  <a class="mini-dl" href="downloads/karpathy-practice.zip" download>ZIP ↓</a>
-                  <a class="mini-dl" href="downloads/karpathy-guide.pdf" download>PDF ↓</a>
-                </div>
-              </li>
-              <li class="dl-item">
-                <div>
-                  <strong>蓝金动态图表离线模板包</strong>
-                  <small>可修改 data.json 并用 Python 标准库重建</small>
-                </div>
-                <div class="guide-extras">
-                  <a class="mini-dl" href="downloads/fbm-chart-kit.zip" download>ZIP ↓</a>
-                  <a class="mini-dl" href="downloads/fbm-data.csv" download>CSV ↓</a>
-                </div>
-              </li>
-              <li class="dl-item">
-                <div>
-                  <strong>动态图表 1080p 演示视频</strong>
-                  <small>12 秒 1920×1080 / 24fps 无声 MP4 样例</small>
-                </div>
-                <div class="guide-extras">
-                  <a class="mini-dl" href="downloads/fbm-chart-demo.mp4" download>MP4 ↓</a>
-                  <a class="mini-dl" href="downloads/fbm-data.json" download>JSON ↓</a>
-                </div>
-              </li>
-            </ul>
-          </aside>
-        </div>
-
-        <div class="template-grid">
-          {"".join(template_cards)}
-        </div>
-      </div>
-    </section>
-  </main>
-
-  {page_footer("", is_home=True)}
-  <script src="assets/chart.js" defer></script>
-  <script src="assets/site.js" defer></script>
-</body>
-</html>
-"""
-    (ROOT / "index.html").write_text(index_html, encoding="utf-8")
-
-    # 4. Sitemap & robots.txt
     urls_xml = "\n".join(f"  <url><loc>{esc(u)}</loc></url>" for u in sitemap_urls)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls_xml}\n</urlset>\n',
@@ -1031,7 +1318,10 @@ fbmquant tools-schema"""
         encoding="utf-8",
     )
 
-    print(f"Built TownDistill static site: 1 index + {len(all_guides)} guides + {len(templates_list)} templates.")
+    print(
+        f"Built TownDistill v3: home + notes + lab + signal({len(signal_items)}) + about "
+        f"+ {len(guide_urls)} guides + {len(template_urls)} templates."
+    )
 
 
 if __name__ == "__main__":

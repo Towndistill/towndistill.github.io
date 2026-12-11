@@ -126,7 +126,7 @@
   const skipBtn = document.getElementById('skip-portal');
   if (skipBtn) {
     skipBtn.addEventListener('click', () => {
-      const target = document.getElementById('open-source');
+      const target = document.getElementById('works');
       if (target) target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     });
   }
@@ -349,6 +349,27 @@
     if (resetBtn) resetBtn.addEventListener('click', resetAll);
   }
 
+  // 8b. Signal Source Filter Pills (on /signal/)
+  const signalFilterBtns = Array.from(document.querySelectorAll('[data-signal-filter]'));
+  const signalRows = Array.from(document.querySelectorAll('[data-signal-row]'));
+  const signalGroups = Array.from(document.querySelectorAll('[data-signal-group]'));
+  if (signalFilterBtns.length && signalRows.length) {
+    signalFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.dataset.signalFilter;
+        signalFilterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        signalRows.forEach((row) => {
+          const match = src === 'all' || row.dataset.source === src;
+          row.classList.toggle('hidden-by-filter', !match);
+        });
+        signalGroups.forEach((grp) => {
+          const hasVisible = grp.querySelector('[data-signal-row]:not(.hidden-by-filter)');
+          grp.classList.toggle('hidden-by-filter', !hasVisible);
+        });
+      });
+    });
+  }
+
   // 9. Local Reading Progress
   function loadReadingState() {
     try {
@@ -378,7 +399,7 @@
   if (articleEl) {
     const slug = articleEl.dataset.guideSlug;
     const title = articleEl.dataset.guideTitle || document.title;
-    const url = `guides/${slug}/`;
+    const url = `/guides/${slug}/`;
     const headings = Array.from(articleEl.querySelectorAll('h2[id]'));
     const tocLinks = Array.from(document.querySelectorAll('.toc-list a[href^="#"]'));
 
@@ -407,11 +428,5 @@
       window.addEventListener('scroll', updateBar, { passive: true });
       updateBar();
     }
-  }
-
-  // 11. Mount NBS Interactive Blue-Gold Chart
-  const chartMount = document.getElementById('nbs-chart-mount');
-  if (chartMount && window.TownChart) {
-    window.TownChart.mount(chartMount);
   }
 })();

@@ -23,10 +23,11 @@
       </span>
     </a>
     <nav class="site-nav" aria-label="主导航">
-      <a href="../../index.html#open-source">开源实验室</a>
-      <a href="../../index.html#brands" class="hide-xs">三品牌</a>
-      <a href="../../index.html#methods" aria-current="page">方法书架</a>
-      <a href="../../index.html#toolkit">工具箱</a>
+      <a href="../../index.html#works">作品</a>
+      <a href="../../signal/">精选</a>
+      <a href="../../notes/" aria-current="page">笔记</a>
+      <a href="../../lab/" class="hide-xs">工具箱</a>
+      <a href="../../about/" class="hide-xs">关于</a>
       <a class="nav-github" href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </nav>
   </div>
@@ -38,19 +39,19 @@
       <nav class="breadcrumb" aria-label="面包屑导航">
         <a href="../../index.html">首页</a>
         <span aria-hidden="true">/</span>
-        <a href="../../index.html#methods">方法书架</a>
+        <a href="../../notes/">笔记</a>
         <span aria-hidden="true">/</span>
-        <span>深度十章教程 · 附练习包与 PDF</span>
+        <span>卡帕西怎么使用大模型</span>
       </nav>
+      <span class="pill pill-cyan" style="margin-bottom:12px;">长篇教程</span>
       <h1>卡帕西怎么使用大模型：把资料、工具与程序连成短循环</h1>
       <p class="reader-summary">10 章完整实践路线：区分模型已知、材料明写与待核实项，配套合成 CSV 档案、Python 校验脚本与 11 页离线 PDF。</p>
       <div class="reader-meta-row">
-        <span>参考作者：Andrej Karpathy · How I use LLMs + 本站实测练习</span>
-        <span>材料口径：依据原视频公开章节与作者板书整理；练习档案与校验程序均为本站原创合成样例。</span>
+        <span>来源：Andrej Karpathy · How I use LLMs + 本站实测练习</span>
       </div>
       <div class="reader-actions">
-        <a class="btn btn-gold btn-sm" href="../../downloads/karpathy-practice.zip" download>练习代码包 ZIP ↓</a><a class="btn btn-gold btn-sm" href="../../downloads/karpathy-guide.pdf" download>11 页离线 PDF ↓</a><a class="btn btn-outline-light btn-sm" href="../../downloads/guides/karpathy-llms.md" download>下载 Markdown ↓</a>
-        <a class="btn btn-outline-light btn-sm" href="../../index.html#methods">← 返回方法书架</a>
+        <a class="btn btn-gold btn-sm" href="../../downloads/karpathy-practice.zip" download>练习包 ↓</a><a class="btn btn-gold btn-sm" href="../../downloads/karpathy-guide.pdf" download>PDF ↓</a><a class="btn btn-outline-light btn-sm" href="../../downloads/guides/karpathy-llms.md" download>下载 Markdown ↓</a>
+        <a class="btn btn-outline-light btn-sm" href="../../notes/">← 全部笔记</a>
       </div>
     </div>
   </header>
@@ -68,7 +69,7 @@
       </details>
 
       <div class="takeaway-box">
-        <strong>核心结论 · KEY TAKEAWAY</strong>
+        <strong>一句话总结</strong>
         <p>把结论拆成「材料事实、基于事实的建议、目前未知项」三层，涉及计数与汇总时交给程序复算。</p>
       </div>
 
@@ -164,8 +165,8 @@ print(json.dumps(result, ensure_ascii=False, indent=2))</code></pre></div>
 <p>原作章节整理日期：2026-11-17；本地练习复跑：2026-11-25。本次未重新逐帧复核原视频。原视频及作者板书权利归原作者。本教程的讲解、合成数据与校验示例由我们原创，先保存待审；不把作者板书、音视频或参考站图解打包再分发。</p>
       </div>
 
-      <section class="sources-box"><h3>原始出处与核对说明</h3><ul class="source-list"><li><a href="https://www.youtube.com/watch?v=EWvNQjAaOHw" target="_blank" rel="noopener noreferrer">Andrej Karpathy · How I use LLMs ↗</a> <span class="pill">原始视频</span><small>约 2 小时 11 分钟，按原视频章节核对主题脉络。</small></li><li><a href="https://drive.google.com/file/d/1DN3LU3MbKI00udxoS-W5ckCHq99V0Uqs/view" target="_blank" rel="noopener noreferrer">作者公开板书笔记 ↗</a> <span class="pill">作者板书</span><small>用于交叉核对上下文、搜索、文件与代码工具边界。</small></li></ul></section>
-      <section class="related-box"><h3>继续关联阅读</h3><div class="related-grid"><a class="related-card" href="../../guides/claude-code/"><strong>Claude Code 的工作方法：把需求写成可验收的任务 →</strong><span>继续读 Claude Code 教程，把短循环落到具体代码任务。</span></a><a class="related-card" href="../../guides/research-agents/"><strong>Anthropic 的多智能体研究：一道题值得分几路查？ →</strong><span>看 Anthropic 多智能体研究，判断什么问题适合拆成多路核查。</span></a></div></section>
+      <section class="sources-box"><h3>原文出处</h3><ul class="source-list"><li><a href="https://www.youtube.com/watch?v=EWvNQjAaOHw" target="_blank" rel="noopener noreferrer">Andrej Karpathy · How I use LLMs ↗</a> <span class="pill">原始视频</span><small>约 2 小时 11 分钟，按原视频章节核对主题脉络。</small></li><li><a href="https://drive.google.com/file/d/1DN3LU3MbKI00udxoS-W5ckCHq99V0Uqs/view" target="_blank" rel="noopener noreferrer">作者公开板书笔记 ↗</a> <span class="pill">作者板书</span><small>用于交叉核对上下文、搜索、文件与代码工具边界。</small></li></ul></section>
+      <section class="related-box"><h3>接着读</h3><div class="related-grid"><a class="related-card" href="../../guides/claude-code/"><strong>Claude Code 的工作方法：把需求写成可验收的任务 →</strong><span>继续读 Claude Code 教程，把短循环落到具体代码任务。</span></a><a class="related-card" href="../../guides/research-agents/"><strong>Anthropic 的多智能体研究：一道题值得分几路查？ →</strong><span>看 Anthropic 多智能体研究，判断什么问题适合拆成多路核查。</span></a></div></section>
     </article>
   </main>
 
@@ -182,14 +183,16 @@ print(json.dumps(result, ensure_ascii=False, indent=2))</code></pre></div>
       </div>
       <div class="footer-links">
         
-        <a href="../../index.html#open-source">fbmquant-cli</a>
-        <a href="../../index.html#methods">方法书架</a>
-        <a href="../../index.html#toolkit">工具与下载</a>
-        <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant 官网 ↗</a>
+        <a href="../../index.html#works">作品</a>
+        <a href="../../signal/">精选</a>
+        <a href="../../notes/">笔记</a>
+        <a href="../../lab/">工具箱</a>
+        <a href="../../about/">关于</a>
+        <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant ↗</a>
         <a href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
       <div class="footer-copy">
-        <span>小镇蒸馏家 · FBM楼市量化 · 巨人的答案</span>
+        <span>小镇蒸馏家 · FBMQuant · 巨人的答案</span>
         <span>© 2026 TownDistill · 不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</span>
       </div>
     </div>

@@ -23,10 +23,11 @@
       </span>
     </a>
     <nav class="site-nav" aria-label="主导航">
-      <a href="../../index.html#open-source">开源实验室</a>
-      <a href="../../index.html#brands" class="hide-xs">三品牌</a>
-      <a href="../../index.html#methods" aria-current="page">方法书架</a>
-      <a href="../../index.html#toolkit">工具箱</a>
+      <a href="../../index.html#works">作品</a>
+      <a href="../../signal/">精选</a>
+      <a href="../../notes/" aria-current="page">笔记</a>
+      <a href="../../lab/" class="hide-xs">工具箱</a>
+      <a href="../../about/" class="hide-xs">关于</a>
       <a class="nav-github" href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </nav>
   </div>
@@ -38,19 +39,19 @@
       <nav class="breadcrumb" aria-label="面包屑导航">
         <a href="../../index.html">首页</a>
         <span aria-hidden="true">/</span>
-        <a href="../../index.html#methods">方法书架</a>
+        <a href="../../notes/">笔记</a>
         <span aria-hidden="true">/</span>
-        <span>作者评估实践与原创练习</span>
+        <span>怎么审 AI 草稿</span>
       </nav>
+      <span class="pill pill-cyan" style="margin-bottom:12px;">方法导读</span>
       <h1>怎么审 AI 草稿：从具体错例找到重复问题</h1>
       <p class="reader-summary">把输入和 AI 草稿并排看，把反复出现的问题写成具体判定规则，再用同一批样本复查。</p>
       <div class="reader-meta-row">
-        <span>参考作者：Hamel Husain、Shreya Shankar</span>
-        <span>材料口径：依据作者公开的评估方法。练习里的活动通知、草稿和参考判定都是合成示例。</span>
+        <span>来源：Hamel Husain、Shreya Shankar</span>
       </div>
       <div class="reader-actions">
         <a class="btn btn-outline-light btn-sm" href="../../downloads/guides/check-ai-output.md" download>下载 Markdown ↓</a>
-        <a class="btn btn-outline-light btn-sm" href="../../index.html#methods">← 返回方法书架</a>
+        <a class="btn btn-outline-light btn-sm" href="../../notes/">← 全部笔记</a>
       </div>
     </div>
   </header>
@@ -68,7 +69,7 @@
       </details>
 
       <div class="takeaway-box">
-        <strong>核心结论 · KEY TAKEAWAY</strong>
+        <strong>一句话总结</strong>
         <p>先人工看几条真实任务的输入和输出，再把最严重的错误写成清楚的通过条件。</p>
       </div>
 
@@ -97,8 +98,8 @@
 <ul><li><a href="https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html" target="_blank" rel="noopener noreferrer">Hamel Husain、Shreya Shankar 的错误分析方法</a>（2025-06-27）</li><li><a href="https://hamel.dev/blog/posts/field-guide/" target="_blank" rel="noopener noreferrer">Hamel Husain 的实践指南</a>（2025-03-24），可从第一节的表格和错误归类案例读起。</li></ul>
       </div>
 
-      <section class="sources-box"><h3>原始出处与核对说明</h3><ul class="source-list"><li><a href="https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html" target="_blank" rel="noopener noreferrer">Hamel Husain、Shreya Shankar · Error Analysis ↗</a> <span class="pill">作者方法原文</span><small>2025-06-27 发布，2026-09-01 更新。介绍如何人工审阅任务、归纳错误和迭代。</small></li><li><a href="https://hamel.dev/blog/posts/field-guide/" target="_blank" rel="noopener noreferrer">Hamel Husain · A Field Guide to Rapidly Improving AI Products ↗</a> <span class="pill">作者实务案例</span><small>2025-03-24 发布。可对照先看样本、再写检查规则的实际过程。</small></li></ul></section>
-      <section class="related-box"><h3>继续关联阅读</h3><div class="related-grid"><a class="related-card" href="../../guides/tests-first/"><strong>Simon Willison 的代码移植：先定测试，再交给 AI →</strong><span>代码行为明确时，再把可自动核对的条件写成测试。</span></a><a class="related-card" href="../../guides/karpathy-llms/"><strong>卡帕西怎么使用大模型：把资料、工具与程序连成短循环 →</strong><span>练习区分确凿证据、缺失项和推断。</span></a></div></section>
+      <section class="sources-box"><h3>原文出处</h3><ul class="source-list"><li><a href="https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html" target="_blank" rel="noopener noreferrer">Hamel Husain、Shreya Shankar · Error Analysis ↗</a> <span class="pill">作者方法原文</span><small>2025-06-27 发布，2026-09-01 更新。介绍如何人工审阅任务、归纳错误和迭代。</small></li><li><a href="https://hamel.dev/blog/posts/field-guide/" target="_blank" rel="noopener noreferrer">Hamel Husain · A Field Guide to Rapidly Improving AI Products ↗</a> <span class="pill">作者实务案例</span><small>2025-03-24 发布。可对照先看样本、再写检查规则的实际过程。</small></li></ul></section>
+      <section class="related-box"><h3>接着读</h3><div class="related-grid"><a class="related-card" href="../../guides/tests-first/"><strong>Simon Willison 的代码移植：先定测试，再交给 AI →</strong><span>代码行为明确时，再把可自动核对的条件写成测试。</span></a><a class="related-card" href="../../guides/karpathy-llms/"><strong>卡帕西怎么使用大模型：把资料、工具与程序连成短循环 →</strong><span>练习区分确凿证据、缺失项和推断。</span></a></div></section>
     </article>
   </main>
 
@@ -115,14 +116,16 @@
       </div>
       <div class="footer-links">
         
-        <a href="../../index.html#open-source">fbmquant-cli</a>
-        <a href="../../index.html#methods">方法书架</a>
-        <a href="../../index.html#toolkit">工具与下载</a>
-        <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant 官网 ↗</a>
+        <a href="../../index.html#works">作品</a>
+        <a href="../../signal/">精选</a>
+        <a href="../../notes/">笔记</a>
+        <a href="../../lab/">工具箱</a>
+        <a href="../../about/">关于</a>
+        <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant ↗</a>
         <a href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
       <div class="footer-copy">
-        <span>小镇蒸馏家 · FBM楼市量化 · 巨人的答案</span>
+        <span>小镇蒸馏家 · FBMQuant · 巨人的答案</span>
         <span>© 2026 TownDistill · 不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</span>
       </div>
     </div>

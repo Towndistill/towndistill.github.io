@@ -1,0 +1,268 @@
+[
+  {
+    "title": "科技爱好者周刊（第 423 期）：密码学发生了什么事",
+    "link": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-423.html",
+    "source": "阮一峰",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T23:55:00+00:00"
+  },
+  {
+    "title": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
+    "link": "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
+    "source": "Simon Willison",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T23:29:13+00:00"
+  },
+  {
+    "title": "sqlite-utils 4.3",
+    "link": "https://simonwillison.net/2026/Dec/10/sqlite-utils/",
+    "source": "Simon Willison",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T23:17:18+00:00"
+  },
+  {
+    "title": "Update on the May 2026 GitHub security incident",
+    "link": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+    "source": "GitHub Blog · AI",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T22:01:44+00:00"
+  },
+  {
+    "title": "Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special",
+    "link": "https://latent.space/p/lovable/",
+    "source": "Latent Space",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T21:51:50+00:00"
+  },
+  {
+    "title": "The Open Data Behind Nemotron Models",
+    "link": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+    "source": "Hugging Face",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T19:15:09+00:00"
+  },
+  {
+    "title": "Accurate, robust transcription for real-world audio",
+    "link": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+    "source": "Google DeepMind",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T17:06:40+00:00"
+  },
+  {
+    "title": "Search Live adds new visual responses for your voice conversations.",
+    "link": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+    "source": "Google AI",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T17:00:00+00:00"
+  },
+  {
+    "title": "Playground is expanding to more countries and languages around the world.",
+    "link": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+    "source": "Google AI",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T17:00:00+00:00"
+  },
+  {
+    "title": "New updates to SynthID Detector",
+    "link": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+    "source": "Google AI",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T17:00:00+00:00"
+  },
+  {
+    "title": "Our work with the Farm Bureau to support U.S. farmers",
+    "link": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/",
+    "source": "Google AI",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T16:00:00+00:00"
+  },
+  {
+    "title": "Training the next Olmo with Google Cloud TPUs",
+    "link": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+    "source": "Hugging Face",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T15:05:52+00:00"
+  },
+  {
+    "title": "Investing in San Francisco",
+    "link": "https://openai.com/index/investing-in-san-francisco-housing",
+    "source": "OpenAI",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T15:00:00+00:00"
+  },
+  {
+    "title": "Honoring human rights defenders",
+    "link": "https://openai.com/index/honoring-human-rights-defenders",
+    "source": "OpenAI",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T14:00:00+00:00"
+  },
+  {
+    "title": "Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double",
+    "link": "https://latent.space/p/decision-models-security/",
+    "source": "Latent Space",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T14:00:00+00:00"
+  },
+  {
+    "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+    "link": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+    "source": "Google DeepMind",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T13:59:25+00:00"
+  },
+  {
+    "title": "Additional privacy information for Australian users",
+    "link": "https://openai.com/policies/au-privacy-information",
+    "source": "OpenAI",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T12:00:00+00:00"
+  },
+  {
+    "title": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
+    "link": "https://huggingface.co/blog/qvac/transcribepsy2",
+    "source": "Hugging Face",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T09:18:08+00:00"
+  },
+  {
+    "title": "Reconstructing molecular structures with AI",
+    "link": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+    "source": "OpenAI",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T08:00:00+00:00"
+  },
+  {
+    "title": "Quoting Claude Model 4",
+    "link": "https://simonwillison.net/2026/Dec/10/claude-model-4/",
+    "source": "Simon Willison",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T07:35:15+00:00"
+  },
+  {
+    "title": "[AINews] The Race for the Personal Superintelligence: Muse ~30M MAU, 32% D14 Retention, beating ChatGPT, Muse Charm positive reviews",
+    "link": "https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/",
+    "source": "Latent Space",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T04:44:23+00:00"
+  },
+  {
+    "title": "PSF Fundraiser campaign for 2026",
+    "link": "https://simonwillison.net/2026/Dec/10/donate/",
+    "source": "Simon Willison",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T01:39:20+00:00"
+  },
+  {
+    "title": "GitHub availability report: November 2026",
+    "link": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
+    "source": "GitHub Blog · AI",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T01:36:41+00:00"
+  },
+  {
+    "title": "Phonon TTS now speaks 15 languages",
+    "link": "https://huggingface.co/blog/phonon-15-languages",
+    "source": "Hugging Face",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T00:00:00+00:00"
+  },
+  {
+    "title": "Accelerating Color’s beta development with open models",
+    "link": "https://huggingface.co/blog/color-speech",
+    "source": "Hugging Face",
+    "date": "2026-12-10",
+    "iso": "2026-12-10T00:00:00+00:00"
+  },
+  {
+    "title": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
+    "link": "https://simonwillison.net/2026/Dec/9/running-local-llms/",
+    "source": "Simon Willison",
+    "date": "2026-12-09",
+    "iso": "2026-12-09T23:56:27+00:00"
+  },
+  {
+    "title": "Try your Google AI Ultra plan in eligible coding agents",
+    "link": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+    "source": "Google AI",
+    "date": "2026-12-09",
+    "iso": "2026-12-09T22:30:00+00:00"
+  },
+  {
+    "title": "Creative coding from algoraves to quantum computing",
+    "link": "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/",
+    "source": "GitHub Blog · AI",
+    "date": "2026-12-09",
+    "iso": "2026-12-09T18:29:37+00:00"
+  },
+  {
+    "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+    "link": "https://openai.com/index/violence-interventions-in-chatgpt",
+    "source": "OpenAI",
+    "date": "2026-12-09",
+    "iso": "2026-12-09T18:00:00+00:00"
+  },
+  {
+    "title": "12 years of the GitHub Security Bug Bounty program",
+    "link": "https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program/",
+    "source": "GitHub Blog · AI",
+    "date": "2026-12-09",
+    "iso": "2026-12-09T17:01:50+00:00"
+  },
+  {
+    "title": "[AINews] Nano Banana 3: Editability is All You Need",
+    "link": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/",
+    "source": "Latent Space",
+    "date": "2026-12-09",
+    "iso": "2026-12-09T12:07:44+00:00"
+  },
+  {
+    "title": "Secure your repository in two minutes with gh secure",
+    "link": "https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/",
+    "source": "GitHub Blog · AI",
+    "date": "2026-12-08",
+    "iso": "2026-12-08T20:06:26+00:00"
+  },
+  {
+    "title": "⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify",
+    "link": "https://latent.space/p/apify/",
+    "source": "Latent Space",
+    "date": "2026-12-08",
+    "iso": "2026-12-08T16:00:00+00:00"
+  },
+  {
+    "title": "Nano Banana 3 brings precise creative control to your images",
+    "link": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+    "source": "Google DeepMind",
+    "date": "2026-12-08",
+    "iso": "2026-12-08T14:20:38+00:00"
+  },
+  {
+    "title": "科技爱好者周刊（第 422 期）：Anthropic 员工如何看待 AI",
+    "link": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-422.html",
+    "source": "阮一峰",
+    "date": "2026-12-04",
+    "iso": "2026-12-04T00:08:05+00:00"
+  },
+  {
+    "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+    "link": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+    "source": "Google DeepMind",
+    "date": "2026-12-01",
+    "iso": "2026-12-01T17:01:46+00:00"
+  },
+  {
+    "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+    "link": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+    "source": "Google DeepMind",
+    "date": "2026-12-01",
+    "iso": "2026-12-01T16:58:29+00:00"
+  },
+  {
+    "title": "科技爱好者周刊（第 421 期）：AI 的疯狂造富",
+    "link": "http://www.ruanyifeng.com/blog/2026/11/weekly-issue-421.html",
+    "source": "阮一峰",
+    "date": "2026-11-27",
+    "iso": "2026-11-27T00:10:30+00:00"
+  }
+]

@@ -23,10 +23,11 @@
       </span>
     </a>
     <nav class="site-nav" aria-label="主导航">
-      <a href="../../index.html#open-source">开源实验室</a>
-      <a href="../../index.html#brands" class="hide-xs">三品牌</a>
-      <a href="../../index.html#methods" aria-current="page">方法书架</a>
-      <a href="../../index.html#toolkit">工具箱</a>
+      <a href="../../index.html#works">作品</a>
+      <a href="../../signal/">精选</a>
+      <a href="../../notes/" aria-current="page">笔记</a>
+      <a href="../../lab/" class="hide-xs">工具箱</a>
+      <a href="../../about/" class="hide-xs">关于</a>
       <a class="nav-github" href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </nav>
   </div>
@@ -38,19 +39,19 @@
       <nav class="breadcrumb" aria-label="面包屑导航">
         <a href="../../index.html">首页</a>
         <span aria-hidden="true">/</span>
-        <a href="../../index.html#methods">方法书架</a>
+        <a href="../../notes/">笔记</a>
         <span aria-hidden="true">/</span>
-        <span>深度十章教程 · 附练习包与 PDF</span>
+        <span>Claude Code 的工作方法</span>
       </nav>
+      <span class="pill pill-cyan" style="margin-bottom:12px;">长篇教程</span>
       <h1>Claude Code 的工作方法：把需求写成可验收的任务</h1>
       <p class="reader-summary">10 章完整实战指南：把一句模糊需求拆解为目标、范围、材料与可执行验收，附完整 Node.js 合成练习与 12 页离线 PDF。</p>
       <div class="reader-meta-row">
-        <span>参考作者：Anthropic · Claude Code 官方文档 + 本站实测练习</span>
-        <span>材料口径：结合 Claude Code 官方最佳实践编写；练习使用合成数据与本地 Node.js 验证，不连接真实线上库。</span>
+        <span>来源：Anthropic · Claude Code 官方文档 + 本站实测练习</span>
       </div>
       <div class="reader-actions">
-        <a class="btn btn-gold btn-sm" href="../../downloads/claude-practice.zip" download>练习代码包 ZIP ↓</a><a class="btn btn-gold btn-sm" href="../../downloads/claude-guide.pdf" download>12 页离线 PDF ↓</a><a class="btn btn-outline-light btn-sm" href="../../downloads/guides/claude-code.md" download>下载 Markdown ↓</a>
-        <a class="btn btn-outline-light btn-sm" href="../../index.html#methods">← 返回方法书架</a>
+        <a class="btn btn-gold btn-sm" href="../../downloads/claude-practice.zip" download>练习包 ↓</a><a class="btn btn-gold btn-sm" href="../../downloads/claude-guide.pdf" download>PDF ↓</a><a class="btn btn-outline-light btn-sm" href="../../downloads/guides/claude-code.md" download>下载 Markdown ↓</a>
+        <a class="btn btn-outline-light btn-sm" href="../../notes/">← 全部笔记</a>
       </div>
     </div>
   </header>
@@ -68,7 +69,7 @@
       </details>
 
       <div class="takeaway-box">
-        <strong>核心结论 · KEY TAKEAWAY</strong>
+        <strong>一句话总结</strong>
         <p>把「帮我改好」变成有明确边界和验收命令的任务；看到实际命令输出和边界测试通过，才算交付完成。</p>
       </div>
 
@@ -182,8 +183,8 @@ node check-visible.cjs ./visible-after.cjs</code></pre></div>
 <p>此页正文与原创示例先供待审。原始资料权利归原作者；代码与文字的最终对外许可由所有者审核后确定。不要据此把第三方文章或原视频打包转载。</p>
       </div>
 
-      <section class="sources-box"><h3>原始出处与核对说明</h3><ul class="source-list"><li><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Claude Code Best Practices ↗</a> <span class="pill">官方文档</span><small>参照补充代码库隐含条件、给出可执行验收命令的实践建议。</small></li><li><a href="https://code.claude.com/docs/en/common-workflows" target="_blank" rel="noopener noreferrer">Claude Code Common Workflows · Plan before editing ↗</a> <span class="pill">官方文档</span><small>参照计划模式与改动前审阅工作流。</small></li></ul></section>
-      <section class="related-box"><h3>继续关联阅读</h3><div class="related-grid"><a class="related-card" href="../../guides/karpathy-llms/"><strong>卡帕西怎么使用大模型：把资料、工具与程序连成短循环 →</strong><span>接着看卡帕西教程，学习怎样给 AI 提供材料并核对证据。</span></a><a class="related-card" href="../../guides/tests-first/"><strong>Simon Willison 的代码移植：先定测试，再交给 AI →</strong><span>配合 Simon Willison 案例，体会先定测试再交付代码的节奏。</span></a></div></section>
+      <section class="sources-box"><h3>原文出处</h3><ul class="source-list"><li><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Claude Code Best Practices ↗</a> <span class="pill">官方文档</span><small>参照补充代码库隐含条件、给出可执行验收命令的实践建议。</small></li><li><a href="https://code.claude.com/docs/en/common-workflows" target="_blank" rel="noopener noreferrer">Claude Code Common Workflows · Plan before editing ↗</a> <span class="pill">官方文档</span><small>参照计划模式与改动前审阅工作流。</small></li></ul></section>
+      <section class="related-box"><h3>接着读</h3><div class="related-grid"><a class="related-card" href="../../guides/karpathy-llms/"><strong>卡帕西怎么使用大模型：把资料、工具与程序连成短循环 →</strong><span>接着看卡帕西教程，学习怎样给 AI 提供材料并核对证据。</span></a><a class="related-card" href="../../guides/tests-first/"><strong>Simon Willison 的代码移植：先定测试，再交给 AI →</strong><span>配合 Simon Willison 案例，体会先定测试再交付代码的节奏。</span></a></div></section>
     </article>
   </main>
 
@@ -200,14 +201,16 @@ node check-visible.cjs ./visible-after.cjs</code></pre></div>
       </div>
       <div class="footer-links">
         
-        <a href="../../index.html#open-source">fbmquant-cli</a>
-        <a href="../../index.html#methods">方法书架</a>
-        <a href="../../index.html#toolkit">工具与下载</a>
-        <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant 官网 ↗</a>
+        <a href="../../index.html#works">作品</a>
+        <a href="../../signal/">精选</a>
+        <a href="../../notes/">笔记</a>
+        <a href="../../lab/">工具箱</a>
+        <a href="../../about/">关于</a>
+        <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant ↗</a>
         <a href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
       <div class="footer-copy">
-        <span>小镇蒸馏家 · FBM楼市量化 · 巨人的答案</span>
+        <span>小镇蒸馏家 · FBMQuant · 巨人的答案</span>
         <span>© 2026 TownDistill · 不断探索 · 不断学习 · 不断创新 · 不断优化 · 不断迭代</span>
       </div>
     </div>

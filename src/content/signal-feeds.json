@@ -1,0 +1,13 @@
+[
+  {"name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/"},
+  {"name": "OpenAI", "url": "https://openai.com/news/rss.xml"},
+  {"name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml"},
+  {"name": "Google AI", "url": "https://blog.google/technology/ai/rss/"},
+  {"name": "Hugging Face", "url": "https://huggingface.co/blog/feed.xml"},
+  {"name": "Hamel Husain", "url": "https://hamel.dev/index.xml"},
+  {"name": "Lilian Weng", "url": "https://lilianweng.github.io/index.xml"},
+  {"name": "Latent Space", "url": "https://www.latent.space/feed"},
+  {"name": "GitHub Blog · AI", "url": "https://github.blog/ai-and-ml/feed/"},
+  {"name": "宝玉", "url": "https://baoyu.io/feed.xml"},
+  {"name": "阮一峰", "url": "https://www.ruanyifeng.com/blog/atom.xml"}
+]

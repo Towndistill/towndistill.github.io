@@ -1,5 +1,19 @@
 [
   {
+    "title": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)",
+    "link": "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/",
+    "source": "Simon Willison",
+    "date": "2026-12-12",
+    "iso": "2026-12-12T23:54:53+00:00"
+  },
+  {
+    "title": "datasette-auth-atproto 0.1",
+    "link": "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/",
+    "source": "Simon Willison",
+    "date": "2026-12-12",
+    "iso": "2026-12-12T23:35:39+00:00"
+  },
+  {
     "title": "[AINews] GPT-6.3 Astra: OpenAI's 11th Birthday gift is smarter, 3x cheaper cost per task, native audio/video, incredible at 3D rendering, persistent mode",
     "link": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/",
     "source": "Latent Space",

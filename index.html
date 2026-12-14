@@ -180,11 +180,65 @@
           <article class="work-card big reveal">
             <div>
               <div class="work-card-media work-card-big-media media">
-                <picture class="parallax"><source type="image/webp" srcset="assets/img/work-cli-600.webp 600w, assets/img/work-cli-1200.webp 1200w" sizes="(max-width:720px) 100vw, 640px"><img src="assets/img/work-cli-1200.webp" alt="fbmquant-cli" width="1200" height="800" loading="lazy" decoding="async"></picture>
+                <picture class="parallax"><source type="image/webp" srcset="assets/img/work-global-600.webp 600w, assets/img/work-global-1200.webp 1200w" sizes="(max-width:720px) 100vw, 560px"><img src="assets/img/work-global-1200.webp" alt="FBMQuant Global MCP" width="1200" height="675" loading="lazy" decoding="async"></picture>
               </div>
-              <span class="work-eyebrow">开源项目 · MIT</span>
+              <span class="work-eyebrow">开源项目 · 全球版 · MIT</span>
+              <h3>FBMQuant Global MCP</h3>
+              <p class="work-desc">免安装直连美、新、英 195 个官方楼市市场，提供多因子筛选、无爬虫房源议价与确定性税费测算，免 Token 即可试用。</p>
+              <p class="work-compat">兼容 Claude · Cursor · Antigravity · Windsurf · ChatGPT MCP</p>
+              <div class="hero-actions" style="margin-bottom:22px;">
+                <a class="btn btn-gold btn-sm" href="https://fbmquant.com/agents" target="_blank" rel="noopener noreferrer">Agent 接入 ↗</a><a class="btn btn-cyber btn-sm" href="https://github.com/Towndistill/fbmquant-global-mcp" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+
+            <div class="term-window" data-tabs>
+              <div class="term-chrome">
+                <div class="term-chrome-left">
+                  <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="term-tablist" role="tablist" aria-label="FBMQuant Global MCP 接入示例">
+                    <button type="button" role="tab" id="tab-fbmquant-global-mcp-0" aria-selected="true" tabindex="0">Remote MCP</button><button type="button" role="tab" id="tab-fbmquant-global-mcp-1" aria-selected="false" tabindex="-1">stdio 桥接</button>
+                  </div>
+                </div>
+              </div>
+              <div class="code-panels">
+                <div role="tabpanel" aria-labelledby="tab-fbmquant-global-mcp-0">
+                  <div class="code-panel-inner">
+                    <div class="term-copy-wrap">
+                      <button type="button" class="copy-btn" data-copy-target="snippet-fbmquant-global-mcp-0">复制</button>
+                    </div>
+                    <pre><code id="snippet-fbmquant-global-mcp-0">{
+  &quot;mcpServers&quot;: {
+    &quot;fbmquant-global&quot;: {
+      &quot;url&quot;: &quot;https://fbmquant.com/api/mcp&quot;
+    }
+  }
+}</code></pre>
+                  </div>
+                </div><div role="tabpanel" aria-labelledby="tab-fbmquant-global-mcp-1" hidden="until-found">
+                  <div class="code-panel-inner">
+                    <div class="term-copy-wrap">
+                      <button type="button" class="copy-btn" data-copy-target="snippet-fbmquant-global-mcp-1">复制</button>
+                    </div>
+                    <pre><code id="snippet-fbmquant-global-mcp-1">{
+  &quot;mcpServers&quot;: {
+    &quot;fbmquant-global&quot;: {
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [&quot;fbmquant-global-mcp/index.mjs&quot;]
+    }
+  }
+}</code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article><article class="work-card big reveal">
+            <div>
+              <div class="work-card-media work-card-big-media media">
+                <picture class="parallax"><source type="image/webp" srcset="assets/img/work-cli-600.webp 600w, assets/img/work-cli-1200.webp 1200w" sizes="(max-width:720px) 100vw, 560px"><img src="assets/img/work-cli-1200.webp" alt="fbmquant-cli" width="1200" height="800" loading="lazy" decoding="async"></picture>
+              </div>
+              <span class="work-eyebrow">开源项目 · 中国版 · MIT</span>
               <h3>fbmquant-cli</h3>
-              <p class="work-desc">一行命令，让 AI 助手读懂楼市数据。支持命令行、MCP 与主流 Agent 平台插件。</p>
+              <p class="work-desc">一行命令，让 AI 助手读懂中国楼市数据。支持命令行、标准 MCP 与主流 Agent 平台插件。</p>
               <p class="work-compat">兼容 Claude · Cursor · Kimi · 豆包 Coze · DeepSeek · WorkBuddy</p>
               <div class="hero-actions" style="margin-bottom:22px;">
                 <a class="btn btn-gold btn-sm" href="https://github.com/Towndistill/fbmquant-cli" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="btn btn-cyber btn-sm" href="https://www.fbmquant.cn/data-access" target="_blank" rel="noopener noreferrer">接入文档 ↗</a>
@@ -196,28 +250,26 @@
                 <div class="term-chrome-left">
                   <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
                   <div class="term-tablist" role="tablist" aria-label="fbmquant-cli 接入示例">
-                    <button type="button" role="tab" id="tab-cli" aria-selected="true" tabindex="0">CLI</button>
-                    <button type="button" role="tab" id="tab-mcp" aria-selected="false" tabindex="-1">MCP</button>
+                    <button type="button" role="tab" id="tab-fbmquant-cli-0" aria-selected="true" tabindex="0">CLI</button><button type="button" role="tab" id="tab-fbmquant-cli-1" aria-selected="false" tabindex="-1">MCP</button>
                   </div>
                 </div>
               </div>
               <div class="code-panels">
-                <div role="tabpanel" aria-labelledby="tab-cli">
+                <div role="tabpanel" aria-labelledby="tab-fbmquant-cli-0">
                   <div class="code-panel-inner">
                     <div class="term-copy-wrap">
-                      <button type="button" class="copy-btn" data-copy-target="snippet-cli">复制</button>
+                      <button type="button" class="copy-btn" data-copy-target="snippet-fbmquant-cli-0">复制</button>
                     </div>
-                    <pre><code id="snippet-cli">$ pip install git+https://github.com/Towndistill/fbmquant-cli.git
+                    <pre><code id="snippet-fbmquant-cli-0">$ pip install git+https://github.com/Towndistill/fbmquant-cli.git
 $ fbmquant login &lt;YOUR_API_KEY&gt;
 $ fbmquant summary --city xiamen</code></pre>
                   </div>
-                </div>
-                <div role="tabpanel" aria-labelledby="tab-mcp" hidden="until-found">
+                </div><div role="tabpanel" aria-labelledby="tab-fbmquant-cli-1" hidden="until-found">
                   <div class="code-panel-inner">
                     <div class="term-copy-wrap">
-                      <button type="button" class="copy-btn" data-copy-target="snippet-mcp">复制</button>
+                      <button type="button" class="copy-btn" data-copy-target="snippet-fbmquant-cli-1">复制</button>
                     </div>
-                    <pre><code id="snippet-mcp">{
+                    <pre><code id="snippet-fbmquant-cli-1">{
   &quot;mcpServers&quot;: {
     &quot;fbmquant&quot;: {
       &quot;command&quot;: &quot;fbmquant&quot;,
@@ -234,23 +286,23 @@ $ fbmquant summary --city xiamen</code></pre>
             </div>
           </article><article class="work-card small reveal">
             <div class="work-card-media media">
-              <picture class="parallax"><source type="image/webp" srcset="assets/img/work-fbm-600.webp 600w, assets/img/work-fbm-1200.webp 1200w" sizes="(max-width:720px) 100vw, 420px"><img src="assets/img/work-fbm-1200.webp" alt="FBMQuant 楼市量化" width="1200" height="675" loading="lazy" decoding="async"></picture>
+              <picture class="parallax"><source type="image/webp" srcset="assets/img/work-fbm-600.webp 600w, assets/img/work-fbm-1200.webp 1200w" sizes="(max-width:720px) 100vw, 520px"><img src="assets/img/work-fbm-1200.webp" alt="FBMQuant 楼市量化" width="1200" height="675" loading="lazy" decoding="async"></picture>
             </div>
             <div class="work-small-head">
               <img class="work-logo" src="assets/fbmquant-logo.jpg" alt="FBMQuant 房不卖楼市量化徽章" width="64" height="64" loading="lazy">
               <div>
-                <span class="work-eyebrow">数据研究</span>
+                <span class="work-eyebrow">数据研究 · 双站点</span>
                 <h3>FBMQuant 楼市量化</h3>
               </div>
             </div>
-            <p class="work-desc">厦门及重点城市的房地产数据：每日成交、新房档案与市场报告。</p>
+            <p class="work-desc">国内（厦门及重点城市）与全球（美、新、英 195 个官方市场）的房地产数据、量化档案与市场报告。</p>
             <div class="work-foot">
               <span>公开站点</span>
-              <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">访问 fbmquant.cn ↗</a>
+              <div class="work-foot-links"><a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">中文站 fbmquant.cn ↗</a><a href="https://fbmquant.com" target="_blank" rel="noopener noreferrer">全球站 fbmquant.com ↗</a></div>
             </div>
           </article><article class="work-card small reveal">
             <div class="work-card-media media">
-              <picture class="parallax"><source type="image/webp" srcset="assets/img/work-giants-600.webp 600w, assets/img/work-giants-1200.webp 1200w" sizes="(max-width:720px) 100vw, 420px"><img src="assets/img/work-giants-1200.webp" alt="巨人的答案" width="1200" height="675" loading="lazy" decoding="async"></picture>
+              <picture class="parallax"><source type="image/webp" srcset="assets/img/work-giants-600.webp 600w, assets/img/work-giants-1200.webp 1200w" sizes="(max-width:720px) 100vw, 520px"><img src="assets/img/work-giants-1200.webp" alt="巨人的答案" width="1200" height="675" loading="lazy" decoding="async"></picture>
             </div>
             <div class="work-small-head">
               <img class="work-logo" src="assets/giants-logo.jpg" alt="巨人的答案标志" width="64" height="64" loading="lazy">
@@ -262,7 +314,7 @@ $ fbmquant summary --city xiamen</code></pre>
             <p class="work-desc">拆解穿越周期的商业人物与关键抉择。</p>
             <div class="work-foot">
               <span class="work-foot-muted">即将上线</span>
-              <a href="notes/">看相关制作笔记 →</a>
+              <div class="work-foot-links"><a href="notes/">看相关制作笔记 →</a></div>
             </div>
           </article>
         </div>
@@ -528,7 +580,8 @@ $ fbmquant summary --city xiamen</code></pre>
         <a href="notes/">笔记</a>
         <a href="lab/">工具箱</a>
         <a href="about/">关于</a>
-        <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant ↗</a>
+        <a href="https://fbmquant.com/agents" target="_blank" rel="noopener noreferrer">FBMQuant Global ↗</a>
+        <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant 中文 ↗</a>
         <a href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
       <div class="footer-copy">

@@ -299,7 +299,8 @@ def page_footer(prefix: str, is_home: bool = False) -> str:
         <a href="{prefix}notes/">笔记</a>
         <a href="{prefix}lab/">工具箱</a>
         <a href="{prefix}about/">关于</a>
-        <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant ↗</a>
+        <a href="https://fbmquant.com/agents" target="_blank" rel="noopener noreferrer">FBMQuant Global ↗</a>
+        <a href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">FBMQuant 中文 ↗</a>
         <a href="https://github.com/Towndistill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
       <div class="footer-copy">
@@ -429,7 +430,7 @@ def render_signal_row(item: dict, picks_map: dict[str, str], with_filter_attr: b
 </li>"""
 
 
-def render_work_card(w: dict, manifest: dict, cli_snippet: str, mcp_snippet: str) -> str:
+def render_work_card(w: dict, manifest: dict) -> str:
     if w.get("terminal"):
         btns = "".join(
             f'<a class="btn {"btn-gold" if lk.get("primary") else "btn-cyber"} btn-sm" href="{esc(lk["href"])}" target="_blank" rel="noopener noreferrer">{esc(lk["label"])}</a>'
@@ -441,8 +442,25 @@ def render_work_card(w: dict, manifest: dict, cli_snippet: str, mcp_snippet: str
             w["title"],
             manifest,
             prefix="",
-            sizes="(max-width:720px) 100vw, 640px",
+            sizes="(max-width:720px) 100vw, 560px",
             parallax=True,
+        )
+        tabs = w.get("code_tabs") or []
+        wid = esc(w["id"])
+        tab_btns = "".join(
+            f'<button type="button" role="tab" id="tab-{wid}-{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{"0" if i == 0 else "-1"}">{esc(t["label"])}</button>'
+            for i, t in enumerate(tabs)
+        )
+        tab_panels = "".join(
+            f"""<div role="tabpanel" aria-labelledby="tab-{wid}-{i}"{"" if i == 0 else ' hidden="until-found"'}>
+                  <div class="code-panel-inner">
+                    <div class="term-copy-wrap">
+                      <button type="button" class="copy-btn" data-copy-target="snippet-{wid}-{i}">复制</button>
+                    </div>
+                    <pre><code id="snippet-{wid}-{i}">{esc(t["code"])}</code></pre>
+                  </div>
+                </div>"""
+            for i, t in enumerate(tabs)
         )
         return f"""<article class="work-card big reveal">
             <div>
@@ -462,29 +480,13 @@ def render_work_card(w: dict, manifest: dict, cli_snippet: str, mcp_snippet: str
               <div class="term-chrome">
                 <div class="term-chrome-left">
                   <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <div class="term-tablist" role="tablist" aria-label="fbmquant-cli 接入示例">
-                    <button type="button" role="tab" id="tab-cli" aria-selected="true" tabindex="0">CLI</button>
-                    <button type="button" role="tab" id="tab-mcp" aria-selected="false" tabindex="-1">MCP</button>
+                  <div class="term-tablist" role="tablist" aria-label="{esc(w['title'])} 接入示例">
+                    {tab_btns}
                   </div>
                 </div>
               </div>
               <div class="code-panels">
-                <div role="tabpanel" aria-labelledby="tab-cli">
-                  <div class="code-panel-inner">
-                    <div class="term-copy-wrap">
-                      <button type="button" class="copy-btn" data-copy-target="snippet-cli">复制</button>
-                    </div>
-                    <pre><code id="snippet-cli">{esc(cli_snippet)}</code></pre>
-                  </div>
-                </div>
-                <div role="tabpanel" aria-labelledby="tab-mcp" hidden="until-found">
-                  <div class="code-panel-inner">
-                    <div class="term-copy-wrap">
-                      <button type="button" class="copy-btn" data-copy-target="snippet-mcp">复制</button>
-                    </div>
-                    <pre><code id="snippet-mcp">{esc(mcp_snippet)}</code></pre>
-                  </div>
-                </div>
+                {tab_panels}
               </div>
             </div>
           </article>"""
@@ -494,7 +496,7 @@ def render_work_card(w: dict, manifest: dict, cli_snippet: str, mcp_snippet: str
         w["title"],
         manifest,
         prefix="",
-        sizes="(max-width:720px) 100vw, 420px",
+        sizes="(max-width:720px) 100vw, 520px",
         parallax=True,
     )
     logo_html = (
@@ -502,10 +504,11 @@ def render_work_card(w: dict, manifest: dict, cli_snippet: str, mcp_snippet: str
         if w.get("logo")
         else ""
     )
-    first_link = (w.get("links") or [{}])[0]
-    href = first_link.get("href", "#works")
-    is_ext = href.startswith("http")
-    link_attrs = ' target="_blank" rel="noopener noreferrer"' if is_ext else ""
+    links = w.get("links") or [{"label": "查看 →", "href": "#works"}]
+    foot_links = "".join(
+        f'<a href="{esc(lk["href"])}"{" target=\"_blank\" rel=\"noopener noreferrer\"" if lk["href"].startswith("http") else ""}>{esc(lk["label"])}</a>'
+        for lk in links
+    )
     status_cls = ' class="work-foot-muted"' if w.get("status") == "即将上线" else ""
     return f"""<article class="work-card small reveal">
             <div class="work-card-media media">
@@ -521,7 +524,7 @@ def render_work_card(w: dict, manifest: dict, cli_snippet: str, mcp_snippet: str
             <p class="work-desc">{esc(w["desc"])}</p>
             <div class="work-foot">
               <span{status_cls}>{esc(w.get("status", "公开站点"))}</span>
-              <a href="{esc(href)}"{link_attrs}>{esc(first_link.get("label", "查看 →"))}</a>
+              <div class="work-foot-links">{foot_links}</div>
             </div>
           </article>"""
 
@@ -578,7 +581,7 @@ $ fbmquant summary --city xiamen"""
         for sec in sections_list
     )
 
-    works_cards = "".join(render_work_card(w, manifest, cli_snippet, mcp_snippet) for w in works_list)
+    works_cards = "".join(render_work_card(w, manifest) for w in works_list)
 
     note_slides = "".join(
         f'<div class="note-slide" data-carousel-slide data-slide-title="{esc(g["title"])}" '
@@ -1195,13 +1198,21 @@ def build_about() -> None:
               <strong>GitHub 主页 ↗</strong>
               <span>github.com/Towndistill</span>
             </a>
+            <a class="related-card" href="https://fbmquant.com/agents" target="_blank" rel="noopener noreferrer">
+              <strong>FBMQuant Global MCP ↗</strong>
+              <span>fbmquant.com · 美/新/英 195 市场</span>
+            </a>
+            <a class="related-card" href="https://github.com/Towndistill/fbmquant-global-mcp" target="_blank" rel="noopener noreferrer">
+              <strong>fbmquant-global-mcp 仓库 ↗</strong>
+              <span>Hosted Remote MCP &amp; stdio 桥接</span>
+            </a>
             <a class="related-card" href="https://www.fbmquant.cn" target="_blank" rel="noopener noreferrer">
-              <strong>FBMQuant 楼市量化 ↗</strong>
+              <strong>FBMQuant 楼市量化（中文）↗</strong>
               <span>www.fbmquant.cn</span>
             </a>
             <a class="related-card" href="https://github.com/Towndistill/fbmquant-cli" target="_blank" rel="noopener noreferrer">
               <strong>fbmquant-cli 仓库 ↗</strong>
-              <span>CLI &amp; MCP 开源客户端</span>
+              <span>中国楼市 CLI &amp; MCP 客户端</span>
             </a>
           </div>
         </section>

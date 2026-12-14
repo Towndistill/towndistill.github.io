@@ -1,12 +1,45 @@
 [
   {
+    "id": "fbmquant-global-mcp",
+    "eyebrow": "开源项目 · 全球版 · MIT",
+    "title": "FBMQuant Global MCP",
+    "desc": "免安装直连美、新、英 195 个官方楼市市场，提供多因子筛选、无爬虫房源议价与确定性税费测算，免 Token 即可试用。",
+    "compat": "兼容 Claude · Cursor · Antigravity · Windsurf · ChatGPT MCP",
+    "image": "work-global",
+    "terminal": true,
+    "code_tabs": [
+      {
+        "label": "Remote MCP",
+        "code": "{\n  \"mcpServers\": {\n    \"fbmquant-global\": {\n      \"url\": \"https://fbmquant.com/api/mcp\"\n    }\n  }\n}"
+      },
+      {
+        "label": "stdio 桥接",
+        "code": "{\n  \"mcpServers\": {\n    \"fbmquant-global\": {\n      \"command\": \"node\",\n      \"args\": [\"fbmquant-global-mcp/index.mjs\"]\n    }\n  }\n}"
+      }
+    ],
+    "links": [
+      {"label": "Agent 接入 ↗", "href": "https://fbmquant.com/agents", "primary": true},
+      {"label": "GitHub ↗", "href": "https://github.com/Towndistill/fbmquant-global-mcp", "primary": false}
+    ]
+  },
+  {
     "id": "fbmquant-cli",
-    "eyebrow": "开源项目 · MIT",
+    "eyebrow": "开源项目 · 中国版 · MIT",
     "title": "fbmquant-cli",
-    "desc": "一行命令，让 AI 助手读懂楼市数据。支持命令行、MCP 与主流 Agent 平台插件。",
+    "desc": "一行命令，让 AI 助手读懂中国楼市数据。支持命令行、标准 MCP 与主流 Agent 平台插件。",
     "compat": "兼容 Claude · Cursor · Kimi · 豆包 Coze · DeepSeek · WorkBuddy",
     "image": "work-cli",
     "terminal": true,
+    "code_tabs": [
+      {
+        "label": "CLI",
+        "code": "$ pip install git+https://github.com/Towndistill/fbmquant-cli.git\n$ fbmquant login <YOUR_API_KEY>\n$ fbmquant summary --city xiamen"
+      },
+      {
+        "label": "MCP",
+        "code": "{\n  \"mcpServers\": {\n    \"fbmquant\": {\n      \"command\": \"fbmquant\",\n      \"args\": [\"mcp\"],\n      \"env\": {\n        \"FBM_API_KEY\": \"<YOUR_API_KEY>\"\n      }\n    }\n  }\n}"
+      }
+    ],
     "links": [
       {"label": "GitHub ↗", "href": "https://github.com/Towndistill/fbmquant-cli", "primary": true},
       {"label": "接入文档 ↗", "href": "https://www.fbmquant.cn/data-access", "primary": false}
@@ -14,16 +47,17 @@
   },
   {
     "id": "fbmquant",
-    "eyebrow": "数据研究",
+    "eyebrow": "数据研究 · 双站点",
     "title": "FBMQuant 楼市量化",
-    "desc": "厦门及重点城市的房地产数据：每日成交、新房档案与市场报告。",
+    "desc": "国内（厦门及重点城市）与全球（美、新、英 195 个官方市场）的房地产数据、量化档案与市场报告。",
     "image": "work-fbm",
     "logo": "assets/fbmquant-logo.jpg",
     "logo_alt": "FBMQuant 房不卖楼市量化徽章",
     "terminal": false,
     "status": "公开站点",
     "links": [
-      {"label": "访问 fbmquant.cn ↗", "href": "https://www.fbmquant.cn", "primary": false}
+      {"label": "中文站 fbmquant.cn ↗", "href": "https://www.fbmquant.cn", "primary": false},
+      {"label": "全球站 fbmquant.com ↗", "href": "https://fbmquant.com", "primary": false}
     ]
   },
   {

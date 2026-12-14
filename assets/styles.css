@@ -994,8 +994,7 @@ body.is-subpage {
    ===================================================================== */
 .works-bento {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  grid-template-rows: auto auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -1024,9 +1023,28 @@ body.is-subpage {
 }
 
 .work-card.big {
-  grid-row: span 2;
-  padding: 32px;
-  justify-content: space-between;
+  padding: 28px;
+  justify-content: flex-start;
+}
+
+.work-card.big > div:first-child {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.work-card.big .hero-actions {
+  margin-top: auto;
+}
+
+.work-card.big .term-window {
+  min-height: 235px;
+  display: flex;
+  flex-direction: column;
+}
+
+.work-card.big .code-panels {
+  flex: 1;
 }
 
 .work-eyebrow {
@@ -2706,8 +2724,15 @@ body.is-subpage {
 }
 
 .work-card-big-media {
-  max-height: 220px;
-  aspect-ratio: 3 / 2;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.work-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 16px;
 }
 
 /* Guide Card Cover + Glass Upgrade */

@@ -1030,14 +1030,10 @@ body.is-subpage {
 .work-card.big > div:first-child {
   display: flex;
   flex-direction: column;
-  flex: 1;
-}
-
-.work-card.big .hero-actions {
-  margin-top: auto;
 }
 
 .work-card.big .term-window {
+  flex: 1;
   min-height: 235px;
   display: flex;
   flex-direction: column;
@@ -1045,6 +1041,11 @@ body.is-subpage {
 
 .work-card.big .code-panels {
   flex: 1;
+}
+
+.term-window pre {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 217, 255, 0.28) transparent;
 }
 
 .work-eyebrow {

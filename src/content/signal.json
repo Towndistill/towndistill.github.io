@@ -1,5 +1,61 @@
 [
   {
+    "title": "datasette 1.0a49",
+    "link": "https://simonwillison.net/2026/Dec/16/datasette/",
+    "source": "Simon Willison",
+    "date": "2026-12-16",
+    "iso": "2026-12-16T05:30:37+00:00"
+  },
+  {
+    "title": "[AINews] GPT-6.3 Unshreds Paper and Shreds Minds",
+    "link": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/",
+    "source": "Latent Space",
+    "date": "2026-12-16",
+    "iso": "2026-12-16T05:10:37+00:00"
+  },
+  {
+    "title": "How Deutsche Telekom turns conversation into connection",
+    "link": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+    "source": "OpenAI",
+    "date": "2026-12-16",
+    "iso": "2026-12-16T00:00:00+00:00"
+  },
+  {
+    "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+    "link": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+    "source": "Simon Willison",
+    "date": "2026-12-15",
+    "iso": "2026-12-15T23:54:07+00:00"
+  },
+  {
+    "title": "datasette-agent-sandbox-sprites 0.1a0",
+    "link": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/",
+    "source": "Simon Willison",
+    "date": "2026-12-15",
+    "iso": "2026-12-15T22:58:14+00:00"
+  },
+  {
+    "title": "datasette-agent-sandbox 0.1a0",
+    "link": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/",
+    "source": "Simon Willison",
+    "date": "2026-12-15",
+    "iso": "2026-12-15T22:50:58+00:00"
+  },
+  {
+    "title": "datasette-secrets 0.3a1",
+    "link": "https://simonwillison.net/2026/Dec/15/datasette-secrets/",
+    "source": "Simon Willison",
+    "date": "2026-12-15",
+    "iso": "2026-12-15T22:27:05+00:00"
+  },
+  {
+    "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
+    "link": "https://latent.space/p/harbor/",
+    "source": "Latent Space",
+    "date": "2026-12-15",
+    "iso": "2026-12-15T21:51:03+00:00"
+  },
+  {
     "title": "Lyria 4: Evolving music generation into co-production",
     "link": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
     "source": "Google DeepMind",
@@ -89,6 +145,13 @@
     "source": "Google AI",
     "date": "2026-12-15",
     "iso": "2026-12-15T14:00:00+00:00"
+  },
+  {
+    "title": "Gemini Decision 2: A frontier decision model",
+    "link": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+    "source": "Google DeepMind",
+    "date": "2026-12-15",
+    "iso": "2026-12-15T09:55:26+00:00"
   },
   {
     "title": "How Meesho lets AI clear low-risk pull requests",
@@ -495,33 +558,5 @@
     "source": "Google DeepMind",
     "date": "2026-12-08",
     "iso": "2026-12-08T14:20:38+00:00"
-  },
-  {
-    "title": "科技爱好者周刊（第 422 期）：Anthropic 员工如何看待 AI",
-    "link": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-422.html",
-    "source": "阮一峰",
-    "date": "2026-12-04",
-    "iso": "2026-12-04T00:08:05+00:00"
-  },
-  {
-    "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
-    "link": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
-    "source": "Google DeepMind",
-    "date": "2026-12-01",
-    "iso": "2026-12-01T17:01:46+00:00"
-  },
-  {
-    "title": "Accurate scientific data curation and citation verification with Google Antigravity",
-    "link": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
-    "source": "Google DeepMind",
-    "date": "2026-12-01",
-    "iso": "2026-12-01T16:58:29+00:00"
-  },
-  {
-    "title": "科技爱好者周刊（第 421 期）：AI 的疯狂造富",
-    "link": "http://www.ruanyifeng.com/blog/2026/11/weekly-issue-421.html",
-    "source": "阮一峰",
-    "date": "2026-11-27",
-    "iso": "2026-11-27T00:10:30+00:00"
   }
 ]

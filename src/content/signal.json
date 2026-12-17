@@ -1,5 +1,68 @@
 [
   {
+    "title": "🔬 A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
+    "link": "https://latent.space/p/dyno/",
+    "source": "Latent Space",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T02:22:56+00:00"
+  },
+  {
+    "title": "Datasette Enrichments (Datasette Advent Day 16)",
+    "link": "https://simonwillison.net/2026/Dec/16/datasette-enrichments/",
+    "source": "Simon Willison",
+    "date": "2026-12-16",
+    "iso": "2026-12-16T23:54:15+00:00"
+  },
+  {
+    "title": "xkcd 3338: Internet Friends",
+    "link": "https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/",
+    "source": "Simon Willison",
+    "date": "2026-12-16",
+    "iso": "2026-12-16T22:17:40+00:00"
+  },
+  {
+    "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+    "link": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+    "source": "Google DeepMind",
+    "date": "2026-12-16",
+    "iso": "2026-12-16T20:03:38+00:00"
+  },
+  {
+    "title": "How to use evals to make GitHub Copilot more effective",
+    "link": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+    "source": "GitHub Blog · AI",
+    "date": "2026-12-16",
+    "iso": "2026-12-16T17:31:44+00:00"
+  },
+  {
+    "title": "California Brown Pelican",
+    "link": "https://simonwillison.net/2026/Dec/16/sighting-420517649/",
+    "source": "Simon Willison",
+    "date": "2026-12-16",
+    "iso": "2026-12-16T16:35:00+00:00"
+  },
+  {
+    "title": "Advancing frontier cyber defense with Gemini Titanium",
+    "link": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+    "source": "Google DeepMind",
+    "date": "2026-12-16",
+    "iso": "2026-12-16T16:00:35+00:00"
+  },
+  {
+    "title": "Advancing frontier cyber defense with Gemini Titanium",
+    "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "source": "Google AI",
+    "date": "2026-12-16",
+    "iso": "2026-12-16T16:00:00+00:00"
+  },
+  {
+    "title": "Hugging Face Memo Series",
+    "link": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+    "source": "Hugging Face",
+    "date": "2026-12-16",
+    "iso": "2026-12-16T12:20:44+00:00"
+  },
+  {
     "title": "datasette 1.0a49",
     "link": "https://simonwillison.net/2026/Dec/16/datasette/",
     "source": "Simon Willison",
@@ -14,8 +77,22 @@
     "iso": "2026-12-16T05:10:37+00:00"
   },
   {
+    "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+    "link": "https://huggingface.co/blog/tokenizers-v1-release",
+    "source": "Hugging Face",
+    "date": "2026-12-16",
+    "iso": "2026-12-16T00:00:00+00:00"
+  },
+  {
     "title": "How Deutsche Telekom turns conversation into connection",
     "link": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+    "source": "OpenAI",
+    "date": "2026-12-16",
+    "iso": "2026-12-16T00:00:00+00:00"
+  },
+  {
+    "title": "How Brex is testing Daybreak to speed up security reviews",
+    "link": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
     "source": "OpenAI",
     "date": "2026-12-16",
     "iso": "2026-12-16T00:00:00+00:00"
@@ -481,82 +558,5 @@
     "source": "GitHub Blog · AI",
     "date": "2026-12-10",
     "iso": "2026-12-10T01:36:41+00:00"
-  },
-  {
-    "title": "Phonon TTS now speaks 15 languages",
-    "link": "https://huggingface.co/blog/phonon-15-languages",
-    "source": "Hugging Face",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T00:00:00+00:00"
-  },
-  {
-    "title": "Accelerating Color’s beta development with open models",
-    "link": "https://huggingface.co/blog/color-speech",
-    "source": "Hugging Face",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T00:00:00+00:00"
-  },
-  {
-    "title": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
-    "link": "https://simonwillison.net/2026/Dec/9/running-local-llms/",
-    "source": "Simon Willison",
-    "date": "2026-12-09",
-    "iso": "2026-12-09T23:56:27+00:00"
-  },
-  {
-    "title": "Try your Google AI Ultra plan in eligible coding agents",
-    "link": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
-    "source": "Google AI",
-    "date": "2026-12-09",
-    "iso": "2026-12-09T22:30:00+00:00"
-  },
-  {
-    "title": "Creative coding from algoraves to quantum computing",
-    "link": "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/",
-    "source": "GitHub Blog · AI",
-    "date": "2026-12-09",
-    "iso": "2026-12-09T18:29:37+00:00"
-  },
-  {
-    "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
-    "link": "https://openai.com/index/violence-interventions-in-chatgpt",
-    "source": "OpenAI",
-    "date": "2026-12-09",
-    "iso": "2026-12-09T18:00:00+00:00"
-  },
-  {
-    "title": "12 years of the GitHub Security Bug Bounty program",
-    "link": "https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program/",
-    "source": "GitHub Blog · AI",
-    "date": "2026-12-09",
-    "iso": "2026-12-09T17:01:50+00:00"
-  },
-  {
-    "title": "[AINews] Nano Banana 3: Editability is All You Need",
-    "link": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/",
-    "source": "Latent Space",
-    "date": "2026-12-09",
-    "iso": "2026-12-09T12:07:44+00:00"
-  },
-  {
-    "title": "Secure your repository in two minutes with gh secure",
-    "link": "https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/",
-    "source": "GitHub Blog · AI",
-    "date": "2026-12-08",
-    "iso": "2026-12-08T20:06:26+00:00"
-  },
-  {
-    "title": "⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify",
-    "link": "https://latent.space/p/apify/",
-    "source": "Latent Space",
-    "date": "2026-12-08",
-    "iso": "2026-12-08T16:00:00+00:00"
-  },
-  {
-    "title": "Nano Banana 3 brings precise creative control to your images",
-    "link": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
-    "source": "Google DeepMind",
-    "date": "2026-12-08",
-    "iso": "2026-12-08T14:20:38+00:00"
   }
 ]

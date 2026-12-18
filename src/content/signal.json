@@ -1,10 +1,164 @@
 [
   {
+    "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+    "link": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+    "source": "Hugging Face",
+    "date": "2026-12-18",
+    "iso": "2026-12-18T05:00:13+00:00"
+  },
+  {
+    "title": "[AINews] Claude Conjectures — up to $100M to test hypotheses from 2.3 million AI-generated leads",
+    "link": "https://latent.space/p/ainews-claude-conjectures/",
+    "source": "Latent Space",
+    "date": "2026-12-18",
+    "iso": "2026-12-18T03:39:31+00:00"
+  },
+  {
+    "title": "Quoting Gilad Edelman",
+    "link": "https://simonwillison.net/2026/Dec/18/gilad-edelman/",
+    "source": "Simon Willison",
+    "date": "2026-12-18",
+    "iso": "2026-12-18T00:27:27+00:00"
+  },
+  {
+    "title": "科技爱好者周刊（第 424 期）：Awesome 仓库不再 awesome",
+    "link": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-424.html",
+    "source": "阮一峰",
+    "date": "2026-12-18",
+    "iso": "2026-12-18T00:12:18+00:00"
+  },
+  {
+    "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+    "link": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+    "source": "GitHub Blog · AI",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T23:34:10+00:00"
+  },
+  {
+    "title": "UK mountains in the Grand Canyon",
+    "link": "https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon/",
+    "source": "Simon Willison",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T22:32:19+00:00"
+  },
+  {
+    "title": "Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17)",
+    "link": "https://simonwillison.net/2026/Dec/17/datasette-paper/",
+    "source": "Simon Willison",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T21:14:21+00:00"
+  },
+  {
+    "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+    "link": "https://huggingface.co/blog/allenai/molmo3-vllm",
+    "source": "Hugging Face",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T19:24:18+00:00"
+  },
+  {
+    "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+    "link": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+    "source": "Hugging Face",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T17:52:43+00:00"
+  },
+  {
+    "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+    "link": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+    "source": "Google AI",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T17:00:00+00:00"
+  },
+  {
+    "title": "Introducing EmbeddingGemma for Biomedicine",
+    "link": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+    "source": "Google AI",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T17:00:00+00:00"
+  },
+  {
+    "title": "Global post-election report",
+    "link": "https://openai.com/index/global-post-election-report",
+    "source": "OpenAI",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T17:00:00+00:00"
+  },
+  {
+    "title": "Top 5 AI Software Development Trends of 2026",
+    "link": "https://latent.space/p/top-5-ai-dev-trends-2026/",
+    "source": "Latent Space",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T15:00:00+00:00"
+  },
+  {
+    "title": "The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain",
+    "link": "https://latent.space/p/langchain-agents/",
+    "source": "Latent Space",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T14:07:52+00:00"
+  },
+  {
+    "title": "What artists taught us about creative tools in 2026",
+    "link": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
+    "source": "Google AI",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T14:00:00+00:00"
+  },
+  {
+    "title": "[AINews] Gemini Titanium: frontier blue/red team cybersecurity",
+    "link": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/",
+    "source": "Latent Space",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T08:45:17+00:00"
+  },
+  {
+    "title": "Lies, Damned Lies, and AI Benchmarks",
+    "link": "https://hamel.dev/blog/posts/benchmarks/",
+    "source": "Hamel Husain",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T08:00:00+00:00"
+  },
+  {
     "title": "🔬 A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
     "link": "https://latent.space/p/dyno/",
     "source": "Latent Space",
     "date": "2026-12-17",
     "iso": "2026-12-17T02:22:56+00:00"
+  },
+  {
+    "title": "datasette-enrichments-re2 0.2a0",
+    "link": "https://simonwillison.net/2026/Dec/17/datasette-enrichments-re2/",
+    "source": "Simon Willison",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T01:02:01+00:00"
+  },
+  {
+    "title": "re2-pyodide v1.1.20261208",
+    "link": "https://simonwillison.net/2026/Dec/17/re2-pyodide/",
+    "source": "Simon Willison",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T00:42:42+00:00"
+  },
+  {
+    "title": "SmolSwarm: learning to collaborate through self-distillation",
+    "link": "https://huggingface.co/blog/smolswarm",
+    "source": "Hugging Face",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T00:00:00+00:00"
+  },
+  {
+    "title": "PerfectTed is making AI everyone’s advantage",
+    "link": "https://openai.com/business/customer-stories/perfectted",
+    "source": "OpenAI",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T00:00:00+00:00"
+  },
+  {
+    "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+    "link": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+    "source": "Hugging Face",
+    "date": "2026-12-17",
+    "iso": "2026-12-17T00:00:00+00:00"
   },
   {
     "title": "Datasette Enrichments (Datasette Advent Day 16)",
@@ -404,159 +558,5 @@
     "source": "阮一峰",
     "date": "2026-12-10",
     "iso": "2026-12-10T23:55:00+00:00"
-  },
-  {
-    "title": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
-    "link": "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
-    "source": "Simon Willison",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T23:29:13+00:00"
-  },
-  {
-    "title": "sqlite-utils 4.3",
-    "link": "https://simonwillison.net/2026/Dec/10/sqlite-utils/",
-    "source": "Simon Willison",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T23:17:18+00:00"
-  },
-  {
-    "title": "Update on the May 2026 GitHub security incident",
-    "link": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
-    "source": "GitHub Blog · AI",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T22:01:44+00:00"
-  },
-  {
-    "title": "Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special",
-    "link": "https://latent.space/p/lovable/",
-    "source": "Latent Space",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T21:51:50+00:00"
-  },
-  {
-    "title": "The Open Data Behind Nemotron Models",
-    "link": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
-    "source": "Hugging Face",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T19:15:09+00:00"
-  },
-  {
-    "title": "Accurate, robust transcription for real-world audio",
-    "link": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
-    "source": "Google DeepMind",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T17:06:40+00:00"
-  },
-  {
-    "title": "Search Live adds new visual responses for your voice conversations.",
-    "link": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
-    "source": "Google AI",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T17:00:00+00:00"
-  },
-  {
-    "title": "Playground is expanding to more countries and languages around the world.",
-    "link": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
-    "source": "Google AI",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T17:00:00+00:00"
-  },
-  {
-    "title": "New updates to SynthID Detector",
-    "link": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
-    "source": "Google AI",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T17:00:00+00:00"
-  },
-  {
-    "title": "Our work with the Farm Bureau to support U.S. farmers",
-    "link": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/",
-    "source": "Google AI",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T16:00:00+00:00"
-  },
-  {
-    "title": "Training the next Olmo with Google Cloud TPUs",
-    "link": "https://huggingface.co/blog/allenai/google-cloud-neurips",
-    "source": "Hugging Face",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T15:05:52+00:00"
-  },
-  {
-    "title": "Investing in San Francisco",
-    "link": "https://openai.com/index/investing-in-san-francisco-housing",
-    "source": "OpenAI",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T15:00:00+00:00"
-  },
-  {
-    "title": "Honoring human rights defenders",
-    "link": "https://openai.com/index/honoring-human-rights-defenders",
-    "source": "OpenAI",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T14:00:00+00:00"
-  },
-  {
-    "title": "Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double",
-    "link": "https://latent.space/p/decision-models-security/",
-    "source": "Latent Space",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T14:00:00+00:00"
-  },
-  {
-    "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
-    "link": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
-    "source": "Google DeepMind",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T13:59:25+00:00"
-  },
-  {
-    "title": "Additional privacy information for Australian users",
-    "link": "https://openai.com/policies/au-privacy-information",
-    "source": "OpenAI",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T12:00:00+00:00"
-  },
-  {
-    "title": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
-    "link": "https://huggingface.co/blog/qvac/transcribepsy2",
-    "source": "Hugging Face",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T09:18:08+00:00"
-  },
-  {
-    "title": "Reconstructing molecular structures with AI",
-    "link": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
-    "source": "OpenAI",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T08:00:00+00:00"
-  },
-  {
-    "title": "Quoting Claude Model 4",
-    "link": "https://simonwillison.net/2026/Dec/10/claude-model-4/",
-    "source": "Simon Willison",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T07:35:15+00:00"
-  },
-  {
-    "title": "[AINews] The Race for the Personal Superintelligence: Muse ~30M MAU, 32% D14 Retention, beating ChatGPT, Muse Charm positive reviews",
-    "link": "https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/",
-    "source": "Latent Space",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T04:44:23+00:00"
-  },
-  {
-    "title": "PSF Fundraiser campaign for 2026",
-    "link": "https://simonwillison.net/2026/Dec/10/donate/",
-    "source": "Simon Willison",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T01:39:20+00:00"
-  },
-  {
-    "title": "GitHub availability report: November 2026",
-    "link": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
-    "source": "GitHub Blog · AI",
-    "date": "2026-12-10",
-    "iso": "2026-12-10T01:36:41+00:00"
   }
 ]

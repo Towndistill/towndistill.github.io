@@ -1,5 +1,26 @@
 [
   {
+    "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
+    "link": "https://simonwillison.net/2026/Dec/19/datasette-io/",
+    "source": "Simon Willison",
+    "date": "2026-12-19",
+    "iso": "2026-12-19T23:56:01+00:00"
+  },
+  {
+    "title": "Quoting Maciej Cegłowski",
+    "link": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/",
+    "source": "Simon Willison",
+    "date": "2026-12-19",
+    "iso": "2026-12-19T21:53:24+00:00"
+  },
+  {
+    "title": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+    "link": "https://latent.space/p/ainews-gpt-live-1-2/",
+    "source": "Latent Space",
+    "date": "2026-12-19",
+    "iso": "2026-12-19T06:17:33+00:00"
+  },
+  {
     "title": "Search open data portals and import data into Datasette (Datasette Advent Day 18)",
     "link": "https://simonwillison.net/2026/Dec/18/search-open-data-portals/",
     "source": "Simon Willison",
@@ -537,26 +558,5 @@
     "source": "Simon Willison",
     "date": "2026-12-14",
     "iso": "2026-12-14T23:01:10+00:00"
-  },
-  {
-    "title": "sqlite-utils 4.4",
-    "link": "https://simonwillison.net/2026/Dec/14/sqlite-utils/",
-    "source": "Simon Willison",
-    "date": "2026-12-14",
-    "iso": "2026-12-14T22:41:58+00:00"
-  },
-  {
-    "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
-    "link": "https://openai.com/index/norad-tracks-santa-2026",
-    "source": "OpenAI",
-    "date": "2026-12-14",
-    "iso": "2026-12-14T20:00:00+00:00"
-  },
-  {
-    "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
-    "link": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
-    "source": "Simon Willison",
-    "date": "2026-12-13",
-    "iso": "2026-12-13T23:45:15+00:00"
   }
 ]

@@ -1,5 +1,12 @@
 [
   {
+    "title": "The Web Component (Datasette Advent Day 20)",
+    "link": "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/",
+    "source": "Simon Willison",
+    "date": "2026-12-20",
+    "iso": "2026-12-20T22:50:17+00:00"
+  },
+  {
     "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
     "link": "https://simonwillison.net/2026/Dec/19/datasette-io/",
     "source": "Simon Willison",
@@ -551,12 +558,5 @@
     "source": "Simon Willison",
     "date": "2026-12-14",
     "iso": "2026-12-14T23:52:55+00:00"
-  },
-  {
-    "title": "Quoting Sarah Drasner",
-    "link": "https://simonwillison.net/2026/Dec/14/sarah-drasner/",
-    "source": "Simon Willison",
-    "date": "2026-12-14",
-    "iso": "2026-12-14T23:01:10+00:00"
   }
 ]

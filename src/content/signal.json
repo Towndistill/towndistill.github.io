@@ -1,5 +1,117 @@
 [
   {
+    "title": "[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy",
+    "link": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+    "source": "Latent Space",
+    "date": "2026-12-22",
+    "iso": "2026-12-22T03:18:21+00:00"
+  },
+  {
+    "title": "Quoting Artificial Analysis",
+    "link": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+    "source": "Simon Willison",
+    "date": "2026-12-21",
+    "iso": "2026-12-21T23:59:32+00:00"
+  },
+  {
+    "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+    "link": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+    "source": "Simon Willison",
+    "date": "2026-12-21",
+    "iso": "2026-12-21T23:47:39+00:00"
+  },
+  {
+    "title": "Datasette Files (Datasette Advent Day 21)",
+    "link": "https://simonwillison.net/2026/Dec/21/datasette-files/",
+    "source": "Simon Willison",
+    "date": "2026-12-21",
+    "iso": "2026-12-21T20:27:51+00:00"
+  },
+  {
+    "title": "How Y Combinator Reinvented Itself for AI | Jared Friedman, Y Combinator",
+    "link": "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/",
+    "source": "Latent Space",
+    "date": "2026-12-21",
+    "iso": "2026-12-21T19:58:55+00:00"
+  },
+  {
+    "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+    "link": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+    "source": "Hugging Face",
+    "date": "2026-12-21",
+    "iso": "2026-12-21T18:12:39+00:00"
+  },
+  {
+    "title": "Highlights from Git 2.98",
+    "link": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+    "source": "GitHub Blog · AI",
+    "date": "2026-12-21",
+    "iso": "2026-12-21T17:30:16+00:00"
+  },
+  {
+    "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+    "link": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+    "source": "Hugging Face",
+    "date": "2026-12-21",
+    "iso": "2026-12-21T17:08:49+00:00"
+  },
+  {
+    "title": "These are the Copilot skills GitHub employees use every day",
+    "link": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+    "source": "GitHub Blog · AI",
+    "date": "2026-12-21",
+    "iso": "2026-12-21T16:00:00+00:00"
+  },
+  {
+    "title": "How Y Combinator Reinvented Itself for AI — Jared Friedman | Forward Deployed",
+    "link": "https://latent.space/p/yc-ai/",
+    "source": "Latent Space",
+    "date": "2026-12-21",
+    "iso": "2026-12-21T16:00:00+00:00"
+  },
+  {
+    "title": "70 of our most helpful tips and prompts of 2026",
+    "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+    "source": "Google AI",
+    "date": "2026-12-21",
+    "iso": "2026-12-21T16:00:00+00:00"
+  },
+  {
+    "title": "Introducing OpenAI Voyager",
+    "link": "https://openai.com/index/voyager",
+    "source": "OpenAI",
+    "date": "2026-12-21",
+    "iso": "2026-12-21T14:00:00+00:00"
+  },
+  {
+    "title": "GPT-Ada helps physicists make progress on decades-old problems",
+    "link": "https://openai.com/index/gpt-ada-physics",
+    "source": "OpenAI",
+    "date": "2026-12-21",
+    "iso": "2026-12-21T06:00:00+00:00"
+  },
+  {
+    "title": "The next generation of game development",
+    "link": "https://openai.com/index/next-generation-game-development",
+    "source": "OpenAI",
+    "date": "2026-12-21",
+    "iso": "2026-12-21T05:44:00+00:00"
+  },
+  {
+    "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+    "link": "https://openai.com/index/introducing-gpt-6-2-cyber",
+    "source": "OpenAI",
+    "date": "2026-12-21",
+    "iso": "2026-12-21T00:00:00+00:00"
+  },
+  {
+    "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+    "link": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+    "source": "OpenAI",
+    "date": "2026-12-21",
+    "iso": "2026-12-21T00:00:00+00:00"
+  },
+  {
     "title": "The Web Component (Datasette Advent Day 20)",
     "link": "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/",
     "source": "Simon Willison",
@@ -446,117 +558,5 @@
     "source": "OpenAI",
     "date": "2026-12-15",
     "iso": "2026-12-15T18:00:00+00:00"
-  },
-  {
-    "title": "A more helpful creative agent in Google Flow",
-    "link": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-    "source": "Google AI",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T18:00:00+00:00"
-  },
-  {
-    "title": "How Gemini 4 is helping scientists accelerate their research",
-    "link": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
-    "source": "Google DeepMind",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T17:53:30+00:00"
-  },
-  {
-    "title": "How Gemini 4 is helping scientists accelerate their research",
-    "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
-    "source": "Google AI",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T17:30:00+00:00"
-  },
-  {
-    "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
-    "link": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
-    "source": "GitHub Blog · AI",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T16:00:00+00:00"
-  },
-  {
-    "title": "Ask HN: How do I stop getting dumber",
-    "link": "https://simonwillison.net/2026/Dec/15/hn-50906511/",
-    "source": "Simon Willison",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T15:58:40+00:00"
-  },
-  {
-    "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
-    "link": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
-    "source": "Hugging Face",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T15:47:52+00:00"
-  },
-  {
-    "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
-    "link": "https://huggingface.co/blog/ibm-research/rad-tfm",
-    "source": "Hugging Face",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T15:13:08+00:00"
-  },
-  {
-    "title": "How scientists really use AI, according to new data",
-    "link": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
-    "source": "Google AI",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T15:00:00+00:00"
-  },
-  {
-    "title": "3 things we learned from 60 million AI interactions",
-    "link": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
-    "source": "Google AI",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T14:00:00+00:00"
-  },
-  {
-    "title": "Gemini Decision 2: A frontier decision model",
-    "link": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
-    "source": "Google DeepMind",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T09:55:26+00:00"
-  },
-  {
-    "title": "How Meesho lets AI clear low-risk pull requests",
-    "link": "https://openai.com/business/customer-stories/meesho-code-review-codex",
-    "source": "OpenAI",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T08:00:00+00:00"
-  },
-  {
-    "title": "[AINews] OpenAI’s Skydive makes for 10x-26x faster Realtime Computer Use",
-    "link": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/",
-    "source": "Latent Space",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T07:03:53+00:00"
-  },
-  {
-    "title": "AI use is accelerating. So is the gap between companies.",
-    "link": "https://openai.com/index/enterprise-ai-in-2027",
-    "source": "OpenAI",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T06:00:00+00:00"
-  },
-  {
-    "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
-    "link": "https://huggingface.co/blog/phonon-small",
-    "source": "Hugging Face",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T00:00:00+00:00"
-  },
-  {
-    "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
-    "link": "https://huggingface.co/blog/diffusersjs",
-    "source": "Hugging Face",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T00:00:00+00:00"
-  },
-  {
-    "title": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14)",
-    "link": "https://simonwillison.net/2026/Dec/14/refactoring-tables/",
-    "source": "Simon Willison",
-    "date": "2026-12-14",
-    "iso": "2026-12-14T23:52:55+00:00"
   }
 ]

@@ -1,10 +1,73 @@
 [
   {
+    "title": "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)",
+    "link": "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
+    "source": "Simon Willison",
+    "date": "2026-12-22",
+    "iso": "2026-12-22T23:58:27+00:00"
+  },
+  {
+    "title": "datasette-export-database 0.3a3",
+    "link": "https://simonwillison.net/2026/Dec/22/datasette-export-database/",
+    "source": "Simon Willison",
+    "date": "2026-12-22",
+    "iso": "2026-12-22T23:57:20+00:00"
+  },
+  {
+    "title": "llm-anthropic 0.32",
+    "link": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
+    "source": "Simon Willison",
+    "date": "2026-12-22",
+    "iso": "2026-12-22T23:53:09+00:00"
+  },
+  {
+    "title": "asgi-gzip 0.4",
+    "link": "https://simonwillison.net/2026/Dec/22/asgi-gzip/",
+    "source": "Simon Willison",
+    "date": "2026-12-22",
+    "iso": "2026-12-22T23:49:26+00:00"
+  },
+  {
+    "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+    "link": "https://openai.com/index/chatgpt-financial-services-updates",
+    "source": "OpenAI",
+    "date": "2026-12-22",
+    "iso": "2026-12-22T19:00:00+00:00"
+  },
+  {
+    "title": "What if your data analytics agent can learn in between requests?",
+    "link": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+    "source": "GitHub Blog · AI",
+    "date": "2026-12-22",
+    "iso": "2026-12-22T16:00:00+00:00"
+  },
+  {
+    "title": "Bringing real-time security oversight to AI agents",
+    "link": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+    "source": "Google DeepMind",
+    "date": "2026-12-22",
+    "iso": "2026-12-22T14:02:46+00:00"
+  },
+  {
+    "title": "An update on OpenAI’s approach to safety cases",
+    "link": "https://openai.com/index/openai-safety-cases-update",
+    "source": "OpenAI",
+    "date": "2026-12-22",
+    "iso": "2026-12-22T12:00:00+00:00"
+  },
+  {
     "title": "[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy",
     "link": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
     "source": "Latent Space",
     "date": "2026-12-22",
     "iso": "2026-12-22T03:18:21+00:00"
+  },
+  {
+    "title": "Opening an OpenAI Office in Canada",
+    "link": "https://openai.com/index/opening-an-openai-office-in-canada",
+    "source": "OpenAI",
+    "date": "2026-12-22",
+    "iso": "2026-12-22T00:00:00+00:00"
   },
   {
     "title": "Quoting Artificial Analysis",
@@ -495,68 +558,5 @@
     "source": "OpenAI",
     "date": "2026-12-16",
     "iso": "2026-12-16T00:00:00+00:00"
-  },
-  {
-    "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
-    "link": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
-    "source": "Simon Willison",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T23:54:07+00:00"
-  },
-  {
-    "title": "datasette-agent-sandbox-sprites 0.1a0",
-    "link": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/",
-    "source": "Simon Willison",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T22:58:14+00:00"
-  },
-  {
-    "title": "datasette-agent-sandbox 0.1a0",
-    "link": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/",
-    "source": "Simon Willison",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T22:50:58+00:00"
-  },
-  {
-    "title": "datasette-secrets 0.3a1",
-    "link": "https://simonwillison.net/2026/Dec/15/datasette-secrets/",
-    "source": "Simon Willison",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T22:27:05+00:00"
-  },
-  {
-    "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
-    "link": "https://latent.space/p/harbor/",
-    "source": "Latent Space",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T21:51:03+00:00"
-  },
-  {
-    "title": "Lyria 4: Evolving music generation into co-production",
-    "link": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
-    "source": "Google DeepMind",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T18:01:30+00:00"
-  },
-  {
-    "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
-    "link": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
-    "source": "Hugging Face",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T18:00:53+00:00"
-  },
-  {
-    "title": "The judgement bubble",
-    "link": "https://openai.com/index/the-judgement-bubble",
-    "source": "OpenAI",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T18:00:00+00:00"
-  },
-  {
-    "title": "Dynamic Weird Machine Programming",
-    "link": "https://openai.com/index/dynamic-weird-machine-programming",
-    "source": "OpenAI",
-    "date": "2026-12-15",
-    "iso": "2026-12-15T18:00:00+00:00"
   }
 ]

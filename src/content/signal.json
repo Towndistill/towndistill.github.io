@@ -1,5 +1,47 @@
 [
   {
+    "title": "Datasette Edit (Datasette Advent Day 23)",
+    "link": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+    "source": "Simon Willison",
+    "date": "2026-12-23",
+    "iso": "2026-12-23T23:55:15+00:00"
+  },
+  {
+    "title": "OpenAI Best Practices for Persistent Mode, Skydive and Dots",
+    "link": "https://latent.space/p/openai-agentic-modes/",
+    "source": "Latent Space",
+    "date": "2026-12-23",
+    "iso": "2026-12-23T15:00:00+00:00"
+  },
+  {
+    "title": "Quoting Boris Cherny",
+    "link": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+    "source": "Simon Willison",
+    "date": "2026-12-23",
+    "iso": "2026-12-23T10:29:47+00:00"
+  },
+  {
+    "title": "[AINews] The $100M market for your company's data",
+    "link": "https://latent.space/p/ainews-openhands-micro1/",
+    "source": "Latent Space",
+    "date": "2026-12-23",
+    "iso": "2026-12-23T07:44:11+00:00"
+  },
+  {
+    "title": "Animating worlds",
+    "link": "https://openai.com/index/animating-worlds",
+    "source": "OpenAI",
+    "date": "2026-12-23",
+    "iso": "2026-12-23T00:00:00+00:00"
+  },
+  {
+    "title": "A Sonnet for Another Machine",
+    "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+    "source": "OpenAI",
+    "date": "2026-12-23",
+    "iso": "2026-12-23T00:00:00+00:00"
+  },
+  {
     "title": "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)",
     "link": "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
     "source": "Simon Willison",
@@ -516,47 +558,5 @@
     "source": "Google AI",
     "date": "2026-12-16",
     "iso": "2026-12-16T16:00:00+00:00"
-  },
-  {
-    "title": "Hugging Face Memo Series",
-    "link": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
-    "source": "Hugging Face",
-    "date": "2026-12-16",
-    "iso": "2026-12-16T12:20:44+00:00"
-  },
-  {
-    "title": "datasette 1.0a49",
-    "link": "https://simonwillison.net/2026/Dec/16/datasette/",
-    "source": "Simon Willison",
-    "date": "2026-12-16",
-    "iso": "2026-12-16T05:30:37+00:00"
-  },
-  {
-    "title": "[AINews] GPT-6.3 Unshreds Paper and Shreds Minds",
-    "link": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/",
-    "source": "Latent Space",
-    "date": "2026-12-16",
-    "iso": "2026-12-16T05:10:37+00:00"
-  },
-  {
-    "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
-    "link": "https://huggingface.co/blog/tokenizers-v1-release",
-    "source": "Hugging Face",
-    "date": "2026-12-16",
-    "iso": "2026-12-16T00:00:00+00:00"
-  },
-  {
-    "title": "How Deutsche Telekom turns conversation into connection",
-    "link": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
-    "source": "OpenAI",
-    "date": "2026-12-16",
-    "iso": "2026-12-16T00:00:00+00:00"
-  },
-  {
-    "title": "How Brex is testing Daybreak to speed up security reviews",
-    "link": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
-    "source": "OpenAI",
-    "date": "2026-12-16",
-    "iso": "2026-12-16T00:00:00+00:00"
   }
 ]

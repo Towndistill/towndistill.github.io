@@ -1,5 +1,33 @@
 [
   {
+    "title": "科技爱好者周刊（第 425 期）：数学末日",
+    "link": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html",
+    "source": "阮一峰",
+    "date": "2026-12-25",
+    "iso": "2026-12-25T00:21:46+00:00"
+  },
+  {
+    "title": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
+    "link": "https://simonwillison.net/2026/Dec/24/dbshare-town/",
+    "source": "Simon Willison",
+    "date": "2026-12-24",
+    "iso": "2026-12-24T22:58:15+00:00"
+  },
+  {
+    "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
+    "link": "https://latent.space/p/greptile/",
+    "source": "Latent Space",
+    "date": "2026-12-24",
+    "iso": "2026-12-24T19:22:22+00:00"
+  },
+  {
+    "title": "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines",
+    "link": "https://latent.space/p/ainews-agent-oversight/",
+    "source": "Latent Space",
+    "date": "2026-12-24",
+    "iso": "2026-12-24T08:09:05+00:00"
+  },
+  {
     "title": "Datasette Edit (Datasette Advent Day 23)",
     "link": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
     "source": "Simon Willison",
@@ -530,33 +558,5 @@
     "source": "Google DeepMind",
     "date": "2026-12-16",
     "iso": "2026-12-16T20:03:38+00:00"
-  },
-  {
-    "title": "How to use evals to make GitHub Copilot more effective",
-    "link": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
-    "source": "GitHub Blog · AI",
-    "date": "2026-12-16",
-    "iso": "2026-12-16T17:31:44+00:00"
-  },
-  {
-    "title": "California Brown Pelican",
-    "link": "https://simonwillison.net/2026/Dec/16/sighting-420517649/",
-    "source": "Simon Willison",
-    "date": "2026-12-16",
-    "iso": "2026-12-16T16:35:00+00:00"
-  },
-  {
-    "title": "Advancing frontier cyber defense with Gemini Titanium",
-    "link": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
-    "source": "Google DeepMind",
-    "date": "2026-12-16",
-    "iso": "2026-12-16T16:00:35+00:00"
-  },
-  {
-    "title": "Advancing frontier cyber defense with Gemini Titanium",
-    "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-    "source": "Google AI",
-    "date": "2026-12-16",
-    "iso": "2026-12-16T16:00:00+00:00"
   }
 ]

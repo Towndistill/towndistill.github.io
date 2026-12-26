@@ -1,5 +1,26 @@
 [
   {
+    "title": "Quoting Sholto Douglas, Anthropic",
+    "link": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+    "source": "Simon Willison",
+    "date": "2026-12-26",
+    "iso": "2026-12-26T05:10:47+00:00"
+  },
+  {
+    "title": "Pelican brass band Christmas carols",
+    "link": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+    "source": "Simon Willison",
+    "date": "2026-12-25",
+    "iso": "2026-12-25T15:45:33+00:00"
+  },
+  {
+    "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
+    "link": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+    "source": "Simon Willison",
+    "date": "2026-12-25",
+    "iso": "2026-12-25T11:31:54+00:00"
+  },
+  {
     "title": "科技爱好者周刊（第 425 期）：数学末日",
     "link": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html",
     "source": "阮一峰",
@@ -537,26 +558,5 @@
     "source": "Hugging Face",
     "date": "2026-12-17",
     "iso": "2026-12-17T00:00:00+00:00"
-  },
-  {
-    "title": "Datasette Enrichments (Datasette Advent Day 16)",
-    "link": "https://simonwillison.net/2026/Dec/16/datasette-enrichments/",
-    "source": "Simon Willison",
-    "date": "2026-12-16",
-    "iso": "2026-12-16T23:54:15+00:00"
-  },
-  {
-    "title": "xkcd 3338: Internet Friends",
-    "link": "https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/",
-    "source": "Simon Willison",
-    "date": "2026-12-16",
-    "iso": "2026-12-16T22:17:40+00:00"
-  },
-  {
-    "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-    "link": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-    "source": "Google DeepMind",
-    "date": "2026-12-16",
-    "iso": "2026-12-16T20:03:38+00:00"
   }
 ]

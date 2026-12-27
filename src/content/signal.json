@@ -1,5 +1,12 @@
 [
   {
+    "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
+    "link": "https://latent.space/p/goodfire-2/",
+    "source": "Latent Space",
+    "date": "2026-12-26",
+    "iso": "2026-12-26T23:44:20+00:00"
+  },
+  {
     "title": "Quoting Sholto Douglas, Anthropic",
     "link": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
     "source": "Simon Willison",
@@ -19,6 +26,13 @@
     "source": "Simon Willison",
     "date": "2026-12-25",
     "iso": "2026-12-25T11:31:54+00:00"
+  },
+  {
+    "title": "datasette-sparklines 0.1",
+    "link": "https://simonwillison.net/2026/Dec/25/datasette-sparklines/",
+    "source": "Simon Willison",
+    "date": "2026-12-25",
+    "iso": "2026-12-25T08:57:27+00:00"
   },
   {
     "title": "科技爱好者周刊（第 425 期）：数学末日",
@@ -541,20 +555,6 @@
   {
     "title": "SmolSwarm: learning to collaborate through self-distillation",
     "link": "https://huggingface.co/blog/smolswarm",
-    "source": "Hugging Face",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T00:00:00+00:00"
-  },
-  {
-    "title": "PerfectTed is making AI everyone’s advantage",
-    "link": "https://openai.com/business/customer-stories/perfectted",
-    "source": "OpenAI",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T00:00:00+00:00"
-  },
-  {
-    "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
-    "link": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
     "source": "Hugging Face",
     "date": "2026-12-17",
     "iso": "2026-12-17T00:00:00+00:00"

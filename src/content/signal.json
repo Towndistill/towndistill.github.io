@@ -1,5 +1,33 @@
 [
   {
+    "title": "Dedicated cryptanalysis safeguards for Gemini",
+    "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    "source": "Google DeepMind",
+    "date": "2026-12-27",
+    "iso": "2026-12-27T14:50:31+00:00"
+  },
+  {
+    "title": "Publishing Git repos with a static site generator",
+    "link": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+    "source": "Simon Willison",
+    "date": "2026-12-27",
+    "iso": "2026-12-27T12:25:25+00:00"
+  },
+  {
+    "title": "Endings and Beginnings",
+    "link": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+    "source": "Simon Willison",
+    "date": "2026-12-27",
+    "iso": "2026-12-27T11:54:04+00:00"
+  },
+  {
+    "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+    "link": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+    "source": "Simon Willison",
+    "date": "2026-12-27",
+    "iso": "2026-12-27T10:05:56+00:00"
+  },
+  {
     "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
     "link": "https://latent.space/p/goodfire-2/",
     "source": "Latent Space",
@@ -530,33 +558,5 @@
     "source": "Hamel Husain",
     "date": "2026-12-17",
     "iso": "2026-12-17T08:00:00+00:00"
-  },
-  {
-    "title": "🔬 A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
-    "link": "https://latent.space/p/dyno/",
-    "source": "Latent Space",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T02:22:56+00:00"
-  },
-  {
-    "title": "datasette-enrichments-re2 0.2a0",
-    "link": "https://simonwillison.net/2026/Dec/17/datasette-enrichments-re2/",
-    "source": "Simon Willison",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T01:02:01+00:00"
-  },
-  {
-    "title": "re2-pyodide v1.1.20261208",
-    "link": "https://simonwillison.net/2026/Dec/17/re2-pyodide/",
-    "source": "Simon Willison",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T00:42:42+00:00"
-  },
-  {
-    "title": "SmolSwarm: learning to collaborate through self-distillation",
-    "link": "https://huggingface.co/blog/smolswarm",
-    "source": "Hugging Face",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T00:00:00+00:00"
   }
 ]

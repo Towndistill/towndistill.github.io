@@ -1,5 +1,33 @@
 [
   {
+    "title": "[AINews] #DeClaude — Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion",
+    "link": "https://latent.space/p/ainews-declaude/",
+    "source": "Latent Space",
+    "date": "2026-12-29",
+    "iso": "2026-12-29T06:27:20+00:00"
+  },
+  {
+    "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "link": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+    "source": "GitHub Blog · AI",
+    "date": "2026-12-28",
+    "iso": "2026-12-28T16:00:00+00:00"
+  },
+  {
+    "title": "6 ways to stick to your 2027 resolutions with Search",
+    "link": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+    "source": "Google AI",
+    "date": "2026-12-28",
+    "iso": "2026-12-28T16:00:00+00:00"
+  },
+  {
+    "title": "AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds",
+    "link": "https://latent.space/p/ai-media-2026/",
+    "source": "Latent Space",
+    "date": "2026-12-28",
+    "iso": "2026-12-28T15:00:00+00:00"
+  },
+  {
     "title": "Dedicated cryptanalysis safeguards for Gemini",
     "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
     "source": "Google DeepMind",
@@ -530,33 +558,5 @@
     "source": "Latent Space",
     "date": "2026-12-17",
     "iso": "2026-12-17T15:00:00+00:00"
-  },
-  {
-    "title": "The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain",
-    "link": "https://latent.space/p/langchain-agents/",
-    "source": "Latent Space",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T14:07:52+00:00"
-  },
-  {
-    "title": "What artists taught us about creative tools in 2026",
-    "link": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
-    "source": "Google AI",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T14:00:00+00:00"
-  },
-  {
-    "title": "[AINews] Gemini Titanium: frontier blue/red team cybersecurity",
-    "link": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/",
-    "source": "Latent Space",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T08:45:17+00:00"
-  },
-  {
-    "title": "Lies, Damned Lies, and AI Benchmarks",
-    "link": "https://hamel.dev/blog/posts/benchmarks/",
-    "source": "Hamel Husain",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T08:00:00+00:00"
   }
 ]

@@ -1,5 +1,54 @@
 [
   {
+    "title": "Jarvis",
+    "link": "https://simonwillison.net/2026/Dec/30/jarvis/",
+    "source": "Simon Willison",
+    "date": "2026-12-30",
+    "iso": "2026-12-30T01:28:11+00:00"
+  },
+  {
+    "title": "Quoting Amos Wenger",
+    "link": "https://simonwillison.net/2026/Dec/30/amos-wenger/",
+    "source": "Simon Willison",
+    "date": "2026-12-30",
+    "iso": "2026-12-30T01:19:23+00:00"
+  },
+  {
+    "title": "The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram",
+    "link": "https://latent.space/p/dailygram/",
+    "source": "Latent Space",
+    "date": "2026-12-29",
+    "iso": "2026-12-29T21:57:06+00:00"
+  },
+  {
+    "title": "Datasette video advent calendar retrospective",
+    "link": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+    "source": "Simon Willison",
+    "date": "2026-12-29",
+    "iso": "2026-12-29T20:24:35+00:00"
+  },
+  {
+    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+    "link": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+    "source": "GitHub Blog · AI",
+    "date": "2026-12-29",
+    "iso": "2026-12-29T16:00:00+00:00"
+  },
+  {
+    "title": "The latest AI news we announced in December 2026",
+    "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+    "source": "Google AI",
+    "date": "2026-12-29",
+    "iso": "2026-12-29T15:00:00+00:00"
+  },
+  {
+    "title": "60 of our biggest announcements in 2026",
+    "link": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+    "source": "Google AI",
+    "date": "2026-12-29",
+    "iso": "2026-12-29T15:00:00+00:00"
+  },
+  {
     "title": "[AINews] #DeClaude — Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion",
     "link": "https://latent.space/p/ainews-declaude/",
     "source": "Latent Space",
@@ -509,54 +558,5 @@
     "source": "Simon Willison",
     "date": "2026-12-17",
     "iso": "2026-12-17T22:32:19+00:00"
-  },
-  {
-    "title": "Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17)",
-    "link": "https://simonwillison.net/2026/Dec/17/datasette-paper/",
-    "source": "Simon Willison",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T21:14:21+00:00"
-  },
-  {
-    "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
-    "link": "https://huggingface.co/blog/allenai/molmo3-vllm",
-    "source": "Hugging Face",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T19:24:18+00:00"
-  },
-  {
-    "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
-    "link": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
-    "source": "Hugging Face",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T17:52:43+00:00"
-  },
-  {
-    "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
-    "link": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
-    "source": "Google AI",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T17:00:00+00:00"
-  },
-  {
-    "title": "Introducing EmbeddingGemma for Biomedicine",
-    "link": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
-    "source": "Google AI",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T17:00:00+00:00"
-  },
-  {
-    "title": "Global post-election report",
-    "link": "https://openai.com/index/global-post-election-report",
-    "source": "OpenAI",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T17:00:00+00:00"
-  },
-  {
-    "title": "Top 5 AI Software Development Trends of 2026",
-    "link": "https://latent.space/p/top-5-ai-dev-trends-2026/",
-    "source": "Latent Space",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T15:00:00+00:00"
   }
 ]

@@ -1,5 +1,40 @@
 [
   {
+    "title": "[AINews] Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open",
+    "link": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
+    "source": "Latent Space",
+    "date": "2026-12-31",
+    "iso": "2026-12-31T06:33:49+00:00"
+  },
+  {
+    "title": "How AI Agents are Transforming Healthcare | Dhruv Parthasarathy, Commure",
+    "link": "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/",
+    "source": "Latent Space",
+    "date": "2026-12-30",
+    "iso": "2026-12-30T22:45:31+00:00"
+  },
+  {
+    "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "link": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+    "source": "GitHub Blog · AI",
+    "date": "2026-12-30",
+    "iso": "2026-12-30T16:00:00+00:00"
+  },
+  {
+    "title": "Quoting Helen Toner",
+    "link": "https://simonwillison.net/2026/Dec/30/helen-toner/",
+    "source": "Simon Willison",
+    "date": "2026-12-30",
+    "iso": "2026-12-30T12:44:22+00:00"
+  },
+  {
+    "title": "[AINews] AI Engineer Europe: the Major Themes of 2027",
+    "link": "https://latent.space/p/ainews-gemini-4-breach/",
+    "source": "Latent Space",
+    "date": "2026-12-30",
+    "iso": "2026-12-30T10:40:07+00:00"
+  },
+  {
     "title": "Jarvis",
     "link": "https://simonwillison.net/2026/Dec/30/jarvis/",
     "source": "Simon Willison",
@@ -523,40 +558,5 @@
     "source": "阮一峰",
     "date": "2026-12-18",
     "iso": "2026-12-18T00:12:18+00:00"
-  },
-  {
-    "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-    "link": "https://huggingface.co/blog/qwen4-harness-adapters",
-    "source": "Hugging Face",
-    "date": "2026-12-18",
-    "iso": "2026-12-18T00:00:00+00:00"
-  },
-  {
-    "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
-    "link": "https://openai.com/business/customer-stories/qodo",
-    "source": "OpenAI",
-    "date": "2026-12-18",
-    "iso": "2026-12-18T00:00:00+00:00"
-  },
-  {
-    "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
-    "link": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
-    "source": "OpenAI",
-    "date": "2026-12-18",
-    "iso": "2026-12-18T00:00:00+00:00"
-  },
-  {
-    "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
-    "link": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
-    "source": "GitHub Blog · AI",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T23:34:10+00:00"
-  },
-  {
-    "title": "UK mountains in the Grand Canyon",
-    "link": "https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon/",
-    "source": "Simon Willison",
-    "date": "2026-12-17",
-    "iso": "2026-12-17T22:32:19+00:00"
   }
 ]

@@ -269,6 +269,7 @@ def page_header(prefix: str, active: str = "") -> str:
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="{prefix}index.html#works"{' aria-current="page"' if active == 'works' else ''}>作品</a>
+      <a href="{prefix}releases/" class="hide-xs"{' aria-current="page"' if active == 'releases' else ''}>发布</a>
       <a href="{prefix}signal/"{' aria-current="page"' if active == 'signal' else ''}>精选</a>
       <a href="{prefix}notes/"{' aria-current="page"' if active == 'notes' else ''}>笔记</a>
       <a href="{prefix}lab/" class="hide-xs"{' aria-current="page"' if active == 'lab' else ''}>工具箱</a>
@@ -295,6 +296,7 @@ def page_footer(prefix: str, is_home: bool = False) -> str:
       <div class="footer-links">
         {replay_btn}
         <a href="{prefix}index.html#works">作品</a>
+        <a href="{prefix}releases/">发布档案</a>
         <a href="{prefix}signal/">精选</a>
         <a href="{prefix}notes/">笔记</a>
         <a href="{prefix}lab/">工具箱</a>
@@ -1440,9 +1442,191 @@ def build_templates(templates_list: list[dict], id_to_target: dict[str, tuple[st
     return urls
 
 
-def build_feed(all_guides: list[dict]) -> None:
+def build_releases(releases_list: list[dict], manifest: dict) -> None:
+    platform_labels = {
+        "douyin": "抖音",
+        "wechat_channels": "视频号",
+        "wechat_mp": "公众号",
+        "bilibili": "B站",
+        "xiaohongshu": "小红书",
+        "youtube": "YouTube",
+        "x": "X",
+    }
+    channels_info = [
+        ("wechat_channels", "视频号", "已开启", "楼市数据复盘与深度解读短视频"),
+        ("douyin", "抖音", "已开启", "高频图表解读与城市成交观察"),
+        ("wechat_mp", "公众号", "已开启", "FBMQuant 深度长文研报与图文归档"),
+        ("bilibili", "B站", "筹备中", "长视频完整拆解与方法论合集"),
+        ("xiaohongshu", "小红书", "筹备中", "图文精简卡片与城市要点清单"),
+        ("youtube", "YouTube", "筹备中", "全球楼市量化与跨国案例视频"),
+        ("x", "X", "筹备中", "英文版图表快讯与开源更新"),
+    ]
+
+    seen_platforms: list[str] = []
+    release_cards: list[str] = []
+    for item in releases_list:
+        slug = item.get("slug") or item.get("id", "")
+        links = item.get("links") or []
+        plats = [lk.get("platform", "") for lk in links if lk.get("platform")]
+        for pl in plats:
+            if pl not in seen_platforms:
+                seen_platforms.append(pl)
+        dp = item.get("dataPeriod") or {}
+        period_str = f"{dp.get('from', '')} ~ {dp.get('to', '')}".strip(" ~")
+        pub_date = (item.get("publishedAt") or "")[:10]
+        report_no = item.get("reportNo") or ""
+        no_badge = f'<span class="pill pill-gold">第 {esc(report_no)} 期</span>' if report_no else '<span class="pill pill-cyan">公开归档</span>'
+        meta_parts = [p for p in (f"数据期 {period_str}" if period_str else "", f"发布 {pub_date}" if pub_date else "") if p]
+        meta_str = " · ".join(meta_parts)
+        link_btns = "".join(
+            f'<a class="release-plat-link" href="{esc(lk["url"])}" target="_blank" rel="noopener noreferrer">'
+            f'{esc(lk.get("label") or platform_labels.get(lk.get("platform", ""), lk.get("platform", "")))} ↗</a>'
+            for lk in links
+            if lk.get("url")
+        )
+        cta_btn = (
+            f'<a class="btn btn-gold btn-sm" href="{esc(item["ctaUrl"])}" target="_blank" rel="noopener noreferrer">'
+            f'{esc(item.get("ctaLabel") or "查看 FBMQuant 实时数据 ↗")}</a>'
+            if item.get("ctaUrl")
+            else ""
+        )
+        release_cards.append(
+            f"""<article id="{esc(slug)}" class="release-card reveal" data-release-card data-platforms="{esc(','.join(plats))}">
+  <div class="release-head">
+    {no_badge}
+    <span class="release-meta">{esc(meta_str)}</span>
+  </div>
+  <h3>{esc(item.get("title", ""))}</h3>
+  <p class="release-summary">{esc(item.get("summary", ""))}</p>
+  <div class="release-foot">
+    <div class="release-links">{link_btns}</div>
+    {cta_btn}
+  </div>
+</article>"""
+        )
+
+    if release_cards:
+        filter_btns = '<button type="button" class="filter-pill" data-release-filter="all" aria-pressed="true">全部平台</button>'
+        filter_btns += "".join(
+            f'<button type="button" class="filter-pill" data-release-filter="{esc(pl)}" aria-pressed="false">{esc(platform_labels.get(pl, pl))}</button>'
+            for pl in seen_platforms
+        )
+        archive_body = (
+            f'<div class="library-toolbar"><div class="filter-pills" role="group" aria-label="按发布平台筛选">{filter_btns}</div></div>'
+            f'<div class="release-grid">{"".join(release_cards)}</div>'
+        )
+    else:
+        archive_body = """<div class="release-empty reveal">
+  <span class="pill pill-gold">持续归档中</span>
+  <h3>首批公开研报与视频链接即将上架</h3>
+  <p>每期内容在视频号、抖音或公众号正式发布后，都会连同白箱结论摘要与数据回溯入口一并收录到这里，方便检索、复盘与跨平台跳转。</p>
+  <div class="hero-actions" style="margin-top:20px;">
+    <a class="btn btn-gold btn-sm" href="https://www.fbmquant.cn/?utm_source=towndistill&amp;utm_medium=releases&amp;utm_campaign=archive_home" target="_blank" rel="noopener noreferrer">访问 FBMQuant 中文站 ↗</a>
+    <a class="btn btn-cyber btn-sm" href="https://fbmquant.com/?utm_source=towndistill&amp;utm_medium=releases&amp;utm_campaign=archive_home" target="_blank" rel="noopener noreferrer">访问 FBMQuant 全球站 ↗</a>
+    <a class="btn btn-outline-light btn-sm" href="../notes/">先读学习笔记 →</a>
+  </div>
+</div>"""
+
+    channel_cards = "".join(
+        f"""<div class="channel-card reveal">
+  <div class="channel-top">
+    <strong>{esc(name)}</strong>
+    <span class="pill {'pill-cyan' if st == '已开启' else ''}">{esc(st)}</span>
+  </div>
+  <p>{esc(desc)}</p>
+</div>"""
+        for _, name, st, desc in channels_info
+    )
+
+    hero_cover = picture("explore-works", "发布档案封面", manifest, prefix="../", eager=True, sizes="(max-width:720px) 100vw, 460px")
+    releases_html = f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>发布档案 · 研报与视频 · 小镇蒸馏家 TownDistill</title>
+  <meta name="description" content="追踪小镇蒸馏家与 FBMQuant 每一期公开研报与视频的多平台发布链接及实时数据入口。">
+{head_common("../")}
+</head>
+<body class="is-subpage">
+  {page_header("../", active="releases")}
+
+  <header class="reader-hero">
+    <div class="container hero-split">
+      <div>
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="../index.html">首页</a>
+          <span aria-hidden="true">/</span>
+          <span>发布档案</span>
+        </nav>
+        <h1>发布档案 · 研报与视频</h1>
+        <p class="reader-summary">每一期已公开发布的研报解读与视频链接都归档在这里，方便按平台回溯与直达实时数据。</p>
+        <div class="hero-toc-chips" aria-label="本页目录">
+          <span class="hero-toc-label">本页目录</span>
+          <a class="toc-chip" href="#archive">已发布归档（{len(releases_list)}）↓</a>
+          <a class="toc-chip" href="#channels">分发频道矩阵 ↓</a>
+        </div>
+      </div>
+      <div class="hero-split-cover media">
+        {hero_cover}
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="archive" class="section section-cyber">
+      <div class="container">
+        <div class="chapter-intro">
+          <div>
+            <span class="section-num">RELEASES · 公开归档</span>
+            <h2 class="chapter-title">研报与视频发布追踪</h2>
+          </div>
+          <p class="section-desc">保留每期公开作品的各平台直达链接与数据查询入口，支持长期回溯与引用。</p>
+        </div>
+        {archive_body}
+      </div>
+    </section>
+
+    <section id="channels" class="section section-paper">
+      <div class="container">
+        <div class="chapter-intro">
+          <div>
+            <span class="section-num">CHANNELS · 分发阵地</span>
+            <h2 class="chapter-title">多平台内容分发矩阵</h2>
+          </div>
+          <p class="section-desc">同一份数据研究，按不同平台的阅读与观看习惯分别呈现，并统一回流到官网与数据站。</p>
+        </div>
+        <div class="channel-grid">
+          {channel_cards}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {page_footer("../")}
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>
+"""
+    out = ROOT / "releases"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(releases_html, encoding="utf-8")
+
+
+def build_feed(all_guides: list[dict], releases_list: list[dict] | None = None) -> None:
     updated = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    entries = "".join(
+    release_entries = "".join(
+        f"""  <entry>
+    <id>{SITE_URL}/releases/#{esc(r.get("slug") or r.get("id", ""))}</id>
+    <title>{esc(r.get("title", ""))}</title>
+    <link href="{SITE_URL}/releases/#{esc(r.get("slug") or r.get("id", ""))}"/>
+    <updated>{esc(r.get("publishedAt") or updated)}</updated>
+    <summary>{esc(r.get("summary", ""))}</summary>
+  </entry>
+"""
+        for r in (releases_list or [])
+    )
+    entries = release_entries + "".join(
         f"""  <entry>
     <id>{SITE_URL}/guides/{esc(g["slug"])}/</id>
     <title>{esc(g["title"])}</title>
@@ -1513,6 +1697,8 @@ def build() -> None:
     picks_path = CONTENT_DIR / "signal-picks.json"
     picks_raw = json.loads(picks_path.read_text(encoding="utf-8")) if picks_path.exists() else []
     picks_map = {p["link"]: p.get("note", "") for p in picks_raw if isinstance(p, dict) and p.get("link")}
+    releases_path = CONTENT_DIR / "releases.json"
+    releases_list = json.loads(releases_path.read_text(encoding="utf-8")) if releases_path.exists() else []
 
     all_guides: list[dict] = []
     for item in FLAGSHIP_TUTORIALS:
@@ -1563,14 +1749,16 @@ def build() -> None:
     build_notes(all_guides, guide_search_texts, manifest)
     build_lab(templates_list, manifest)
     build_signal(signal_items, picks_map, feeds, manifest)
+    build_releases(releases_list, manifest)
     build_about()
     guide_urls = build_guides(all_guides, id_to_target, manifest)
     template_urls = build_templates(templates_list, id_to_target)
-    build_feed(all_guides)
+    build_feed(all_guides, releases_list)
     build_404()
 
     sitemap_urls = [
         f"{SITE_URL}/",
+        f"{SITE_URL}/releases/",
         f"{SITE_URL}/notes/",
         f"{SITE_URL}/lab/",
         f"{SITE_URL}/signal/",
@@ -1588,7 +1776,7 @@ def build() -> None:
     )
 
     print(
-        f"Built TownDistill v4: home + notes + lab + signal({len(signal_items)}) + about "
+        f"Built TownDistill v4: home + releases({len(releases_list)}) + notes + lab + signal({len(signal_items)}) + about "
         f"+ {len(guide_urls)} guides + {len(template_urls)} templates + feed.xml + 404.html."
     )
 

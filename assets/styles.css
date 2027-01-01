@@ -2937,3 +2937,136 @@ body.is-subpage {
     font-size: clamp(28px, 7.5vw, 38px);
   }
 }
+
+/* Releases Archive & Channels */
+.release-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.release-card,
+.release-empty {
+  background: linear-gradient(155deg, rgba(16, 39, 78, 0.78), rgba(6, 16, 34, 0.94));
+  border: 1px solid var(--gold-line);
+  border-radius: 24px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.release-card.hidden-by-filter {
+  display: none;
+}
+
+.release-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.release-meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-light-muted);
+}
+
+.release-card h3,
+.release-empty h3 {
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.38;
+  margin: 0;
+  color: #fff;
+}
+
+.release-summary,
+.release-empty p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-light-muted);
+}
+
+.release-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.release-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.release-plat-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  border: 1px solid rgba(56, 217, 255, 0.36);
+  background: rgba(8, 24, 51, 0.85);
+  color: var(--cyan-400);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.release-plat-link:hover {
+  border-color: var(--gold-400);
+  color: var(--gold-300);
+}
+
+.channel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.channel-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.channel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.channel-top strong {
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.channel-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 980px) {
+  .release-grid {
+    grid-template-columns: 1fr;
+  }
+  .channel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .channel-grid {
+    grid-template-columns: 1fr;
+  }
+}

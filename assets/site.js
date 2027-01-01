@@ -497,4 +497,20 @@
     window.addEventListener('resize', syncCarouselState, { passive: true });
     syncCarouselState();
   });
+
+  // 12. Releases Platform Filter Pills (on /releases/)
+  const relFilterBtns = Array.from(document.querySelectorAll('[data-release-filter]'));
+  const relCards = Array.from(document.querySelectorAll('[data-release-card]'));
+  if (relFilterBtns.length && relCards.length) {
+    relFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const plat = btn.dataset.releaseFilter;
+        relFilterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        relCards.forEach((card) => {
+          const list = (card.dataset.platforms || '').split(',').filter(Boolean);
+          card.classList.toggle('hidden-by-filter', plat !== 'all' && !list.includes(plat));
+        });
+      });
+    });
+  }
 })();

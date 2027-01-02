@@ -1,5 +1,12 @@
 [
   {
+    "title": "2026 in LLMs: The year of tools in a loop",
+    "link": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+    "source": "Simon Willison",
+    "date": "2027-01-01",
+    "iso": "2027-01-01T23:58:18+00:00"
+  },
+  {
     "title": "[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI research",
     "link": "https://latent.space/p/ainews-grok-5/",
     "source": "Latent Space",
@@ -42,6 +49,13 @@
     "iso": "2026-12-31T06:33:49+00:00"
   },
   {
+    "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "link": "https://huggingface.co/blog/agentic-resource-discovery",
+    "source": "Hugging Face",
+    "date": "2026-12-31",
+    "iso": "2026-12-31T00:00:00+00:00"
+  },
+  {
     "title": "How AI Agents are Transforming Healthcare | Dhruv Parthasarathy, Commure",
     "link": "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/",
     "source": "Latent Space",
@@ -82,13 +96,6 @@
     "source": "Simon Willison",
     "date": "2026-12-30",
     "iso": "2026-12-30T01:19:23+00:00"
-  },
-  {
-    "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-    "link": "https://huggingface.co/blog/agentic-resource-discovery",
-    "source": "Hugging Face",
-    "date": "2026-12-30",
-    "iso": "2026-12-30T00:00:00+00:00"
   },
   {
     "title": "The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram",
@@ -551,12 +558,5 @@
     "source": "Latent Space",
     "date": "2026-12-18",
     "iso": "2026-12-18T15:00:00+00:00"
-  },
-  {
-    "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-    "link": "https://openai.com/index/human-oversight-of-ai-research",
-    "source": "OpenAI",
-    "date": "2026-12-18",
-    "iso": "2026-12-18T11:30:00+00:00"
   }
 ]
